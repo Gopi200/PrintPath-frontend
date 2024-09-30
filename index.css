@@ -1,0 +1,8 @@
+.error {
+    color: red;
+    visibility: visible;
+}
+
+.hidden {
+    visibility: hidden;
+}
