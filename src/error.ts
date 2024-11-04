@@ -1,10 +1,4 @@
-//npx http-server
-//http://localhost:8080
-/**
- * Initialize function for the index.html page
- */
-
-document.addEventListener("DOMContentLoaded", () => {
+function init(): void {
     // get error page elements to set variables
     let errorCodeElement = document.getElementById("error-code");
     let errorMessageElement = document.getElementById("error-message");
@@ -20,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (errorMessageElement) {
         errorMessageElement.textContent = errorMessage;
     }
-});
+};
 
 function RedirectError(code: string, message: string): void {
     if (code && message) {
@@ -31,4 +25,5 @@ function RedirectError(code: string, message: string): void {
     }
 }
 
+init();
 export { RedirectError };
