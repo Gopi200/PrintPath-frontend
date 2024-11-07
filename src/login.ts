@@ -25,7 +25,7 @@ async function handleSubmitButton(): Promise<void> {
  * Function for hiding old error messages when the sumbit button is pressed
  */
 function hideErrorMessages(): void {
-    hideHTMLElement("userNameError");
+    hideHTMLElement("usernameError");
     hideHTMLElement("passwordError");
 }
 
@@ -47,8 +47,8 @@ function hideHTMLElement(id: string): void {
  * @param error The error which was thrown
  */
 function handleError(error: Error): void {
-    if ("userName" === error.message) {
-        showErrorElement("userNameError", "userNameSection", "Vul in je user name.");
+    if ("username" === error.message) {
+        showErrorElement("usernameError", "usernameSection", "Vul in je user name.");
     }
     if ("password" === error.message) {
         showErrorElement("passwordError", "passwordSection", "Vul in je password in.");
@@ -89,17 +89,17 @@ function addElementToParent(element: HTMLElement, idParent: string): void {
  * @returns An HTML-element (<p></p>) for displaying the given error message
  */
 function createErrorElement(id: string, errorMessage: string): HTMLElement {
-    const userNameError: HTMLElement = document.createElement("p");
-    userNameError.innerText = errorMessage;
-    userNameError.setAttribute("id", id);
-    return userNameError;
+    const usernameError: HTMLElement = document.createElement("p");
+    usernameError.innerText = errorMessage;
+    usernameError.setAttribute("id", id);
+    return usernameError;
 }
 
 /**
  * Helper function for checking the input of an user of client side
  */
 function checkInput(): void {
-    checkInputUserName();
+    checkInputUsername();
     checkInputPassword();
 }
 
@@ -116,10 +116,10 @@ function checkInputPassword(): void {
 /**
  * Function for checking the input of the user name by the user
  */
-function checkInputUserName(): void {
-    const userName: HTMLInputElement = document.getElementById("userName") as HTMLInputElement;
-    if (userName.value === "") {
-        throw new Error("userName");
+function checkInputUsername(): void {
+    const username: HTMLInputElement = document.getElementById("username") as HTMLInputElement;
+    if (username.value === "") {
+        throw new Error("username");
     }
 }
 
@@ -127,12 +127,12 @@ function checkInputUserName(): void {
  * The function for login in the user. This is an async function!
  */
 async function login(): Promise<void> {
-    const userName: HTMLInputElement = document.getElementById("userName") as HTMLInputElement;
+    const username: HTMLInputElement = document.getElementById("username") as HTMLInputElement;
     const password: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
-    const loginData: LoginData = new LoginData(userName.value, password.value);
+    const loginData: LoginData = new LoginData(username.value, password.value);
     const result: ResponseLoginData = await createPost(loginData);
 
-    console.log(`${result._userName} ${result.password}`);
+    console.log(`${result.username} ${result.password}`);
 }
 
 /**
@@ -143,23 +143,23 @@ class LoginData {
     /**
      * Constructor for making an object of the LoginData class
      */
-    public constructor(private _userName: string, private password: string) {
+    public constructor(private username: string, private password: string) {
 
     }
 
     /**
      * User name getter
-     * @returns The value of userName
+     * @returns The value of username
      */
-    public getUserName(): string {
-        return this._userName;
+    public getUsername(): string {
+        return this.username;
     }
 
     /**
      * User name setter
      */
-    public set userName(value: string) {
-        this._userName = value;
+    public set setUsername(value: string) {
+        this.username = value;
     }
 }
 
@@ -167,7 +167,7 @@ class LoginData {
  * Interface for parsing the response from the back end
  */
 interface ResponseLoginData {
-    _userName: string;
+    username: string;
     password: string;
 }
 
@@ -175,7 +175,8 @@ interface ResponseLoginData {
  * The function for posting the user data to the back end. This is an async function!
  */
 async function createPost(data: LoginData): Promise<ResponseLoginData> {
-    const response = await fetch('http://localhost:4001/user/login', {
+    console.log(JSON.stringify(data)); // TODO Remove line.
+    const response = await fetch('http://localhost:4001/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -188,7 +189,8 @@ async function createPost(data: LoginData): Promise<ResponseLoginData> {
     }
 
     const responseData: ResponseLoginData = await response.json() as ResponseLoginData;
-    console.log(responseData._userName);
+    console.log(JSON.stringify(responseData));
+    console.log(responseData.username);
     return responseData;
 }
 
