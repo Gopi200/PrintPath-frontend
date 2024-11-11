@@ -1,47 +1,51 @@
 body {
+    position: fixed;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     flex-direction: column;
-    margin: 0;
+    margin-left: -175px;
+    background-color: rgb(226, 226, 226)
 }
 
-section.container {
-    height: 250px;
-    width: 100%;
-}
-
-section.text {
-    padding: 15px 20px;
-    text-align: left;
-    font-size: 48px;
-    margin-right: 195px;
-}
-
-section.button-container {
+.button-container {
     display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin-bottom: 20px;
-    padding-right: 50px;
     align-items: center;
+    width: 100%;
+    padding: 0 200px;
+    box-sizing: border-box;
+    gap: 550px;
+    height: 200px;
 }
 
-a.button {
+.text-container {
+    text-align: left;
+}
+
+.text-container .text {
+    font-size: 48px;
+    margin: 0;
+    padding: 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.button {
     display: inline-block;
     background-color: #D9D9D9;
     text-decoration: none;
     color: rgb(0, 0, 0);
-    padding: 20px 40px 10px 40px;
+    padding: 10px 15px;
     border-radius: 20px;
     font-size: 46px;
-    width: 20%;
-    height: 75px; 
+    height: 60px;
     text-align: center;
     transition: background-color 0.3s;
-    margin-left: 20px;
 }
 
 a:hover {
@@ -54,55 +58,130 @@ a:active {
 
 .carousel-container {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    background-color: white;
 }
 
-.image-container {
-    display: flex;
+#image-container {
+    display: grid;
+    grid-template-columns: repeat(7, 700px);
     gap: 20px;
-    margin-bottom: 20px;
+    transition: transform 0.5s ease;
+    height: 400px;
+    margin-top: 40px;
 }
 
-.image-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.project_middle {
-    width: 800px;
+#image-container img {
+    width: 100%;
     border-radius: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(0.8);
+    margin: auto;
 }
 
-.project_side {
-    width: 700px;
-    border-radius: 30px;
-    opacity: 40%;
+#image-container img.active {
+    transform: scale(1);
+    border-radius: 20px;
 }
 
 .arrow-container {
     position: absolute;
     top: 57%;
-    width: 50%;
+    left: 21.3%;
+    width: 18%;
     display: flex;
     justify-content: space-between;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
+    z-index: 10;
 }
 
 .arrow {
-    width: 50px;
+    width: 75px;
     height: auto;
-    cursor: pointer;
+    transition: transform 300ms;
 }
 
-.left-arrow {
-    margin-left: 10px;
+.arrow:hover {
+    transform: scale(1.4);
 }
 
-.right-arrow {
-    margin-right: 10px;
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 348.8px;
+    transition: transform 0.4s ease;
+}
+
+.image-wrapper img {
+    width: 100%;
+    border-radius: 20px;
+    opacity: 0.2;
+    transition: opacity 0.5s ease, transform 0.4s ease;
+    transform: scale(0.9);
+}
+
+.image-wrapper img.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.info-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100.3%;
+    background-color: #c2c2c2;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.9) translateX(20px);
+    transform-origin: right;
+    transition: transform 0.4s ease, opacity 0.4s ease, width 0.4s ease;
+}
+
+.show-info {
+    opacity: 1;
+    width: 250px;
+    transform: translateX(0);
+}
+
+.hide-info {
+    opacity: 0;
+    width: 0;
+    transform: scale(0.9) translateX(-40px);
 }
 
 
+.info-box .info-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: rgb(0, 0, 0);
+    transition: color 0.2s ease;
+}
+
+.info-box p {
+    font-size: 18px;
+    margin: 0;
+    color: rgb(0, 0, 0);
+    transition: color 0.2s ease;
+}
+
+.hide-info {
+    opacity: 0;
+    width: 0;
+    transform: scale(0.9) translateX(-40px);
+}
+
+.hide-info .info-title,
+.hide-info p {
+    color: white;
+}
