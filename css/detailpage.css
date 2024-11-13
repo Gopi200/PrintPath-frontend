@@ -1,0 +1,274 @@
+body {
+    background-color: #f0f0f0;
+}
+
+label {
+    font-size: 24px;
+}
+
+#details {
+    background-color: white;
+    width: 80%;
+    height: fit-content;
+    margin: 10%;
+    border-radius: 10px;
+    padding-bottom: 10px;
+
+    #topData {
+        display: block;
+        height: 60vh;
+        overflow: hidden;
+
+        #projectName {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        @media screen and (min-width: 1900px) {
+            #projectName {
+                font-size: 80px;
+            }
+
+            p {
+                font-size: 50px;
+            }
+
+            label {
+                font-size: 50px;
+            }
+        }
+
+        #frontImageWrapper {
+            float: left;
+            display: flex;
+            height: 56vh;
+            width: 66%;
+            padding: 2vh;
+
+            #frontImage {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+
+        #creatorText {
+            display: inline;
+
+            #creatorLink {
+                text-decoration: none;
+                color: black;
+                background-color: lightgray;
+                border-radius: 999px;
+                padding: 10px;
+
+                #creatorProfile {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    position: relative;
+                    top: 7.5px;
+                    margin-right: 10px;
+                }
+
+                @media screen and (max-width: 1900px) {
+                    #creatorProfile {
+                        width: 30px;
+                        height: 30px;
+                    }
+                }
+            }
+        }
+
+        #goalProgressSection {
+
+            #goalProgressLabel {
+                display: block;
+            }
+
+            margin-top: 20px;
+            display: none;
+
+            #goalProgress {
+                width: 30%;
+                height: 3vh;
+                appearance: none;
+                border-radius: 999px;
+            }
+        }
+    }
+
+    #tabBar {
+        display: grid;
+
+        height: 10vh;
+
+        margin-bottom: 10px;
+
+        button:not(.visible, .selectedTabButton) {
+            display: none;
+        }
+
+        button {
+            grid-row: 1;
+            height: 100%;
+            font-size: 1.5em;
+
+
+        }
+
+        .selectedTabButton {
+            background-color: lightgray;
+        }
+    }
+
+    #tabContents>section:not(.selectedTab) {
+        display: none;
+    }
+
+    #faqContents {
+        .faqQuestionName {
+            text-align: left;
+            width: 100%;
+            font-size: 24px;
+        }
+
+        .faqQuestionName::after {
+            content: "▼";
+            float: right;
+        }
+
+        .faqQuestionAnswer:not(.active) {
+            display: none;
+        }
+    }
+
+    #tiersContents {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 40% 40%;
+        row-gap: 30px;
+        justify-content: space-evenly;
+
+        section {
+            background-color: lightgray;
+        }
+
+        .tier {
+            img {
+                float: left;
+                height: auto;
+                width: auto;
+                max-width: 100%;
+            }
+
+            h3 {
+                margin: 10px;
+                float: left;
+            }
+
+            button {
+                width: 100px;
+                height: 30px;
+                margin: 10px 10px 0px 0px;
+                float: right;
+            }
+
+            .tierPrice {
+                clear: right;
+                margin-top: 0px;
+                margin-right: 10px;
+                float: right;
+            }
+
+            .tierDescription {
+                margin-left: 10px;
+                clear: left;
+                float: left;
+            }
+
+            .tierRewards {
+                clear: left;
+                float: left;
+            }
+        }
+    }
+
+    #updatesContents {
+        .readMoreButton {
+            position: relative;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .updateName {
+            text-align: center;
+        }
+
+        .updateBody:not(.active) {
+            max-height: 200px;
+            overflow: hidden;
+            mask-image: linear-gradient(white 80%, transparent);
+        }
+    }
+
+    #commentsContents {
+        #commentBar {
+            display: none;
+        }
+
+        #comments {
+            .comment {
+                margin-top: 10px;
+
+                .commentorProfile {
+                    max-width: 40px;
+                    max-height: 40px;
+                    border-radius: 50%;
+                    float: left;
+                }
+
+                .commentorName {
+                    display: inline;
+                }
+
+                .commentTimeSince {
+                    display: inline;
+                }
+
+                .commentTimeSince::before {
+                    content: " • ";
+                }
+
+                .commentTimeSince::after {
+                    content: " • ";
+                }
+
+                .commentorStatus {
+                    display: inline;
+                }
+
+                .commentContent {
+                    margin-left: 40px;
+                }
+
+                .moreRepliesButton {
+                    position: relative;
+                    left: 50%;
+                }
+
+                .commentorStatusBackground {
+                    background-color: lightgray;
+                    border-radius: 999px;
+                    padding: 10px
+                }
+
+                .reply {
+                    margin-top: 10px;
+                    position: relative;
+                    left: 40px;
+                }
+            }
+        }
+    }
+}

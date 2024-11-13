@@ -1,0 +1,433 @@
+import { RedirectError } from "./error.js";
+import { timeDifference, getTemplateAsChildNode } from "./utils.js";
+import { default as Comments, loadCommentBar } from "./comments.js";
+
+init();
+
+export const enum ProjectStatus {
+  Private = "Private",
+  Live = "Live",
+  Finished = "Finished",
+  Suspended = "Suspended",
+}
+
+interface FaqQuestion {
+  name: string;
+  answer: string;
+}
+
+interface Tier {
+  name: string;
+  price: number;
+  description: string;
+  rewards: Array<string>;
+  imagePath: string | null;
+}
+
+interface ProjectUpdate {
+  name: string;
+  body: string;
+}
+
+interface ProjectData {
+  name: string;
+  username: string;
+  profilePicturePath: string;
+  deadline: number;
+  goal: number;
+  raised: number;
+  backers: number;
+  frontImagePath: string | null;
+  status: ProjectStatus; //String
+  story: string | null;
+  faq: Array<FaqQuestion>;
+  tiers?: Array<Tier>;
+  updates: Array<ProjectUpdate>;
+  commentAmount: number;
+}
+
+/**
+ * Sets up tab bar buttons to open their respective contents,
+ * sets up the comment bar and loads project data
+ */
+function init() {
+  addTabBarListeners((elementId) => {
+    openTab(elementId);
+  });
+  loadCommentBar();
+  loadProjectData();
+}
+
+/**
+ * Gets project data and starts processing and
+ * adds event listener to comment button
+ */
+async function loadProjectData() {
+  let projectData = await getProjectData();
+  if (projectData) {
+    console.log(projectData);
+    processData(projectData);
+    resetCommentsOnCommentsOpen(projectData.commentAmount);
+  }
+}
+
+/**
+ * Adds an event listener to refresh comments when the tab is opened
+ * @param commentAmount Amount of comments on this project
+ */
+function resetCommentsOnCommentsOpen(commentAmount: number) {
+  document
+    .getElementById("commentsButton")
+    ?.addEventListener("click", () => resetComments(commentAmount));
+}
+
+/**
+ * Adds an event handler to each tab bar button
+ * @param eventHandler Event handler that is attatched to the click event of each tab bar button
+ */
+function addTabBarListeners(eventHandler: (elementId: string) => any) {
+  let tabBarButtons = Array.from(
+    document.getElementById("tabBar")?.children as HTMLCollection
+  ) as HTMLButtonElement[];
+  tabBarButtons.forEach((element) => {
+    element.addEventListener("click", () => eventHandler(element.id));
+  });
+}
+
+/**
+ * Function to open a content tab on the page
+ * @param tabButtonName Name of the button that corresponds to the tab
+ */
+function openTab(tabButtonName: string) {
+  let selectedTabs = document.getElementsByClassName("selectedTab");
+  if (selectedTabs.length > 0) {
+    selectedTabs[0].classList.toggle("selectedTab");
+  }
+  let selectedTabButton = document.getElementsByClassName("selectedTabButton");
+  if (selectedTabButton.length) {
+    selectedTabButton[0].classList.toggle("selectedTabButton");
+  }
+  (document.getElementById(tabButtonName) as HTMLElement).classList.toggle(
+    "selectedTabButton"
+  );
+  document
+    .getElementById(tabButtonName.slice(0, -6) + "Contents")
+    ?.setAttribute("class", "selectedTab");
+}
+
+/**
+ * Empties the comment contents, then gets comments
+ * @param commentAmount Amount of comments in the current project
+ */
+async function resetComments(commentAmount: number) {
+  let comments = document.getElementById("comments") as HTMLElement;
+  comments.innerHTML = "";
+  let commentsObject = new Comments(commentAmount);
+  await commentsObject.loadComments();
+  let scrollEventHandler = () => commentsObject.commentScroll();
+  window.addEventListener("scroll", scrollEventHandler);
+  addTabBarListeners(() => {
+    window.removeEventListener("scroll", scrollEventHandler);
+  });
+}
+
+/**
+ * Requests project data from back-end
+ * @returns Either the projectdata or redirects to error page
+ */
+async function getProjectData(): Promise<ProjectData | void> {
+  //testdata at ?User_email=robin.walthuis@hva.nl&createdAt=1730812675
+  let response = await fetch(
+    "http://127.0.0.1:4001/projects/details" + window.location.search,
+    { method: "GET" }
+  );
+  if (response.status === 200) {
+    return await response.json();
+  } else {
+    RedirectError(response.status.toString(), response.statusText);
+  }
+}
+
+/**
+ * Loads top data, then tab data
+ * @param data Project data
+ */
+function processData(data: ProjectData) {
+  loadTopData(
+    data.name,
+    data.profilePicturePath,
+    data.username,
+    data.deadline,
+    data.status,
+    data.raised,
+    data.goal,
+    data.backers,
+    data.frontImagePath
+  );
+  loadTabBar(data.story, data.faq, data.tiers, data.updates);
+}
+
+/**
+ * Loads all tabs and their tab bar buttons, sets one by priority as default selected
+ * @param story Project story
+ * @param faq Project FAQ
+ * @param tiers Project tiers
+ * @param updates Project updates
+ */
+function loadTabBar(
+  story: string | null,
+  faq: FaqQuestion[],
+  tiers: Tier[] | undefined,
+  updates: ProjectUpdate[]
+) {
+  let selectedTab = "";
+  if (story !== null) {
+    selectedTab = "storyButton";
+    loadStory(story);
+  }
+  if (faq[0].name !== null) {
+    if (selectedTab === "") {
+      selectedTab = "faqButton";
+    }
+    loadFaq(faq);
+  }
+  if (tiers !== undefined) {
+    if (selectedTab === "") {
+      selectedTab = "tiersButton";
+    }
+    loadTiers(tiers);
+  }
+  if (updates[0].name !== null) {
+    if (selectedTab === "") {
+      selectedTab = "updatesButton";
+    }
+    loadUpdates(updates);
+  }
+  if (selectedTab === "") {
+    selectedTab = "commentsButton";
+  }
+  openTab(selectedTab);
+}
+
+/**
+ * Loads the contents of the update tab and makes the updates tab bar button visible
+ * @param updates Project update data
+ */
+function loadUpdates(updates: ProjectUpdate[]) {
+  let updatesContents = document.getElementById(
+    "updatesContents"
+  ) as HTMLElement;
+  updates.forEach((updateData) => {
+    updatesContents.appendChild(createUpdate(updateData));
+  });
+  (document.getElementById("updatesButton") as HTMLButtonElement).className =
+    "visible";
+}
+
+/**
+ * Loads the contents of the tiers tab and makes the tiers tab bar button visible
+ * @param tiers Project tiers data
+ */
+function loadTiers(tiers: Tier[]) {
+  let tiersContents = document.getElementById("tiersContents") as HTMLElement;
+  tiers.forEach((tierData) => {
+    tiersContents.appendChild(createTier(tierData));
+  });
+  (document.getElementById("tiersButton") as HTMLButtonElement).className =
+    "visible";
+}
+
+/**
+ * Loads the contents of the FAQ tab and makes the FAQ tab bar button visible
+ * @param faq Project FAQ data
+ */
+function loadFaq(faq: FaqQuestion[]) {
+  let faqContents = document.getElementById("faqContents") as HTMLElement;
+  faq.forEach((question) => {
+    faqContents.appendChild(createFaqQuestion(question));
+  });
+  (document.getElementById("faqButton") as HTMLButtonElement).className =
+    "visible";
+}
+
+/**
+ * Loads the contents of the story tab and makes the story tab bar button visible
+ * @param story Project story
+ */
+function loadStory(story: string) {
+  let storyContents = document.getElementById("storyContents") as HTMLElement;
+  storyContents.innerHTML = story;
+  (document.getElementById("storyButton") as HTMLButtonElement).className =
+    "visible";
+}
+
+/**
+ * Loads the project details at the top of the page
+ * @param name Project name
+ * @param profilePicturePath Path to the profile picture of the project creator
+ * @param username Username of the project creator
+ * @param deadline Project deadline
+ * @param status Project status
+ * @param raised Amount of money this project has raised
+ * @param goal The goal this project is trying to reach
+ * @param backers The amount of backers this project has
+ * @param frontImagePath Path to the front image of the project
+ */
+function loadTopData(
+  name: string,
+  profilePicturePath: string,
+  username: string,
+  deadline: number,
+  status: ProjectStatus,
+  raised: number,
+  goal: number,
+  backers: number,
+  frontImagePath: string | null
+) {
+  (document.getElementById("projectName") as HTMLElement).innerHTML = name;
+  (document.getElementById("creatorProfile") as HTMLImageElement).src =
+    profilePicturePath;
+  const creatorLink = document.getElementById(
+    "creatorLink"
+  ) as HTMLAnchorElement;
+  creatorLink.innerHTML += username;
+  creatorLink.href = ""; //TODONTS fix link
+  (document.getElementById("timeLeft") as HTMLElement).innerHTML =
+    timeDifference(Date.now(), deadline * 1000) + " left";
+  setStatus(status, raised, goal);
+  (document.getElementById("backers") as HTMLParagraphElement).innerHTML =
+    backers.toString() + " backers";
+
+  if (frontImagePath !== null) {
+    (document.getElementById("frontImage") as HTMLImageElement).src =
+      frontImagePath;
+  }
+}
+
+/**
+ * If the project is live, displays the goal and progress towards it,
+ * otherwise displays project status
+ * @param status Project status
+ * @param raised Amount of money this project has raised
+ * @param goal The goal this project is trying to reach
+ */
+function setStatus(status: ProjectStatus, raised: number, goal: number) {
+  if (status === ProjectStatus.Live) {
+    (
+      document.getElementById("goalProgressLabel") as HTMLLabelElement
+    ).innerHTML = `€${raised.toFixed(2)}/€${goal.toFixed(2)} raised`;
+    try {
+      (document.getElementById("goalProgress") as HTMLProgressElement).value =
+        raised / goal;
+    } catch {
+      (
+        document.getElementById("goalProgress") as HTMLProgressElement
+      ).value = 1;
+    }
+    (
+      document.getElementById("goalProgressSection") as HTMLElement
+    ).style.display = "block";
+  } else {
+    (document.getElementById("status") as HTMLElement).innerHTML = status;
+  }
+}
+
+/**
+ * Creates an element for a FAQ question
+ * @param question FAQ question data
+ * @returns FAQ question section element
+ */
+function createFaqQuestion(question: FaqQuestion): HTMLElement {
+  const faqQuestion = document.createElement("section");
+
+  const faqQuestionName = Object.assign(document.createElement("button"), {
+    innerHTML: question.name,
+    className: "faqQuestionName",
+  });
+  faqQuestionName.addEventListener("click", () => {
+    faqQuestion
+      .getElementsByClassName("faqQuestionAnswer")[0]
+      .classList.toggle("active");
+  });
+
+  faqQuestion.appendChild(faqQuestionName);
+  faqQuestion.appendChild(
+    Object.assign(document.createElement("p"), {
+      innerHTML: question.answer,
+      className: "faqQuestionAnswer",
+    })
+  );
+  return faqQuestion;
+}
+
+/**
+ * Creates an element for a project tier
+ * @param tierData Project tier data
+ * @returns Tier section element
+ */
+function createTier(tierData: Tier): HTMLElement {
+  let tier = Object.assign(document.createElement("section"), {
+    className: "tier",
+  });
+  tier.appendChild(getTemplateAsChildNode("tierTemplate"));
+  tier.getElementsByClassName("tierName")[0].innerHTML = tierData.name;
+  if (tierData.imagePath !== null) {
+    (tier.getElementsByClassName("tierImage")[0] as HTMLImageElement).src =
+      tierData.imagePath;
+  }
+  tier.getElementsByClassName("tierPrice")[0].innerHTML =
+    "€" + tierData.price.toFixed(2);
+  tier.getElementsByClassName("tierDescription")[0].innerHTML =
+    tierData.description;
+  addTierRewards(
+    tierData.rewards,
+    tier.getElementsByClassName("tierRewards")[0] as HTMLElement
+  );
+  //TODONTS Make buy button add tier to shopping cart
+  return tier;
+}
+
+/**
+ * Adds the rewards to the project tier
+ * @param rewards List of tier rewards
+ * @param tierRewardsSection Section the tier rewards will be added to
+ */
+function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement) {
+  let tierRewards: HTMLLIElement[] = [];
+  rewards.forEach((reward) => {
+    tierRewards.push(
+      Object.assign(document.createElement("li"), { innerHTML: reward })
+    );
+  });
+  tierRewardsSection.append(...tierRewards);
+}
+
+/**
+ * Creates a project update html element
+ * @param updateData Project update data
+ * @returns Project update section element
+ */
+function createUpdate(updateData: ProjectUpdate): HTMLElement {
+  let update = document.createElement("section");
+  let updateBody = Object.assign(document.createElement("section"), {
+    innerHTML: updateData.body,
+    className: "updateBody",
+  });
+  let readMoreButton = Object.assign(document.createElement("button"), {
+    innerHTML: "Read more",
+    className: "readMoreButton",
+  });
+  readMoreButton.addEventListener("click", () => {
+    updateBody.classList.toggle("active");
+  });
+
+  update.append(
+    Object.assign(document.createElement("h3"), {
+      innerHTML: updateData.name,
+      className: "updateName",
+    }),
+    updateBody,
+    readMoreButton
+  );
+  return update;
+}

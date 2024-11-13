@@ -1,0 +1,72 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project details</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/detailpage.css">
+    <script src="../build/detailpage.js" type="module"></script>
+</head>
+<body>
+    <!--TODONTS Navbar-->
+
+    <template id="tierTemplate">
+        <img class="tierImage"/>
+        <h3 class="tierName"></h3>
+        <button class="tierBuyButton">Buy</button>
+        <p class="tierPrice"></p>
+        <p class="tierDescription"></p>
+        <ul class="tierRewards"></ul>
+    </template>
+
+    <template id="commentBaseTemplate">
+        <a class="commentorLink">
+            <img class="commentorProfile"/>
+            <p class="commentorName"></p>
+        </a>
+        <p class="commentTimeSince"></p>
+        <span class="commentorStatusBackground">
+            <p class="commentorStatus"></p>
+        </span>
+        <p class="commentContent"></p>
+    </template>
+
+    <section id="details">
+        <section id="topData">
+            <section id="frontImageWrapper"><img id="frontImage"/></section>
+            <h1 id="projectName"></h1>
+            <p id="creatorText">Created by <a id="creatorLink"><img id="creatorProfile"/></a></p>
+            <section id="goalProgressSection">
+                <label id="goalProgressLabel" for="goalProgress"></label>
+                <progress id="goalProgress"></progress>
+            </section>
+            <p id="status"></p>
+            <p id="backers"></p>
+            <p id="timeLeft"></p>
+        </section>
+        <section id="tabBar">
+            <button id="storyButton">Story</button>
+            <button id="faqButton">FAQ</button>
+            <button id="tiersButton">Tiers</button>
+            <button id="updatesButton">Updates</button>
+            <button id="commentsButton" class="visible">Comments</button>
+        </section>
+        <section id="tabContents">
+            <section id="storyContents"></section>
+            <section id="faqContents"></section>
+            <section id="tiersContents"></section>
+            <section id="updatesContents"></section>
+            <section id="commentsContents">
+                <form id="commentBar">
+                    <input type="text" name="content"/>
+                    <button type="submit">Send</button>
+                </form>
+                <section id="comments"></section>
+            </section>
+        </section>
+    </section>
+    
+
+    
+</body>
+</html>
