@@ -29,15 +29,26 @@ h6 {
     margin: 0;
 }
 
-p {
-    color: black;
-    font-family: Arial, Helvetica, sans-serif;
+
+h1 {
+    font-size: 60px;
 }
 
-button,
-a {
+
+h2 {
+    font-size: 36px;
+}
+
+h3 {
+    font-size: 32px;
+}
+
+p {
+   font-size: 24px;
+}
+
+.button {
     background-color: #0C2733;
-    box-shadow: black, 0px 2px 4px 0px;
     color: white;
     padding: 10px 20px;
     border: none;
@@ -45,7 +56,6 @@ a {
     cursor: pointer;
 }
 
-button:hover,
-a:hover {
+.button:hover {
     background-color: #000000;
 }
