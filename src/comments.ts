@@ -119,14 +119,26 @@ function createCommentBase(commentData: ReplyData): HTMLElement {
   (
     comment.getElementsByClassName("commentorProfile")[0] as HTMLImageElement
   ).src = commentData.profilePicturePath;
-  comment.getElementsByClassName("commentorName")[0].innerHTML =
-    commentData.username;
-  comment.getElementsByClassName("commentTimeSince")[0].innerHTML =
-    timeDifference(commentData.sentAt * 1000, Date.now()) + " ago";
-  comment.getElementsByClassName("commentorStatus")[0].innerHTML =
-    parseSenderStatus(commentData.User_email, commentData.isBacker);
-  comment.getElementsByClassName("commentContent")[0].innerHTML =
-    commentData.content;
+  comment
+    .getElementsByClassName("commentorName")[0]
+    .appendChild(document.createTextNode(commentData.username));
+  comment
+    .getElementsByClassName("commentTimeSince")[0]
+    .appendChild(
+      document.createTextNode(
+        timeDifference(commentData.sentAt * 1000, Date.now()) + " ago"
+      )
+    );
+  comment
+    .getElementsByClassName("commentorStatus")[0]
+    .appendChild(
+      document.createTextNode(
+        parseSenderStatus(commentData.User_email, commentData.isBacker)
+      )
+    );
+  comment
+    .getElementsByClassName("commentContent")[0]
+    .appendChild(document.createTextNode(commentData.content));
   return comment;
 }
 

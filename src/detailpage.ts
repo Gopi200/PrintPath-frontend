@@ -256,7 +256,7 @@ function loadFaq(faq: FaqQuestion[]) {
  */
 function loadStory(story: string) {
   let storyContents = document.getElementById("storyContents") as HTMLElement;
-  storyContents.innerHTML = story;
+  storyContents.appendChild(document.createTextNode(story));
   (document.getElementById("storyButton") as HTMLButtonElement).className =
     "visible";
 }
@@ -284,19 +284,25 @@ function loadTopData(
   backers: number,
   frontImagePath: string | null
 ) {
-  (document.getElementById("projectName") as HTMLElement).innerHTML = name;
+  (document.getElementById("projectName") as HTMLElement).appendChild(
+    document.createTextNode(name)
+  );
   (document.getElementById("creatorProfile") as HTMLImageElement).src =
     profilePicturePath;
   const creatorLink = document.getElementById(
     "creatorLink"
   ) as HTMLAnchorElement;
-  creatorLink.innerHTML += username;
+  creatorLink.appendChild(document.createTextNode(username));
   creatorLink.href = ""; //TODONTS fix link
-  (document.getElementById("timeLeft") as HTMLElement).innerHTML =
-    timeDifference(Date.now(), deadline * 1000) + " left";
+  (document.getElementById("timeLeft") as HTMLElement).appendChild(
+    document.createTextNode(
+      timeDifference(Date.now(), deadline * 1000) + " left"
+    )
+  );
   setStatus(status, raised, goal);
-  (document.getElementById("backers") as HTMLParagraphElement).innerHTML =
-    backers.toString() + " backers";
+  (document.getElementById("backers") as HTMLParagraphElement).appendChild(
+    document.createTextNode(backers.toString() + " backers")
+  );
 
   if (frontImagePath !== null) {
     (document.getElementById("frontImage") as HTMLImageElement).src =
@@ -315,7 +321,11 @@ function setStatus(status: ProjectStatus, raised: number, goal: number) {
   if (status === ProjectStatus.Live) {
     (
       document.getElementById("goalProgressLabel") as HTMLLabelElement
-    ).innerHTML = `€${raised.toFixed(2)}/€${goal.toFixed(2)} raised`;
+    ).appendChild(
+      document.createTextNode(
+        `€${raised.toFixed(2)}/€${goal.toFixed(2)} raised`
+      )
+    );
     try {
       (document.getElementById("goalProgress") as HTMLProgressElement).value =
         raised / goal;
@@ -328,7 +338,9 @@ function setStatus(status: ProjectStatus, raised: number, goal: number) {
       document.getElementById("goalProgressSection") as HTMLElement
     ).style.display = "block";
   } else {
-    (document.getElementById("status") as HTMLElement).innerHTML = status;
+    (document.getElementById("status") as HTMLElement).appendChild(
+      document.createTextNode(status)
+    );
   }
 }
 
@@ -341,9 +353,9 @@ function createFaqQuestion(question: FaqQuestion): HTMLElement {
   const faqQuestion = document.createElement("section");
 
   const faqQuestionName = Object.assign(document.createElement("button"), {
-    innerHTML: question.name,
     className: "faqQuestionName",
   });
+  faqQuestionName.appendChild(document.createTextNode(question.name));
   faqQuestionName.addEventListener("click", () => {
     faqQuestion
       .getElementsByClassName("faqQuestionAnswer")[0]
@@ -351,12 +363,11 @@ function createFaqQuestion(question: FaqQuestion): HTMLElement {
   });
 
   faqQuestion.appendChild(faqQuestionName);
-  faqQuestion.appendChild(
-    Object.assign(document.createElement("p"), {
-      innerHTML: question.answer,
-      className: "faqQuestionAnswer",
-    })
-  );
+  const faqQuestionAnswer = Object.assign(document.createElement("p"), {
+    className: "faqQuestionAnswer",
+  });
+  faqQuestionAnswer.appendChild(document.createTextNode(question.answer));
+  faqQuestion.appendChild(faqQuestionAnswer);
   return faqQuestion;
 }
 
@@ -370,15 +381,19 @@ function createTier(tierData: Tier): HTMLElement {
     className: "tier",
   });
   tier.appendChild(getTemplateAsChildNode("tierTemplate"));
-  tier.getElementsByClassName("tierName")[0].innerHTML = tierData.name;
+  tier
+    .getElementsByClassName("tierName")[0]
+    .appendChild(document.createTextNode(tierData.name));
   if (tierData.imagePath !== null) {
     (tier.getElementsByClassName("tierImage")[0] as HTMLImageElement).src =
       tierData.imagePath;
   }
-  tier.getElementsByClassName("tierPrice")[0].innerHTML =
-    "€" + tierData.price.toFixed(2);
-  tier.getElementsByClassName("tierDescription")[0].innerHTML =
-    tierData.description;
+  tier
+    .getElementsByClassName("tierPrice")[0]
+    .appendChild(document.createTextNode("€" + tierData.price.toFixed(2)));
+  tier
+    .getElementsByClassName("tierDescription")[0]
+    .appendChild(document.createTextNode(tierData.description));
   addTierRewards(
     tierData.rewards,
     tier.getElementsByClassName("tierRewards")[0] as HTMLElement
@@ -395,9 +410,9 @@ function createTier(tierData: Tier): HTMLElement {
 function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement) {
   let tierRewards: HTMLLIElement[] = [];
   rewards.forEach((reward) => {
-    tierRewards.push(
-      Object.assign(document.createElement("li"), { innerHTML: reward })
-    );
+    const tierReward = document.createElement("li");
+    tierReward.appendChild(document.createTextNode(reward));
+    tierRewards.push(tierReward);
   });
   tierRewardsSection.append(...tierRewards);
 }
@@ -410,9 +425,9 @@ function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement) {
 function createUpdate(updateData: ProjectUpdate): HTMLElement {
   let update = document.createElement("section");
   let updateBody = Object.assign(document.createElement("section"), {
-    innerHTML: updateData.body,
     className: "updateBody",
   });
+  updateBody.appendChild(document.createTextNode(updateData.body));
   let readMoreButton = Object.assign(document.createElement("button"), {
     innerHTML: "Read more",
     className: "readMoreButton",
@@ -421,13 +436,10 @@ function createUpdate(updateData: ProjectUpdate): HTMLElement {
     updateBody.classList.toggle("active");
   });
 
-  update.append(
-    Object.assign(document.createElement("h3"), {
-      innerHTML: updateData.name,
-      className: "updateName",
-    }),
-    updateBody,
-    readMoreButton
-  );
+  const updateName = Object.assign(document.createElement("h3"), {
+    className: "updateName",
+  });
+  updateName.appendChild(document.createTextNode(updateData.name));
+  update.append(updateName, updateBody, readMoreButton);
   return update;
 }
