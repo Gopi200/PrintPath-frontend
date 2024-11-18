@@ -1,57 +1,75 @@
 import { RedirectError } from "../error.js";
 
-
-
 function init(): void {
+    const togglePassword = document.getElementById('toggle-password') as HTMLImageElement;
+    if (togglePassword) {
+        togglePassword.addEventListener('click', function () {
+            handlePasswordEye();
+        });
+    }
 
-    const loginForm = document.getElementById("login-form");
+    const loginForm = document.getElementById("login-form") as HTMLFormElement;
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
-            let Username = (document.getElementById("username") as HTMLInputElement).value;
-            let Password = (document.getElementById("password") as HTMLInputElement).value;
-            handleLogin(Username, Password);
+            const username = (document.getElementById("username") as HTMLInputElement).value;
+            const password = (document.getElementById("password") as HTMLInputElement).value;
+            handleLogin(username, password);
             event.preventDefault();
         });
     }
-    // handleLogin(Username, Password);
 }
 
 async function handleLogin(Username: string, Password: string) {
-
-    let errorHtml = document.getElementById("error-message");
-    if (errorHtml) {
-        errorHtml.textContent = "";
-    }
-    console.log("Username: " + Username);
-    console.log("Password: " + Password);
-    let response = await fetch("http://localhost:4001/admin/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify
-            ({
-                username: Username,
-                password: Password
-            })
-    })
-    if (response.status === 200) {
-        alert("Login successful!");
-        //window.location.href = "admin/contact.html";
-    }
-    else if (response.status === 500) {
-        RedirectError("500", "Internal server error. (/admin/login)");
-    }
-    else {
+    try {
+        let errorHtml = document.getElementById("error-message") as HTMLElement;
         if (errorHtml) {
-            errorHtml.textContent = "Invalid username or password.";
+            errorHtml.textContent = "";
+        }
+        let response = await fetch("http://localhost:4001/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify
+                ({
+                    username: Username,
+                    password: Password
+                })
+        })
+        if (response.status === 200) {
+            alert("Login successful!");
+            // TODO window.location.href = "admin/contact.html";
+        }
+        else if (response.status === 500) {
+            RedirectError("500", "Internal server error. (/admin/login)");
+        }
+        else {
+            if (errorHtml) {
+                errorHtml.textContent = "Invalid username or password.";
+            }
         }
     }
-    // .catch(error => {
-    //     console.log("Error: " + error);
-    //     RedirectError("500", "Internal server error.");
-    // });
+    catch (error) {
+        console.log("Error: " + error);
+        RedirectError("500", "Internal server error.");
+    }
 }
 
+function handlePasswordEye() {
+    let passwordInput = document.getElementById("password") as HTMLInputElement;
+    let passwordEye = document.getElementById("toggle-password") as HTMLImageElement;
+    if (passwordEye) {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            passwordEye.src = "../../assets/eye-key-look-password-security-see-svgrepo-com.svg";
+
+        }
+        else if (passwordInput.type === "text") {
+            passwordInput.type = "password";
+            passwordEye.src = "../../assets/eye-password-hide-svgrepo-com.svg";
+        }
+    }
+}
 
 init();
