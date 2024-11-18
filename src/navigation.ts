@@ -34,6 +34,7 @@ function showNavigationBar(): void {
  * Check if the current user is authenticated
  */
 function userIsAuthenticated(): boolean {
+    //TODO: Add authentication check
     return false;
 }
 
@@ -49,23 +50,7 @@ function showFooter(): void {
  * Build default navigation bar for all pages
  */
 function buildDefaultNavigationBar(): HTMLElement {
-    const navElement: HTMLElement = document.createElement("nav");
-
-    const imageSection: HTMLElement = document.createElement("section");
-
-    const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
-    imageAnchorElement.href = "/html/index.html";
-    imageAnchorElement.target = "_self";
-
-    const imageElement: HTMLImageElement = document.createElement("img");
-    imageElement.src = "/assets/logo_nobg.png";
-    imageElement.width = 80;
-    imageElement.height = 80;
-
-    imageAnchorElement.appendChild(imageElement);
-    imageSection.appendChild(imageAnchorElement);
-
-    navElement.appendChild(imageSection);
+    const navElement: HTMLElement = buildNavigationBarElement();
 
     const loginSection: HTMLElement = document.createElement("section");
 
@@ -86,7 +71,32 @@ function buildDefaultNavigationBar(): HTMLElement {
  * Build authenticated navigation bar for all pages
  */
 function buildAuthenticatedNavigationBar(): HTMLElement {
+    const navElement: HTMLElement = buildNavigationBarElement();
+
+    return navElement;
+}
+
+/**
+ * Build the navigation bar component
+ */
+function buildNavigationBarElement(): HTMLElement {
     const navElement: HTMLElement = document.createElement("nav");
+
+    const imageSection: HTMLElement = document.createElement("section");
+
+    const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
+    imageAnchorElement.href = "/html/index.html";
+    imageAnchorElement.target = "_self";
+
+    const imageElement: HTMLImageElement = document.createElement("img");
+    imageElement.src = "/assets/logo_nobg.png";
+    imageElement.width = 80;
+    imageElement.height = 80;
+
+    imageAnchorElement.appendChild(imageElement);
+    imageSection.appendChild(imageAnchorElement);
+
+    navElement.appendChild(imageSection);
 
     return navElement;
 }
@@ -98,7 +108,7 @@ function buildFooter(): HTMLElement {
     const footerElement: HTMLElement = document.createElement("footer");
 
     const imageSection: HTMLElement = document.createElement("section");
-    imageSection.className = "image-section"
+    imageSection.className = "image-section";
 
     const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
     imageAnchorElement.href = "/html/index.html";
@@ -134,7 +144,7 @@ function buildFooter(): HTMLElement {
         footerLinkElement.target = "_self";
 
         linkSection.appendChild(footerLinkElement);
-    })
+    });
 
     footerElement.appendChild(linkSection);
 
