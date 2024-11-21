@@ -19,7 +19,7 @@ function loadCssFile(): void {
     linkElement.type = "text/css";
     linkElement.rel = "stylesheet";
 
-    headElement.appendChild(linkElement);
+    headElement.prepend(linkElement);
 }
 
 /**
@@ -55,7 +55,7 @@ function buildDefaultNavigationBar(): HTMLElement {
     const loginSection: HTMLElement = document.createElement("section");
 
     const loginAnchorElement: HTMLAnchorElement = document.createElement("a");
-    loginAnchorElement.href = "/html/login.html";
+    loginAnchorElement.href = "/html/login";
     loginAnchorElement.target = "_self";
     loginAnchorElement.innerText = "Login";
     loginAnchorElement.className = "button";
@@ -85,7 +85,7 @@ function buildNavigationBarElement(): HTMLElement {
     const imageSection: HTMLElement = document.createElement("section");
 
     const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
-    imageAnchorElement.href = "/html/index.html";
+    imageAnchorElement.href = "/html/index";
     imageAnchorElement.target = "_self";
 
     const imageElement: HTMLImageElement = document.createElement("img");
@@ -111,7 +111,7 @@ function buildFooter(): HTMLElement {
     imageSection.className = "image-section";
 
     const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
-    imageAnchorElement.href = "/html/index.html";
+    imageAnchorElement.href = "/html/index";
     imageAnchorElement.target = "_self";
 
     const imageElement: HTMLImageElement = document.createElement("img");
@@ -133,8 +133,8 @@ function buildFooter(): HTMLElement {
 
     const footerLinkElements: {label: string, href: string}[] = [
         {"label": "Contact", "href": "#"},
-        {"label": "FAQ", "href": "/html/faq.html"},
-        {"label": "Terms & Conditions", "href": "/html/terms-and-conditions.html"},
+        {"label": "FAQ", "href": "/html/faq"},
+        {"label": "Terms & Conditions", "href": "/html/terms-and-conditions"},
     ];
 
     footerLinkElements.forEach((element): void => {
