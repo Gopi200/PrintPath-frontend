@@ -2,6 +2,15 @@
 function init() {
     createBox();
     setEventListeners();
+    const textarea: HTMLElement = document.getElementById("textarea") as HTMLElement;
+    textarea.addEventListener("keypress", (key) => { listKey(key, textarea) })
+}
+
+function listKey(key: KeyboardEvent, textarea: HTMLElement) {
+    if (key.key == "Enter") {
+        key.preventDefault();
+        textarea.innerHTML += "<br>";
+    }
 }
 
 function createBox() {
@@ -12,7 +21,8 @@ function createBox() {
     let italicButton = createItalicButton() as HTMLButtonElement;
     let underlineButton = createUnderlineButton() as HTMLButtonElement;
     let lineStrikeButton = createLineStrikeButton() as HTMLButtonElement;
-    let imageButton = createImageButton() as HTMLImageElement;
+    let imageButton = createImageButton() as HTMLInputElement;
+    let imageLabel = createImageLabel() as HTMLLabelElement;
     let unorderedListButton = createUnorderedListButton() as HTMLImageElement;
     let orderedlistButton = createOrderedlistButton() as HTMLImageElement;
     let textAlign = createTextAlign() as HTMLSelectElement;
@@ -26,6 +36,7 @@ function createBox() {
     boxnav.appendChild(underlineButton);
     boxnav.appendChild(lineStrikeButton);
     boxnav.appendChild(imageButton);
+    boxnav.appendChild(imageLabel);
     boxnav.appendChild(unorderedListButton);
     boxnav.appendChild(orderedlistButton);
     boxnav.appendChild(textAlign);
@@ -118,19 +129,39 @@ function createLineStrikeButton() {
 }
 
 function createImageButton() {
-    let imageButton = document.createElement("img") as HTMLImageElement;
-    imageButton.src = "../../assets/image.png";
-    imageButton.style.width = "40px";
-    imageButton.style.height = "60%";
-    imageButton.style.margin = "5px";
-    imageButton.style.backgroundColor = "white";
-    imageButton.style.padding = "5px";
-    imageButton.style.color = "white";
-    imageButton.style.borderRadius = "5px";
-    imageButton.style.alignContent = "left";
-    imageButton.style.cursor = "pointer";
+    let imageButton = document.createElement("input") as HTMLInputElement;
+    imageButton.id = "imageButton";
+    imageButton.type = "file";
+    imageButton.accept = "image/*";
+    imageButton.style.display = "none";
+
+
 
     return imageButton;
+}
+
+function createImageLabel() {
+
+    let imageLabel = document.createElement("label") as HTMLLabelElement;
+    imageLabel.htmlFor = "imageButton";
+    imageLabel.style.width = "40px";
+    imageLabel.style.height = "60%";
+    imageLabel.style.margin = "5px";
+    imageLabel.style.backgroundColor = "white";
+    imageLabel.style.padding = "5px";
+    imageLabel.style.color = "white";
+    imageLabel.style.borderRadius = "5px";
+    imageLabel.style.alignContent = "left";
+    imageLabel.style.cursor = "pointer";
+
+
+    let image = document.createElement("img") as HTMLImageElement;
+    image.src = "../../assets/image.png";
+    image.style.width = "40px";
+    image.style.height = "100%";
+    imageLabel.appendChild(image);
+
+    return imageLabel;
 }
 
 function createUnorderedListButton() {
@@ -229,6 +260,7 @@ function setEventListeners() {
     let strikeThroughButton = document.getElementById("strikeThroughButton") as HTMLButtonElement;
     let underlineButton = document.getElementById("underlineButton") as HTMLButtonElement;
     let textAlign = document.getElementById("textAlign") as HTMLSelectElement;
+    let imageButton = document.getElementById("imageButton") as HTMLInputElement;
 
     let submitButton = document.getElementById("submit") as HTMLButtonElement;
 
@@ -243,56 +275,97 @@ function setEventListeners() {
     boldButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
         console.log('bold got clicked');
-        let selectedText = getSelected();
-        if (selectedText) {
-            console.log('selected text', selectedText);
-            totalText.innerHTML = totalText.innerHTML.replace(selectedText, `&nbsp;<b>${selectedText}</b>&nbsp;`);
+        let selection = window.getSelection();
+        if (selection && selection.rangeCount > 0) {
+
+            let range = selection.getRangeAt(0);
+            console.log(range);
+            let boldElement = document.createElement("b");
+            boldElement.appendChild(range.extractContents());
+            range.deleteContents();
+            range.insertNode(boldElement);
+
+
+            let zeroWidthSpace = document.createTextNode("\u200B");
+            range.setStartAfter(boldElement);
+            range.setEndAfter(boldElement);
+            console.log(range);
+            range.insertNode(zeroWidthSpace);
+
+            range.setStartAfter(zeroWidthSpace);
+            range.setEndAfter(zeroWidthSpace);
+            selection.removeAllRanges();
+            selection.addRange(range);
         }
     });
 
-
-    /**
-     * event listener for italic button (click)
-     * @see getSelected()
-     * @author Bart Nieman
-     * Gets the whole value of the text area and replaces the selected text with italic with 2 white spaces so you don't get stuck in an infite loop of italic
-     */
     italicButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
         console.log('italic got clicked');
-        let selectedText = getSelected();
-        if (selectedText) {
-            totalText.innerHTML = totalText.innerHTML.replace(selectedText, `&nbsp;<i>${selectedText}</i>&nbsp;`);
-        }
+            let selection = window.getSelection();
+            if (selection && selection.rangeCount > 0) {
+                let range = selection.getRangeAt(0);
+                let italicElement = document.createElement("i");
+                italicElement.appendChild(range.extractContents());
+                range.deleteContents();
+                range.insertNode(italicElement);
+
+                let zeroWidthSpace = document.createTextNode("\u200B");
+                range.setStartAfter(italicElement);
+                range.setEndAfter(italicElement);
+                range.insertNode(zeroWidthSpace);
+
+                range.setStartAfter(zeroWidthSpace);
+                range.setEndAfter(zeroWidthSpace);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
     });
 
-    /**
-     * event listener for underline button (click)
-     * @see getSelected()
-     * @author Bart Nieman
-     * Gets the whole value of the text area and replaces the selected text with underline with 2 white spaces so you don't get stuck in an infite loop of underline
-     */
     underlineButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
         console.log('underline got clicked');
-        let selectedText = getSelected();
-        if (selectedText) {
-            totalText.innerHTML = totalText.innerHTML.replace(selectedText, `&nbsp;<u>${selectedText}</u>&nbsp;`);
+
+        let selection = window.getSelection();
+        if (selection && selection.rangeCount > 0) {
+            let range = selection.getRangeAt(0);
+            let underlineElement = document.createElement("u");
+            underlineElement.appendChild(range.extractContents());
+            range.deleteContents();
+            range.insertNode(underlineElement);
+
+            let zeroWidthSpace = document.createTextNode("\u200B");
+            range.setStartAfter(underlineElement);
+            range.setEndAfter(underlineElement);
+            range.insertNode(zeroWidthSpace);
+
+            range.setStartAfter(zeroWidthSpace);
+            range.setEndAfter(zeroWidthSpace);
+            selection.removeAllRanges();
+            selection.addRange(range);
         }
     });
 
-    /**
-     * event listener for strike through button (click)
-     * @see getSelected()
-     * @author Bart Nieman
-     * Gets the whole value of the text area and replaces the selected text with strike through with 2 white spaces so you don't get stuck in an infite loop of strikethrough
-     */
     strikeThroughButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
         console.log('Strike through got clicked');
-        let selectedText = getSelected();
-        if (selectedText) {
-            totalText.innerHTML = totalText.innerHTML.replace(selectedText, `&nbsp;<s>${selectedText}</s>&nbsp;`);
+        let selection = window.getSelection();
+        if (selection && selection.rangeCount > 0) {
+            let range = selection.getRangeAt(0);
+            let strikeThroughElement = document.createElement("s");
+            strikeThroughElement.appendChild(range.extractContents());
+            range.deleteContents();
+            range.insertNode(strikeThroughElement);
+
+            let zeroWidthSpace = document.createTextNode("\u200B");
+            range.setStartAfter(strikeThroughElement);
+            range.setEndAfter(strikeThroughElement);
+            range.insertNode(zeroWidthSpace);
+
+            range.setStartAfter(zeroWidthSpace);
+            range.setEndAfter(zeroWidthSpace);
+            selection.removeAllRanges();
+            selection.addRange(range);
         }
     });
 
@@ -308,6 +381,15 @@ function setEventListeners() {
         totalText.style.textAlign = textAlign.value;
     });
 
+    imageButton.addEventListener("change", () => {
+        let totalText = document.getElementById("imageButton") as HTMLInputElement;
+        console.log('image got clicked');
+        if (imageButton && imageButton.files && imageButton.files[0]) {
+            console.log(imageButton.files[0]);
+            createImageElementAndSave(URL.createObjectURL(imageButton.files[0]));
+        }
+    });
+
 
     submitButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
@@ -321,16 +403,16 @@ function setEventListeners() {
 }
 
 
-function getSelected() {
+// function getSelected() {
 
-    const selection = window.getSelection();
-    if (selection && selection.toString().length > 0) {
-        return selection.toString().replaceAll('&nbsp', '');
-    }
-    else {
-        return null;
-    }
-}
+//     const selection = window.getSelection();
+//     if (selection && selection.toString().length > 0) {
+//         return selection.toString().replaceAll('&nbsp', '');
+//     }
+//     else {
+//         return null;
+//     }
+// }
 
 
 function getSubmittedText() {
@@ -338,6 +420,15 @@ function getSubmittedText() {
     let totalText = document.getElementById("textarea") as HTMLElement;
     console.log('total text', totalText.innerHTML);
     return totalText.innerHTML;
+}
+
+
+function createImageElementAndSave(src: string) {
+    let image = document.createElement("img") as HTMLImageElement;
+    image.src = src;
+    let totalText = document.getElementById("textarea") as HTMLElement;
+    totalText.appendChild(image);
+    return image;
 }
 
 
