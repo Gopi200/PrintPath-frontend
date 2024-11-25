@@ -4,30 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <!-- <link rel="stylesheet" href="faq.css"> -->
+    <link rel="stylesheet" href="../css/faq.css">
 </head>
 <body>
 
-    <section>
-        <h3><a href="topic.html?topic=Accounts">Accounts</a></h3>
-        <ul id="Accounts">
-        </ul>
-        <a href="topic.html?topic=Accounts">see all</a>
-    </section>
+    <article id="questionSelect">
+        <section id="title">
+            <h1>Frequently Asked Questions</h1>
+        </section>
+        <article class="container">
 
-    <section>
-        <h3><a href="topic.html?topic=Projects">Projects</a></h3>
-        <ul id="Projects">
-        </ul>
-        <a href="topic.html?topic=Projects">see all</a>
-    </section>
-
-    <section>
-        <h3><a href="topic.html?topic=Purchases">Purchases</a></h3>
-        <ul id="Purchases">
-        </ul>
-        <a href="topic.html?topic=Purchases">see all</a>
-    </section>
+            <section class="topic">
+                <h3><a href="topic.html?topic=Accounts">Accounts</a></h3>
+                <ul id="Accounts">
+                </ul>
+                <a href="topic.html?topic=Accounts" class="see-all">see all</a>
+            </section>
+        
+            <section class="topic">
+                <h3><a href="topic.html?topic=Projects">Projects</a></h3>
+                <ul id="Projects">
+                </ul>
+                <a href="topic.html?topic=Projects" class="see-all">see all</a>
+            </section>
+        
+            <section class="topic">
+                <h3><a href="topic.html?topic=Purchases">Purchases</a></h3>
+                <ul id="Purchases">
+                </ul>
+                <a href="topic.html?topic=Purchases" class="see-all">see all</a>
+            </section>
+        </article>
+    </article>
 
 </body>
 <script type="module" src="../build/faq.js"></script>

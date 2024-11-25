@@ -1,6 +1,5 @@
 async function init(){
     const questions = await getFaqQuestions();
-    // sortQuestions(await getFaqQuestions())
     handleResult(questions);
 }
 
