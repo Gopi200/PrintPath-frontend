@@ -1,0 +1,38 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover projects</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/discover_page.css">
+    <script src="../build/discover_page.js" type="module"></script>
+</head>
+
+<body>
+    <form autocomplete="off" id="searchArea">
+        <section id="search">
+            <input type="search" placeholder="Search for project" id="searchBar" name="projectName">
+            <img src="../assets/search_icon.png" id="searchButton">
+        </section>
+        <section id="filter">
+            <button id="filterDropdownButton" type="button">Filters</button>
+            <section id="filterDropdownContent">
+                <label for="usernameSearch">Username: </label>
+                <input type="search" id="usernameSearch" name="username"> <br>
+                <label for="finishedCheckBox">Finished: </label>
+                <input type="checkbox" id="finishedCheckBox" name="finished"> <br>
+                <section>
+                    <label for="tagsSearch">Tags: </label>
+                    <!-- <input type="search" id="tagsSearch" name="tags"> -->
+                    <span id="tagsSearch"><span contenteditable="true" id="tagsSearchInput"></span></span>
+                    <section class="autocompleteSection"></section>
+                </section>
+            </section>
+        </section>
+    </form>
+    <section id="projectSection"></section>
+    <section id="pageSection"></section>
+</body>
+
+</html>

@@ -4,7 +4,7 @@ import { default as Comments, loadCommentBar } from "./comments.js";
 
 init();
 
-export const enum ProjectStatus {
+export enum ProjectStatus {
   Private = "Private",
   Live = "Live",
   Finished = "Finished",
@@ -40,9 +40,9 @@ interface ProjectData {
   frontImagePath: string | null;
   status: ProjectStatus; //String
   story: string | null;
-  faq: Array<FaqQuestion>;
-  tiers?: Array<Tier>;
-  updates: Array<ProjectUpdate>;
+  faq: Array<FaqQuestion> | null;
+  tiers: Array<Tier> | null;
+  updates: Array<ProjectUpdate> | null;
   commentAmount: number;
 }
 
@@ -176,28 +176,28 @@ function processData(data: ProjectData) {
  */
 function loadTabBar(
   story: string | null,
-  faq: FaqQuestion[],
-  tiers: Tier[] | undefined,
-  updates: ProjectUpdate[]
+  faq: FaqQuestion[] | null,
+  tiers: Tier[] | null,
+  updates: ProjectUpdate[] | null
 ) {
   let selectedTab = "";
   if (story !== null) {
     selectedTab = "storyButton";
     loadStory(story);
   }
-  if (faq[0].name !== null) {
+  if (faq !== null) {
     if (selectedTab === "") {
       selectedTab = "faqButton";
     }
     loadFaq(faq);
   }
-  if (tiers !== undefined) {
+  if (tiers !== null) {
     if (selectedTab === "") {
       selectedTab = "tiersButton";
     }
     loadTiers(tiers);
   }
-  if (updates[0].name !== null) {
+  if (updates !== null) {
     if (selectedTab === "") {
       selectedTab = "updatesButton";
     }
