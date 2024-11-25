@@ -5,83 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     
+    <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
-        <section class="button-container">
-            <section class="text-container">
-                <p class="text">Find and share your 3D models <br> in a large funding community</p>
-            </section>
-            <section class="buttons">
-                <a class="button" href="">Find Projects</a>
-                <a class="button" href="">Create Project</a>
-            </section>
-        </section>    
+    <header style="display: block; height: 10%; width: 100%; border: solid red 1px;"></header>
+    <section id="call-to-actions">
+        <p class="title">Find and share your 3D models <br> in a large funding community</p>
         <!--TO DO fix redirect-->
-        <section class="carousel-container">
-            <section id="image-container">
-                <section class="image-wrapper">
-                    <img class="project-1" src="https://placehold.co/700x350?text=Project%201" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 1</h3>
-                        <p>Discover the amazing features of Project 1, designed to bring simplicity and efficiency to your daily tasks. From seamless integration to advanced automation, this project is packed with tools that streamline your workflow and enhance productivity, making it an essential asset for any user.</p>
-                    </section>
-                </section>
-
-                <section class="image-wrapper">
-                    <img class="project-1" src="https://placehold.co/700x350?text=Project%202" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 2</h3>
-                        <p>Project 2 focuses on innovative solutions for modern challenges. With next-gen design and a user-friendly interface, this project is crafted to adapt to evolving needs. Experience unparalleled customization and reliability, ensuring that this tool can grow and change along with your goals and ambitions.</p>
-                    </section>
-                </section>
-        
-                <section class="image-wrapper">
-                    <img class="project-1" src="https://placehold.co/700x350?text=Project%203" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 3</h3>
-                        <p>Experience the sleek and stylish Project 3, crafted with precision and attention to detail. This project combines form and function to provide an intuitive experience, catering to both new users and experts alike. From aesthetics to powerful features, Project 3 sets new standards in design.</p>
-                    </section>
-                </section>
-        
-                <section class="image-wrapper">
-                    <img class="project-2" src="https://placehold.co/700x350?text=Project%204" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 4</h3>
-                        <p>Project 4 is all about performance. Built with cutting-edge technology, it’s designed to handle even the most demanding tasks with ease. Maximize your efficiency and speed with tools that are tailored to provide exceptional performance and reliability, helping you reach new heights in productivity.</p>
-                    </section>
-                </section>
-        
-                <section class="image-wrapper">
-                    <img class="project-3" src="https://placehold.co/700x350?text=Project%205" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 5</h3>
-                        <p>Unleash your creativity with Project 5, designed for maximum flexibility and adaptability. With robust features and endless customization options, this project is a perfect companion for creatives seeking to bring their ideas to life, offering a platform for boundless expression and innovation.</p>
-                    </section>
-                </section>
-        
-                <section class="image-wrapper">
-                    <img class="project-4" src="https://placehold.co/700x350?text=Project%206" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 6</h3>
-                        <p>Project 6 redefines standards in design and functionality. With innovative solutions built in, it ensures reliability while offering top-tier features that users can depend on. Let this tool be your guide to achieving new levels of creativity and efficiency with each project you undertake.</p>
-                    </section>
-                </section>
-        
-                <section class="image-wrapper">
-                    <img class="project-5" src="https://placehold.co/700x350?text=Project%207" alt="Project Image">
-                    <section class="info-box">
-                        <h3 class="info-title">Project 7</h3>
-                        <p>Explore new horizons with Project 7, engineered for durability and top-notch performance. This project offers a complete set of advanced features that make it resilient and versatile, ready to support your ambitions and adapt to your unique requirements in any environment.</p>
-                    </section>
-                </section>
-            </section>
-        </section>        
-        <section class="arrow-container">
-            <input type="image" id="left-arrow" class="arrow" src="/assets/images/left_arrow_carrousel.png" alt="Left Arrow">
-            <input type="image" id="right-arrow" class="arrow" src="/assets/images/right_arrow_carrousel.png" alt="Right Arrow">
-        </section>
+        <a class="call-to-action-button" href="">Find Projects</a>
+        <a class="call-to-action-button" href="">Create Project</a>
     </section>
+
+    <section id="projects"></section>
+
+    <section id="arrows">
+        <input draggable="false" type="image" id="left-arrow" class="arrow" src="/assets/images/left_arrow_carrousel.png" alt="Left Arrow">
+        <input draggable="false" type="image" id="right-arrow" class="arrow" src="/assets/images/right_arrow_carrousel.png" alt="Right Arrow">
+    </section>
+    <footer style="display: block; height: 15%; width: 100%; border: solid blue 1px;"></footer>
 </body>
 <script type="module" src="/build/carousel.js"></script>
 </html>

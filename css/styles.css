@@ -1,0 +1,62 @@
+/*
+Primary color: #0C2733
+Secondary color: #0091E9
+
+ico link: ../assets/ico.ico ( <link rel="icon" href="../assets/ico.ico"> )
+logo link: ../assets/logo.png ( <img src="../assets/logo.png" alt="logo"> )
+*/
+
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #0091E9;
+    margin: 0;
+}
+
+
+h1 {
+    font-size: 60px;
+}
+
+
+h2 {
+    font-size: 36px;
+}
+
+h3 {
+    font-size: 32px;
+}
+
+p {
+    font-size: 24px;
+}
+
+.button {
+    background-color: #0C2733;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #000000;
+}
