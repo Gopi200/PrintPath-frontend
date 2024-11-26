@@ -132,7 +132,7 @@ function buildFooter(): HTMLElement {
     linkSection.className = "link-section";
 
     const footerLinkElements: {label: string, href: string}[] = [
-        {"label": "Contact", "href": "#"},
+        {"label": "Contact", "href": "/html/contact-page"},
         {"label": "FAQ", "href": "/html/faq"},
         {"label": "Terms & Conditions", "href": "/html/terms-and-conditions"},
     ];
