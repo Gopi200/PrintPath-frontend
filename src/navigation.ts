@@ -90,8 +90,8 @@ function buildNavigationBarElement(): HTMLElement {
 
     const imageElement: HTMLImageElement = document.createElement("img");
     imageElement.src = "/assets/logo_nobg.png";
-    imageElement.width = 80;
-    imageElement.height = 80;
+    imageElement.width = 40;
+    imageElement.height = 40;
 
     imageAnchorElement.appendChild(imageElement);
     imageSection.appendChild(imageAnchorElement);
@@ -116,8 +116,8 @@ function buildFooter(): HTMLElement {
 
     const imageElement: HTMLImageElement = document.createElement("img");
     imageElement.src = "/assets/logo_nobg.png";
-    imageElement.width = 80;
-    imageElement.height = 80;
+    imageElement.width = 40;
+    imageElement.height = 40;
 
     imageAnchorElement.appendChild(imageElement);
     imageSection.appendChild(imageAnchorElement);

@@ -1,6 +1,9 @@
 body {
-    --nav-height: 15vh;
-    --footer-height: 20vh;
+    --nav-height: 100px;
+    --footer-height: 100px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 nav,
@@ -15,13 +18,12 @@ footer {
 }
 
 nav {
-    height: var(--nav-height);
+    min-height: var(--nav-height);
 }
 
 footer {
-    height: var(--footer-height);
-    position: absolute;
-    bottom: 0;
+    min-height: var(--footer-height);
+    margin-top: auto;
 }
 
 nav a,
@@ -51,11 +53,11 @@ footer .image-section p {
 
 footer p {
     text-align: center;
-    font-size: 18px;
+    font-size: 12px;
 }
 
-footer .link-section a {
-    padding: 18px;
+footer a {
+    font-size: 0.8rem;
 }
 
 footer .link-section a:hover {
