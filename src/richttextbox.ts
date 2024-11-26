@@ -302,24 +302,24 @@ function setEventListeners() {
     italicButton.addEventListener("click", () => {
         let totalText = document.getElementById("textarea") as HTMLElement;
         console.log('italic got clicked');
-            let selection = window.getSelection();
-            if (selection && selection.rangeCount > 0) {
-                let range = selection.getRangeAt(0);
-                let italicElement = document.createElement("i");
-                italicElement.appendChild(range.extractContents());
-                range.deleteContents();
-                range.insertNode(italicElement);
+        let selection = window.getSelection();
+        if (selection && selection.rangeCount > 0) {
+            let range = selection.getRangeAt(0);
+            let italicElement = document.createElement("i");
+            italicElement.appendChild(range.extractContents());
+            range.deleteContents();
+            range.insertNode(italicElement);
 
-                let zeroWidthSpace = document.createTextNode("\u200B");
-                range.setStartAfter(italicElement);
-                range.setEndAfter(italicElement);
-                range.insertNode(zeroWidthSpace);
+            let zeroWidthSpace = document.createTextNode("\u200B");
+            range.setStartAfter(italicElement);
+            range.setEndAfter(italicElement);
+            range.insertNode(zeroWidthSpace);
 
-                range.setStartAfter(zeroWidthSpace);
-                range.setEndAfter(zeroWidthSpace);
-                selection.removeAllRanges();
-                selection.addRange(range);
-            }
+            range.setStartAfter(zeroWidthSpace);
+            range.setEndAfter(zeroWidthSpace);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
     });
 
     underlineButton.addEventListener("click", () => {
@@ -428,6 +428,17 @@ function createImageElementAndSave(src: string) {
     image.src = src;
     let totalText = document.getElementById("textarea") as HTMLElement;
     totalText.appendChild(image);
+    let imageUpload = fetch('http://localhost:4001/images', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ files: image.src })
+    })
+
+    console.log('image upload', imageUpload);
+
+
     return image;
 }
 
