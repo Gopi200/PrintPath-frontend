@@ -423,25 +423,35 @@ function getSubmittedText() {
 }
 
 
-function createImageElementAndSave(src: string) {
+async function createImageElementAndSave(src: string) {
     let image = document.createElement("img") as HTMLImageElement;
     image.src = src;
     let totalText = document.getElementById("textarea") as HTMLElement;
     totalText.appendChild(image);
-    let imageUpload = fetch('http://localhost:4001/images', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ files: image.src })
-    })
 
-    console.log('image upload', imageUpload);
+    try {
+        let response = await fetch(image.src, {
+            method: 'GET'
+        });
 
+        let blob = await response.blob();
+        console.log('Image blob:', blob);
+
+        let imageUpload = await fetch('http://localhost:4001/images', {
+            method: 'POST',
+            body: blob
+        });
+
+        let result = await imageUpload.json();
+        console.log('Image upload result:', result.filePath);
+        image.src = 'http://' + result.filePath;
+
+    } catch (error) {
+        console.error('Error fetching image:', error);
+    }
 
     return image;
 }
-
 
 
 
