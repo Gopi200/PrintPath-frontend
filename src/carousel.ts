@@ -10,7 +10,6 @@ function init(): void {
 
     leftArrow.addEventListener('click', () => { moveLeft(); });
     rightArrow.addEventListener('click', () => { moveRight(); });
-    // imageContainer.addEventListener('transitionend', () => handleTransitionEnd());
 
     createCarousel();
 };
@@ -126,13 +125,6 @@ function moveLeftAnimation(amountOfProjects:number): void {
     const projects:HTMLElement = document.getElementById('projects') as HTMLElement;
     for (let index:number = 0; index < amountOfProjects; index++) {
         const project:HTMLElement = projects.children.item(index) as HTMLElement;
-        // project.className += ' move-left';
-        console.log(project);
-        // project.animate([            
-        //     { transform: 'translateX(700px)' },
-        //     { transform: 'translateX(0)' },
-        //     { duration: 1000}
-        // ])
         project.style.animation = 'slide-in 1s ease-in-out';
     }
 }
