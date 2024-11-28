@@ -1,106 +1,46 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: rgb(196, 196, 196);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-color: rgb(139, 139, 139);
     height: 100vh;
     overflow: hidden;
-    box-sizing: border-box;
-    margin: 0;
 }
 
-.wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.contact-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: #d3d0d0;
-    padding: 20px;
-    width: 100%;
-    max-width: 550px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    gap: 20px;
-    margin: auto;
-    position: relative;
-}
-
-@media (min-width: 768px) {
-    .contact-container {
-        flex-direction: row;
-        align-items: flex-start;
-    }
+.text-fields {
+    background-color: #ffffff;
+    width: 55%;
 }
 
 .contact-form {
-    width: 100%;
-    max-width: 300px;
-    padding: 0 20px;
+    background-color: aqua;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
     margin: auto;
+    width: 50%;
 }
-
-.input-group {
-    display: flex;
-    flex-direction: column-reverse;
-}
-
 .contact-form label {
-    font-size: 16px;
-    color: #000000;
-    margin-top: 5px;
-    text-align: left;
+    margin: 10px;
 }
 
-.text-field, .small-input, .large-textarea {
-    background-color: #e1e1e1;
-    padding: 10px;
-    border: none;
-    font-size: 14px;
+input[type=text], input[type=email], #question {
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 4px;
+    box-sizing: border-box;
+
 }
 
-.text-field {
-    margin-bottom: 15px;
-    font-size: 14px;
+#question {
+    width: 30em;
+    height: 8em;
 }
 
-.small-input {
-    width: 100%;
+input[type=submit] {
+    margin: 8px;
 }
 
-.large-textarea {
-    width: 100%;
-}
 
-.submit-button {
-    background-color: #e1e1e1;
-    color: #000000;
-    border: none;
-    padding: 10px 20px;
-    font-size: 14px;
-    cursor: pointer;
-    width: 100%;
-}
 
-.image-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #eaeaea;
-    width: 200px;
-    height: 200px;
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: auto;
+#contact-page-image {
+    position: relative;
+    width: 35%;
+    height: 35%;
+    margin-left: auto;
 }
