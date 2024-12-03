@@ -34,8 +34,8 @@ function sendToHTML(results:any){
         const P2 = document.createElement("p");
         const P3 = document.createElement("p");
 
-        const a:HTMLAnchorElement =document.createElement("a");
-        a.href=`faqQuestion?q=${results.questions[i]}`;
+        // const a:HTMLAnchorElement =document.createElement("a");
+        // a.href=`faqQuestion?q=${results.questions[i]}`;
 
         // bepaal wat de inhoud van de nieuwe elementen wordt
         const question = document.createTextNode(results.questions[i]);
@@ -44,9 +44,10 @@ function sendToHTML(results:any){
 
         
         P1.className = "question";
-        P3.className = "readMore"
+        P2.className = "answer";
+        P3.className = "readMore";
         // nest alle nieuwe nodes op correcte wijze
-        a.appendChild(section);
+        // a.appendChild(section);
         P1.appendChild(question)
         P2.appendChild(answer);
         P3.appendChild(readMore);
@@ -55,7 +56,7 @@ function sendToHTML(results:any){
         section.appendChild(P3);
 
         // zet alles in de HTML
-        article.appendChild(a);
+        article.appendChild(section);
     }
 }
 

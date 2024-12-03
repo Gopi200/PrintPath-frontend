@@ -30,16 +30,13 @@ function sendToHTML(topic:Question){
         const ul = document.getElementById(topic.topic)!
         //creëer een niew 'li' element met een 'a' element erin
         const node:HTMLElement = document.createElement("li")
-        const a:HTMLAnchorElement =document.createElement("a")
-        a.href=`faqQuestion?q=${topic.names[i]}`
 
         // bepaal wat de inhoud van het nieuwe element wordt
         const nodeContent = document.createTextNode(topic.names[i])
         
         // zet de tekst in de nieuwe li, en dan deze li in de ul
-        a.appendChild(node)
         node.appendChild(nodeContent)
-        ul.appendChild(a);
+        ul.appendChild(node);
 
     }
 }

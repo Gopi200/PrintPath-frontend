@@ -28,13 +28,13 @@ a {
     text-decoration: none;
 }
 
-a:hover {
+.questionBox:hover {
     text-decoration: underline;
 }
 
 .questionBox{
     height: 100%;
-    color: black;
+    /* color: black; */
     /* border: 1px solid gray; */
     box-shadow: 0px 3px 5px 1px rgb(192, 192, 192);
 }
@@ -45,6 +45,10 @@ a:hover {
 
 .question{
     font-weight: 700;
+}
+
+.answer{
+    display: none;
 }
 
 .readMore{
