@@ -26,7 +26,7 @@ function loadCssFile(): void {
  * Show the navigation bar
  */
 function showNavigationBar(): void {
-    const navigationBar: HTMLElement = userIsAuthenticated() ? buildAuthenticatedNavigationBar() : buildDefaultNavigationBar();
+    const navigationBar: HTMLElement = buildNavigationBar();
     document.body.prepend(navigationBar);
 }
 
@@ -47,58 +47,59 @@ function showFooter(): void {
 }
 
 /**
- * Build default navigation bar for all pages
+ * Adds the login button to the navigation bar
  */
-function buildDefaultNavigationBar(): HTMLElement {
-    const navElement: HTMLElement = buildNavigationBarElement();
-
+function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
     const loginSection: HTMLElement = document.createElement("section");
 
     const loginAnchorElement: HTMLAnchorElement = document.createElement("a");
     loginAnchorElement.href = "/html/login";
     loginAnchorElement.target = "_self";
     loginAnchorElement.innerText = "Login";
-    loginAnchorElement.className = "button";
+    loginAnchorElement.id = "login-button";
 
-    loginSection.appendChild(loginAnchorElement);
-
+    loginSection.appendChild(loginAnchorElement)
     navElement.appendChild(loginSection);
 
     return navElement;
 }
 
 /**
- * Build authenticated navigation bar for all pages
+ * Adds CTA, chechkout and profile picture to the navigation bar
  */
-function buildAuthenticatedNavigationBar(): HTMLElement {
-    const navElement: HTMLElement = buildNavigationBarElement();
-
+function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): HTMLElement {
+    //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
     return navElement;
 }
 
 /**
- * Build the navigation bar component
+ * Build the navigation bar element
  */
-function buildNavigationBarElement(): HTMLElement {
-    const navElement: HTMLElement = document.createElement("nav");
-
-    const imageSection: HTMLElement = document.createElement("section");
+function buildNavigationBar(): HTMLElement {
+    const headerElement: HTMLElement = document.createElement("header");
+    let navElement: HTMLElement = document.createElement("nav");
 
     const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
-    imageAnchorElement.href = "/html/index";
+    imageAnchorElement.href = "/html/";
+    imageAnchorElement.id = "nav-logo";
     imageAnchorElement.target = "_self";
 
     const imageElement: HTMLImageElement = document.createElement("img");
     imageElement.src = "/assets/logo_nobg.png";
-    imageElement.width = 40;
-    imageElement.height = 40;
 
     imageAnchorElement.appendChild(imageElement);
-    imageSection.appendChild(imageAnchorElement);
 
-    navElement.appendChild(imageSection);
+    navElement.appendChild(imageAnchorElement);
 
-    return navElement;
+    if (userIsAuthenticated()) {
+        navElement = addAuthenticatedSectionsToNavigationBar(navElement);
+    } else {
+        navElement = addLoginToNavigationBar(navElement);
+    }
+
+    headerElement.appendChild(navElement);
+
+    return headerElement;
 }
 
 /**
@@ -108,16 +109,14 @@ function buildFooter(): HTMLElement {
     const footerElement: HTMLElement = document.createElement("footer");
 
     const imageSection: HTMLElement = document.createElement("section");
-    imageSection.className = "image-section";
+    imageSection.id = "footer-logo";
 
     const imageAnchorElement: HTMLAnchorElement = document.createElement("a");
-    imageAnchorElement.href = "/html/index";
+    imageAnchorElement.href = "/html/";
     imageAnchorElement.target = "_self";
 
     const imageElement: HTMLImageElement = document.createElement("img");
     imageElement.src = "/assets/logo_nobg.png";
-    imageElement.width = 40;
-    imageElement.height = 40;
 
     imageAnchorElement.appendChild(imageElement);
     imageSection.appendChild(imageAnchorElement);
@@ -129,7 +128,7 @@ function buildFooter(): HTMLElement {
     footerElement.appendChild(imageSection);
 
     const linkSection: HTMLElement = document.createElement("section");
-    linkSection.className = "link-section";
+    linkSection.id = "link-section";
 
     const footerLinkElements: {label: string, href: string}[] = [
         {"label": "Contact", "href": "/html/contact-page"},

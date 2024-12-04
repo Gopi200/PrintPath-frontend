@@ -18,11 +18,37 @@ footer {
 }
 
 nav {
-    min-height: var(--nav-height);
+    height: var(--nav-height);
+}
+
+#nav-logo {
+    --nav-logo-padding: 12px;
+    width: calc(var(--nav-height) - var(--nav-logo-padding) * 2);
+    height: calc(var(--nav-height) - var(--nav-logo-padding) * 2);
+    padding: var(--nav-logo-padding);
+}
+
+#nav-logo img {
+    width: calc(var(--nav-height) - var(--nav-logo-padding) * 2);
+    height: calc(var(--nav-height) - var(--nav-logo-padding) * 2);
+    padding: 0;
+}
+
+#login-button {
+    background-color: #0C2733;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#login-button:hover {
+    background-color: #000000;
 }
 
 footer {
-    min-height: var(--footer-height);
+    height: var(--footer-height);
     margin-top: auto;
 }
 
@@ -35,7 +61,8 @@ footer a {
 
 nav section,
 footer section {
-    padding: 6px 12px;
+    --section-padding: 12px;
+    padding: var(--section-padding);
 }
 
 nav a:hover,
@@ -43,23 +70,38 @@ footer a:hover {
     background-color: #EFF1F3;
 }
 
-footer .image-section img {
+#footer-logo {
+    --copyright-font-size: 12px;
+    padding: var(--section-padding);
+    height: calc(var(--footer-height) - var(--section-padding) * 2);
+}
+
+#footer-logo a {
+    padding: 0;
+    width: calc(var(--footer-height) - var(--copyright-font-size) - var(--section-padding) * 2);
+    height: calc(var(--footer-height) - var(--copyright-font-size) - var(--section-padding) * 2);
+}
+
+#footer-logo a img {
+    width: calc(var(--footer-height) - var(--copyright-font-size) - var(--section-padding) * 2);
+    height: calc(var(--footer-height) - var(--copyright-font-size) - var(--section-padding) * 2);
     margin: 0;
 }
 
-footer .image-section p {
-    margin: 0 0 20px 0;
+#footer-logo p {
+    margin: 0;
 }
 
 footer p {
     text-align: center;
-    font-size: 12px;
+    font-size: var(--copyright-font-size);
+    height: var(--copyright-font-size);
 }
 
-footer a {
-    font-size: 0.8rem;
+#link-section a {
+    margin: 10px;
 }
 
-footer .link-section a:hover {
+#link-section a:hover {
     background-color: #D9D9D9;
 }
