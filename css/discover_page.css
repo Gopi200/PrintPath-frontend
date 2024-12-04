@@ -40,7 +40,7 @@ body {
     display: none;
 }
 
-.autocompleteSection {
+#autocompleteSection {
 
     section {
         cursor: pointer;
@@ -51,19 +51,12 @@ body {
     }
 }
 
-#tagsSearchInput {
-    display: inline-block;
-    min-width: 50px;
-    vertical-align: middle;
-    white-space: pre;
-}
-
 #tagsSearch {
     background-color: white;
     display: inline-block;
     border: 1px solid gray;
 
-    input {
+    input:not(#tagsSearchInput) {
         cursor: pointer;
     }
 }
@@ -71,14 +64,44 @@ body {
 #projectSection {
     display: grid;
     width: 100%;
-    grid-template-columns: 40% 40%;
+    grid-template-columns: repeat(6, 15%);
     row-gap: 30px;
     justify-content: space-evenly;
 }
 
+@media screen and (max-width: 2500px) {
+    #projectSection {
+        grid-template-columns: 15% 15% 15% 15% 15%;
+    }
+}
+
+@media screen and (max-width: 2000px) {
+    #projectSection {
+        grid-template-columns: 20% 20% 20% 20%;
+    }
+}
+
+@media screen and (max-width: 1500px) {
+    #projectSection {
+        grid-template-columns: 30% 30% 30%;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    #projectSection {
+        grid-template-columns: 40% 40%;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    #projectSection {
+        grid-template-columns: 80%;
+    }
+}
+
 .projectCard {
     background-color: silver;
-    width: 500px;
+    width: 100%;
     border-radius: 10px;
     overflow: hidden;
     text-decoration: none;
@@ -185,4 +208,10 @@ body {
     position: relative;
     left: 50%;
     transform: translate(-50%);
+}
+
+#tagsSearch {
+    display: inline-block;
+    overflow: visible;
+    min-width: 10px;
 }

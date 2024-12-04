@@ -23,9 +23,14 @@ interface ProjectData {
   description: string;
 }
 
-function init() {
+async function init(): Promise<void> {
   addSearchListeners();
-  new Projects().loadProjects();
+  await setAutocomplete();
+  void new Projects().loadProjects();
+  addDropdownToggle();
+}
+
+function addDropdownToggle(): void {
   document
     .getElementById("filterDropdownButton")
     ?.addEventListener("click", () => {
@@ -33,17 +38,16 @@ function init() {
         .getElementById("filterDropdownContent")
         ?.classList.toggle("active");
     });
-  setAutocomplete();
 }
 
-async function setAutocomplete() {
-  const tags: Array<{ name: string }> | void = await getTags();
+async function setAutocomplete(): Promise<void> {
+  const tags: Array<{ name: string }> | undefined = await getTags();
   if (tags) {
     autocomplete(tags);
   }
 }
 
-function addSearchListeners() {
+function addSearchListeners(): void {
   const searchArea = document.getElementById("searchArea") as HTMLFormElement;
   document
     .getElementById("searchBar")
@@ -53,23 +57,35 @@ function addSearchListeners() {
       }
     });
 
-  document
-    .getElementById("searchButton")
-    ?.addEventListener("click", (event) => {
-      searchArea.submit();
-    });
+  document.getElementById("searchButton")?.addEventListener("click", () => {
+    searchArea.submit();
+  });
 }
 
 function createTag(content: string): HTMLInputElement {
-  let tag = Object.assign(document.createElement("input"), {
+  const tag = Object.assign(document.createElement("input"), {
     type: "text",
     name: "tags",
     className: "tag",
     readOnly: true,
     value: content,
   });
+  const autocompleteSection = document.getElementById(
+    "autocompleteSection"
+  ) as HTMLElement;
+  autocompleteSection.removeChild(
+    document.getElementById(`autocompleteTag${content}`) as HTMLElement
+  );
+
   tag.addEventListener("click", () => {
     tag.parentElement?.removeChild(tag);
+    autocompleteSection.appendChild(
+      createAutocompleteItem(
+        content,
+        autocompleteSection,
+        document.getElementById("tagsSearchInput") as HTMLInputElement
+      )
+    );
   });
 
   tag.style.width = (content.length + 1).toString() + "ch";
@@ -84,7 +100,7 @@ class Projects {
   page: number;
 
   constructor() {
-    let urlSearchParams = new URLSearchParams(window.location.search);
+    const urlSearchParams = new URLSearchParams(window.location.search);
     this.name = urlSearchParams.get("projectName") ?? "";
     this.username = urlSearchParams.get("username") ?? "";
     this.tags = urlSearchParams.getAll("tags");
@@ -106,7 +122,7 @@ class Projects {
     });
   }
 
-  public async loadProjects() {
+  public async loadProjects(): Promise<void> {
     const projects = await this.getProjects();
     console.log(projects);
     if (projects) {
@@ -117,7 +133,7 @@ class Projects {
     }
   }
 
-  private createProjectCard(projectData: ProjectData) {
+  private createProjectCard(projectData: ProjectData): void {
     const projectCard = Object.assign(document.createElement("a"), {
       className: "projectCard",
       href: `detailpage.html?User_email=${projectData.email}&createdAt=${projectData.createdAt}`,
@@ -141,18 +157,19 @@ class Projects {
     document.getElementById("projectSection")?.appendChild(projectCard);
   }
 
-  private loadPages(totalPages: number) {
+  private loadPages(totalPages: number): void {
+    totalPages = 10;
     const pageSection = document.getElementById("pageSection") as HTMLElement;
 
-    this.createRelativePageButton(pageSection, 0, "↞", totalPages)
+    this.createRelativePageButton(pageSection, 0, "↞", totalPages);
 
-    this.createRelativePageButton(pageSection, this.page-1, "◄", totalPages);
+    this.createRelativePageButton(pageSection, this.page - 1, "◄", totalPages);
 
-    this.createGapButton(pageSection, totalPages)
+    this.createGapButton(pageSection, totalPages);
 
-    this.createRelativePageButton(pageSection, this.page+1, "►", totalPages);
+    this.createRelativePageButton(pageSection, this.page + 1, "►", totalPages);
 
-    this.createRelativePageButton(pageSection, totalPages-1, "↠", totalPages)
+    this.createRelativePageButton(pageSection, totalPages - 1, "↠", totalPages);
   }
 
   private createRelativePageButton(
@@ -160,7 +177,7 @@ class Projects {
     page: number,
     symbol: string,
     totalPages: number
-  ) {
+  ): void {
     const relativeButton = Object.assign(document.createElement("button"), {
       innerHTML: symbol,
     });
@@ -178,30 +195,33 @@ class Projects {
     }
   }
 
-  private createGapButton(pageSection: HTMLElement, totalPages: number) {
+  private createGapButton(pageSection: HTMLElement, totalPages: number): void {
     const relativeButton = Object.assign(document.createElement("button"), {
       innerHTML: this.page,
     });
-    if (totalPages !== 0) {
-      const urlSearchParams = new URLSearchParams(window.location.search)
+    if (totalPages !== 1) {
+      const urlSearchParams = new URLSearchParams(window.location.search);
       relativeButton.addEventListener("click", () => {
-        let page = prompt(`Which page to go to? 0-${totalPages-1}`)
+        const page = prompt(`Which page to go to? 0-${totalPages - 1}`);
         if (page && !Number.isNaN(+page)) {
-          urlSearchParams.set("page",  page)
-          window.location.search = "?" + urlSearchParams
+          urlSearchParams.set("page", page);
+          window.location.search = "?" + urlSearchParams.toString();
         }
-      })
+      });
     } else {
       relativeButton.disabled = true;
     }
     pageSection.appendChild(relativeButton);
   }
 
-  async getProjects(): Promise<{
-    projectAmount: number;
-    projectData: ProjectData[];
-  } | void> {
-    let response = await fetch(
+  async getProjects(): Promise<
+    | {
+        projectAmount: number;
+        projectData: ProjectData[];
+      }
+    | undefined
+  > {
+    const response = await fetch(
       encodeURI(
         `http://127.0.0.1:4001/projects?offset=${this.page * 60}&name=${
           this.name
@@ -212,24 +232,31 @@ class Projects {
       { method: "GET" }
     );
     if (response.status === 200) {
-      return await response.json();
+      return (await response.json()) as Promise<{
+        projectAmount: number;
+        projectData: ProjectData[];
+      }>;
+    } else {
+      return undefined;
     }
   }
 }
 
-function createFrontImage(projectData: ProjectData) {
-  const frontImageWrapper = Object.assign(document.createElement("section"), {className: "frontImageWrapper"})
+function createFrontImage(projectData: ProjectData): HTMLElement {
+  const frontImageWrapper = Object.assign(document.createElement("section"), {
+    className: "frontImageWrapper",
+  });
   const frontImage = Object.assign(document.createElement("img"), {
     className: "frontImage",
   });
   if (projectData.frontImagePath !== null) {
     frontImage.src = projectData.frontImagePath;
   }
-  frontImageWrapper.appendChild(frontImage)
+  frontImageWrapper.appendChild(frontImage);
   return frontImageWrapper;
 }
 
-function createProjectStatus(projectData: ProjectData) {
+function createProjectStatus(projectData: ProjectData): HTMLElement {
   const projectStatus = Object.assign(document.createElement("section"), {
     className: "projectStatusSection",
   });
@@ -248,7 +275,7 @@ function createProjectStatus(projectData: ProjectData) {
   return projectStatus;
 }
 
-function createProjectStatistics(projectData: ProjectData) {
+function createProjectStatistics(projectData: ProjectData): HTMLElement {
   const projectStatistics = Object.assign(document.createElement("section"), {
     className: "projectStatistics",
   });
@@ -290,15 +317,14 @@ function createProjectStatistics(projectData: ProjectData) {
   return projectStatistics;
 }
 
-function autocomplete(tags: Array<{ name: string }>) {
+function autocomplete(tags: Array<{ name: string }>): void {
   console.log(tags);
   const tagsSearchInput = document.getElementById(
     "tagsSearchInput"
-  ) as HTMLSpanElement;
-  const autocompleteSection =
-    tagsSearchInput.parentElement?.parentElement?.getElementsByClassName(
-      "autocompleteSection"
-    )[0] as HTMLElement;
+  ) as HTMLInputElement;
+  const autocompleteSection = document.getElementById(
+    "autocompleteSection"
+  ) as HTMLElement;
   tags.forEach((tag) => {
     autocompleteSection.appendChild(
       createAutocompleteItem(tag.name, autocompleteSection, tagsSearchInput)
@@ -312,17 +338,18 @@ function autocomplete(tags: Array<{ name: string }>) {
 function createAutocompleteItem(
   tag: string,
   autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLSpanElement
-) {
+  tagsSearchInput: HTMLInputElement
+): HTMLElement {
   const autocompleteItem = Object.assign(document.createElement("section"), {
     innerHTML: tag,
+    id: `autocompleteTag${tag}`,
   });
   autocompleteItem.addEventListener("click", () => {
     tagsSearchInput.parentElement?.insertBefore(
-      createTag(autocompleteItem.innerHTML),
+      createTag(autocompleteItem.innerText),
       tagsSearchInput
     );
-    tagsSearchInput.innerText = "";
+    tagsSearchInput.value = "";
     setAutocompleteOptions(autocompleteSection, tagsSearchInput);
   });
   return autocompleteItem;
@@ -330,14 +357,12 @@ function createAutocompleteItem(
 
 function setAutocompleteOptions(
   autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLSpanElement
-) {
+  tagsSearchInput: HTMLInputElement
+): void {
   Array.from(autocompleteSection.children).forEach((element) => {
     if (
-      element.innerHTML.startsWith(
-        tagsSearchInput.innerText.replace("\n", "")
-      ) &&
-      tagsSearchInput.innerText.replace("\n", "")
+      element.innerHTML.startsWith(tagsSearchInput.value) &&
+      tagsSearchInput.value
     ) {
       element.classList.add("Active");
     } else {
@@ -346,15 +371,16 @@ function setAutocompleteOptions(
   });
 }
 
-async function getTags(): Promise<Array<{ name: string }> | void> {
-  let response = await fetch("http://127.0.0.1:4001/projects/tags", {
+async function getTags(): Promise<Array<{ name: string }> | undefined> {
+  const response = await fetch("http://127.0.0.1:4001/projects/tags", {
     method: "GET",
   });
   if (response.status === 200) {
-    return await response.json();
+    return (await response.json()) as Array<{ name: string }>;
   } else {
     RedirectError(response.status.toString(), response.statusText);
+    return undefined;
   }
 }
 
-init();
+void init();
