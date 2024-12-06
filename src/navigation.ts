@@ -58,7 +58,7 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
     loginAnchorElement.innerText = "Login";
     loginAnchorElement.id = "login-button";
 
-    loginSection.appendChild(loginAnchorElement)
+    loginSection.appendChild(loginAnchorElement);
     navElement.appendChild(loginSection);
 
     return navElement;

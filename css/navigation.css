@@ -17,6 +17,24 @@ footer {
     align-items: center;
 }
 
+nav a,
+footer a {
+    color: inherit;
+    text-decoration: none;
+    background-color: #EFF1F3;
+}
+
+nav section,
+footer section {
+    --section-padding: 12px;
+    padding: var(--section-padding);
+}
+
+nav a:hover,
+footer a:hover {
+    background-color: #EFF1F3;
+}
+
 nav {
     height: var(--nav-height);
 }
@@ -50,24 +68,6 @@ nav {
 footer {
     height: var(--footer-height);
     margin-top: auto;
-}
-
-nav a,
-footer a {
-    color: inherit;
-    text-decoration: none;
-    background-color: #EFF1F3;
-}
-
-nav section,
-footer section {
-    --section-padding: 12px;
-    padding: var(--section-padding);
-}
-
-nav a:hover,
-footer a:hover {
-    background-color: #EFF1F3;
 }
 
 #footer-logo {
