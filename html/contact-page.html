@@ -6,23 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="/css/contact-page.css">
-    <title>Printpath | contact</title>
+    <title>Printpath | Contact</title>
 </head>
 
 <body>
-    <header style="display: block; height: 10%; width: 100%; border: solid red 1px;"></header>
+    <!-- <header style="display: block; height: 10%; width: 100%; border: solid red 1px;"></header> -->
     <main class="contact-form">
-        <form class="text-fields">
-            <label for="name">What's your name?</label>
-            <input type="text" name="name" placeholder="Your Name" required>
-            <label for="email">What's your email address?</label>
-            <input type="email" name="email" placeholder="Your Email Address" required>
-            <label for="question">What's your question?</label>
-            <textarea id="question" name="question" placeholder="Type your question here..." required></textarea>
-            <input type="submit" class="button" value="Send your question!">
+        <form class="form-container">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Fill out the form below and we'll get back to you shortly!</p>
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Your Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="question">Your Message</label>
+            <textarea id="question" name="question" placeholder="Enter your message here..." required></textarea>
+
+            <button type="submit" class="submit-button">Submit</button>
         </form>
-        <img id="contact-page-image" src="/assets/question_mark.png">
+            <img id="contact-page-image" src="/assets/question_mark.png" alt="Question mark illustration">
     </main>
-    <footer style="display: block; height: 10%; width: 100%; border: solid blue 1px;"></footer>
+    <!-- <footer style="display: block; height: 10%; width: 100%; border: solid blue 1px;"></footer> -->
 </body>
 </html>

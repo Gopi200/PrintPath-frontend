@@ -1,46 +1,50 @@
 body {
-    background-color: rgb(139, 139, 139);
+    background: linear-gradient(to right, #949494, #e9ecef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 100vh;
-    overflow: hidden;
-}
-
-.text-fields {
-    background-color: #ffffff;
-    width: 55%;
 }
 
 .contact-form {
-    background-color: aqua;
     display: flex;
-    margin: auto;
-    width: 50%;
-}
-.contact-form label {
-    margin: 10px;
-}
-
-input[type=text], input[type=email], #question {
-    padding: 12px 20px;
-    margin: 8px;
-    border-radius: 4px;
-    box-sizing: border-box;
-
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 20px;
 }
 
-#question {
-    width: 30em;
-    height: 8em;
+.form-container {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-input[type=submit] {
-    margin: 8px;
+.form-container h1 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
 }
 
+.form-container p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
 
+input[type="text"], input[type="email"], textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    background-color: #ececec;
+    border-radius: 8px;
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
 
 #contact-page-image {
-    position: relative;
-    width: 35%;
-    height: 35%;
-    margin-left: auto;
+    object-fit: contain;
 }
