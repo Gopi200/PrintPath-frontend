@@ -44,8 +44,13 @@ function sendToHTML(results:any){
 
         
         P1.className = "question";
-        P2.className = "answer";
+        P2.classList.add("answer", "closed");
         P3.className = "readMore";
+        section.addEventListener("click", () => {
+            P2.classList.toggle("closed")
+        })
+            
+        
         // nest alle nieuwe nodes op correcte wijze
         // a.appendChild(section);
         P1.appendChild(question)
