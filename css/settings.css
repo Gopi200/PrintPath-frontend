@@ -1,0 +1,94 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0091E9;
+}
+
+.container {
+    background-color: #0C2733;
+    border-radius: 15px;
+    width: 50%;
+}
+
+.userSection,
+.aboutMeSection {
+    margin: 20px;
+}
+
+.settings {
+    text-align: center;
+}
+
+.imageSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profilePic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: block;
+    margin-top: 20px;
+    border: 1px solid black;
+}
+
+.editUser,
+.editPass,
+.editProfile,
+.saveAboutMe {
+    padding: 10px;
+    background-color: white;
+    border-radius: 10px;
+    border: none;
+    margin: 5px;
+}
+
+.editProfileHeader,
+.aboutMe {
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.user-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.userPassSection {
+    align-self: flex-end;
+}
+
+.userPassButtonSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.aboutMeSection {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.aboutMeTextarea {
+    width: 90%;
+    height: 100px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    resize: none;
+}
+
+.saveAboutMe {
+    align-self: flex-end;
+    margin-right: 4%;
+    padding-right: 5%;
+    padding-left: 5%;
+}
