@@ -60,7 +60,7 @@ class Notifications {
      */
     private async getNotifications(): Promise<NotificationData[] | boolean> {
         // TODO: Add Auth header
-        const response: Response = await fetch('http://127.0.0.1:8080/notifications', {method: "GET"});
+        const response: Response = await fetch('http://127.0.0.1:4001/notifications', {method: "GET"});
 
         if (response.status === 200) {
             return await response.json() as NotificationData[];
