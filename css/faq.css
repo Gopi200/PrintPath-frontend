@@ -18,7 +18,8 @@
 }
 
 .container {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     justify-content: center;
     gap: 0.5vw;
 }
@@ -27,7 +28,8 @@ li {
     list-style: none;
     padding: 1vh;
     padding-top: 2vh;
-    box-shadow: inset 0px 0px 3px 0px rgb(98, 98, 98)
+    box-shadow: inset 0px 0px 3px 0px rgb(98, 98, 98);
+    cursor: pointer;
 }
 
 a {
