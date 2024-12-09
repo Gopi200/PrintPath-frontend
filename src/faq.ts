@@ -6,6 +6,7 @@ async function init(){
 interface Question {
     topic: string,
     names: Array<string>,
+    answers: Array<string>
 }
 
 async function getFaqQuestions():Promise<Question[]> {
@@ -25,18 +26,37 @@ function handleResult(results:Array<Question>){
 }
 
 function sendToHTML(topic:Question){
+    
+    console.log(topic)
     for (let i = 0; i < topic.names.length; i++) {
         //bepaal welke unordered list we nodig hebben
-        const ul = document.getElementById(topic.topic)!
+        const ul = document.getElementById(topic.topic)!;
         //creëer een niew 'li' element met een 'a' element erin
-        const node:HTMLElement = document.createElement("li")
+        const li:HTMLElement = document.createElement("li");
+
+        // creëer de p-elementen waar de tekst in komt
+        const questionP:HTMLElement = document.createElement("p");
+        const answerP:HTMLElement = document.createElement("p");
 
         // bepaal wat de inhoud van het nieuwe element wordt
-        const nodeContent = document.createTextNode(topic.names[i])
+        const question = document.createTextNode(topic.names[i]);
+        const answer = document.createTextNode(topic.answers[i]);
+
+        // voeg classes toe aan de p-elementen
+        questionP.className="questionTitle";
+        answerP.className="hidden";
+
+        li.addEventListener("click", () => {
+            console.log("bup")
+            answerP.classList.toggle("hidden")
+        })
         
         // zet de tekst in de nieuwe li, en dan deze li in de ul
-        node.appendChild(nodeContent)
-        ul.appendChild(node);
+        li.appendChild(questionP);
+        questionP.appendChild(question);
+        li.appendChild(answerP);
+        answerP.appendChild(answer);
+        ul.appendChild(li);
 
     }
 }
