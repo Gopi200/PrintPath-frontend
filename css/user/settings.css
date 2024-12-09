@@ -1,6 +1,7 @@
 body {
     display: flex;
     justify-content: center;
+    flex-direction: column;
     align-items: center;
     background-color: #0091E9;
 }
@@ -38,16 +39,19 @@ body {
 .editUser,
 .editPass,
 .editProfile,
-.saveAboutMe {
+.saveAboutMe,
+.saveAddress {
     padding: 10px;
     background-color: white;
     border-radius: 10px;
-    border: none;
+    border: 2px solid black;
     margin: 5px;
 }
 
 .editProfileHeader,
-.aboutMe {
+.aboutMe,
+.addressHeader,
+.dangerHeader {
     margin-top: 20px;
     margin-left: 20px;
 }
@@ -88,7 +92,59 @@ body {
 
 .saveAboutMe {
     align-self: flex-end;
-    margin-right: 4%;
+    margin-right: 5%;
+    margin-top: 5%;
     padding-right: 5%;
     padding-left: 5%;
+}
+
+.secondContainer {
+    margin-top: 20px;
+    max-width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+input[type="text"] {
+    width: 30%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+    margin-left: 10%;
+}
+
+.saveAddress {
+    float: right;
+    margin-bottom: 30px;
+    margin-top: 30px;
+    margin-right: 10%;
+    width: 30%;
+}
+
+.dangerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.dangerButton {
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding-left: 40px;
+    padding-right: 40px;
+    width: 40%;
+    padding: 10px;
+    margin: 10px;
+}
+
+.thirdContainer {
+    margin-top: 20px;
+}
+
+.editPass:hover {
+    cursor: pointer;
 }
