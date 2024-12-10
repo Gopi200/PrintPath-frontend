@@ -1,31 +1,13 @@
 import { RedirectError } from "../error.js";
 
 /**
- * Enum for the notification status
- */
-enum NotificationStatus {
-    Unread = "unread",
-    Read = "read",
-    Archived = "archived"
-};
-
-/**
- * Enum for the notification type
- */
-enum NotificationType {
-    Project = "Project",
-    Question = "Question"
-};
-
-/**
  * Interface for parsing the response from the backend
  */
 interface NotificationData {
     name: string;
     link: string | null;
     description: string;
-    status: NotificationStatus;
-    type: NotificationType;
+    read: boolean;
     sentAt: number;
 }
 
