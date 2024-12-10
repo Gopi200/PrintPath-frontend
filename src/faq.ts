@@ -26,8 +26,6 @@ function handleResult(results:Array<Question>){
 }
 
 function sendToHTML(topic:Question){
-    
-    console.log(topic)
     for (let i = 0; i < topic.names.length; i++) {
         //bepaal welke unordered list we nodig hebben
         const ul = document.getElementById(topic.topic)!;

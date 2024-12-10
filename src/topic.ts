@@ -11,7 +11,6 @@ async function getFaqQuestions(topic:string | null) {
     // sla de FAQ op in een variabele
     const result = await response.json()
     // geef de variabele door aan de volgende functie
-    console.log(result)
     return result;
 }
 
