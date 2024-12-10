@@ -1,0 +1,28 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-column {
+    text-align: center;
+    padding-right: 30%;
+}
+
+.error-code {
+    font-size: 100px;
+    color: #000000;
+    text-decoration: underline;
+    margin: 0;
+}
+
+.home-button {
+    background-color: #000000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}

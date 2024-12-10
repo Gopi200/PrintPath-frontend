@@ -1,8 +1,17 @@
-.error {
-    color: red;
-    visibility: visible;
+a {
+    display: inline-block;
+    background-color: #D9D9D9;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: larger;
 }
 
-.hidden {
-    visibility: hidden;
+a:hover {
+    background-color: rgb(187, 187, 187)
+}
+
+a:active {
+    background-color: rgb(179, 179, 179)
 }
