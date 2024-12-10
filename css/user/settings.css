@@ -10,6 +10,7 @@ body {
     background-color: #0C2733;
     border-radius: 15px;
     width: 50%;
+    min-width: 300px;
 }
 
 .userSection,
@@ -28,8 +29,9 @@ body {
 }
 
 .profilePic {
-    width: 100px;
-    height: 100px;
+    background-color: white;
+    width: 125px;
+    height: 125px;
     border-radius: 50%;
     display: block;
     margin-top: 20px;
@@ -92,7 +94,7 @@ body {
 
 .saveAboutMe {
     align-self: flex-end;
-    margin-right: 5%;
+    margin-right: 10px;
     margin-top: 5%;
     padding-right: 5%;
     padding-left: 5%;
@@ -118,7 +120,7 @@ input[type="text"] {
     float: right;
     margin-bottom: 30px;
     margin-top: 30px;
-    margin-right: 10%;
+    margin-right: 30px;
     width: 30%;
 }
 
