@@ -1,20 +1,11 @@
 import { RedirectError } from "./error.js";
 import { timeDifference } from "./utils.js";
 
-enum ProjectStatus {
-  Private = "Private",
-  Live = "Live",
-  Finished = "Finished",
-  Suspended = "Suspended",
-}
-
 interface ProjectData {
   createdAt: number;
-  status: ProjectStatus;
   raised: number;
   name: string;
   frontImagePath: string | null;
-  email: string;
   username: string;
   profilePicturePath: string;
   backers: number;
@@ -48,9 +39,9 @@ async function setAutocomplete(): Promise<void> {
 }
 
 function addSearchListeners(): void {
-  const searchArea = document.getElementById("searchArea") as HTMLFormElement;
+  const searchArea = document.getElementById("search-area") as HTMLFormElement;
   document
-    .getElementById("searchBar")
+    .getElementById("search-bar")
     ?.addEventListener("keypress", (event) => {
       if (event.key === "Enter") {
         searchArea.submit();
@@ -106,7 +97,7 @@ class Projects {
     this.tags = urlSearchParams.getAll("tags");
     this.finished = urlSearchParams.get("finished") === "on";
     this.page = +(urlSearchParams.get("page") ?? "0");
-    (document.getElementById("searchBar") as HTMLInputElement).value =
+    (document.getElementById("search-bar") as HTMLInputElement).value =
       this.name;
     (document.getElementById("usernameSearch") as HTMLInputElement).value =
       this.username;
@@ -136,9 +127,9 @@ class Projects {
   private createProjectCard(projectData: ProjectData): void {
     const projectCard = Object.assign(document.createElement("a"), {
       className: "projectCard",
-      href: `detailpage.html?User_email=${projectData.email}&createdAt=${projectData.createdAt}`,
+      href: `detailpage.html?username=${projectData.username}&createdAt=${projectData.createdAt}`,
     });
-    projectCard.appendChild(createProjectStatus(projectData));
+    projectCard.appendChild(this.createProjectStatus(projectData.raised));
     projectCard.appendChild(
       Object.assign(document.createElement("h2"), {
         innerText: projectData.name,
@@ -180,6 +171,7 @@ class Projects {
   ): void {
     const relativeButton = Object.assign(document.createElement("button"), {
       innerHTML: symbol,
+      className: "button"
     });
     if (page >= 0 && page < totalPages && page != this.page) {
       const urlSearchParams = new URLSearchParams(window.location.search);
@@ -198,6 +190,7 @@ class Projects {
   private createGapButton(pageSection: HTMLElement, totalPages: number): void {
     const relativeButton = Object.assign(document.createElement("button"), {
       innerHTML: this.page,
+      className: "button"
     });
     if (totalPages !== 1) {
       const urlSearchParams = new URLSearchParams(window.location.search);
@@ -222,13 +215,11 @@ class Projects {
     | undefined
   > {
     const response = await fetch(
-      encodeURI(
         `http://127.0.0.1:4001/projects?offset=${this.page * 60}&name=${
           this.name
         }&username=${this.username}&finished=${
           this.finished
-        }&tags=${JSON.stringify(this.tags)}`
-      ),
+        }&tags=${JSON.stringify(this.tags)}`,
       { method: "GET" }
     );
     if (response.status === 200) {
@@ -239,6 +230,25 @@ class Projects {
     } else {
       return undefined;
     }
+  }
+
+  createProjectStatus(raised: number): HTMLElement {
+    const projectStatus = Object.assign(document.createElement("section"), {
+      className: "projectStatusSection",
+    });
+    projectStatus.appendChild(
+      Object.assign(document.createElement("p"), {
+        innerText: this.finished? "Finished" : "Live",
+        className: "projectStatus",
+      })
+    );
+    projectStatus.appendChild(
+      Object.assign(document.createElement("p"), {
+        innerText: "€" + raised.toFixed(2) + " raised",
+        className: "projectProgress",
+      })
+    );
+    return projectStatus;
   }
 }
 
@@ -254,25 +264,6 @@ function createFrontImage(projectData: ProjectData): HTMLElement {
   }
   frontImageWrapper.appendChild(frontImage);
   return frontImageWrapper;
-}
-
-function createProjectStatus(projectData: ProjectData): HTMLElement {
-  const projectStatus = Object.assign(document.createElement("section"), {
-    className: "projectStatusSection",
-  });
-  projectStatus.appendChild(
-    Object.assign(document.createElement("p"), {
-      innerText: projectData.status,
-      className: "projectStatus",
-    })
-  );
-  projectStatus.appendChild(
-    Object.assign(document.createElement("p"), {
-      innerText: "€" + projectData.raised.toFixed(2) + " raised",
-      className: "projectProgress",
-    })
-  );
-  return projectStatus;
 }
 
 function createProjectStatistics(projectData: ProjectData): HTMLElement {

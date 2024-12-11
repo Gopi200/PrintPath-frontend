@@ -39,9 +39,9 @@ function commentBarSubmit(
   event: SubmitEvent,
   Comment_User_email?: string,
   Comment_sentAt?: number
-) {
+): void {
   event.preventDefault();
-  let content = new FormData(form).get("content") as string;
+  const content = new FormData(form).get("content") as string;
   if (content !== "") {
     if (Comment_User_email === undefined || Comment_sentAt === undefined) {
       placeComment(content);
@@ -55,9 +55,10 @@ function commentBarSubmit(
  * Sends the comment to the back-end
  * @param content Comment content
  */
-function placeComment(content: string) {
+function placeComment(content: string): void {
+  //TODO add new comment to page
   const projectKey = new URLSearchParams(window.location.search);
-  fetch(`http://127.0.0.1:4001/projects/comment`, {
+  void fetch(`http://127.0.0.1:4001/projects/comment`, {
     method: "POST",
     headers: { "content-type": "application/json;charset=UTF-8" },
     body: JSON.stringify({
@@ -79,8 +80,9 @@ function placeReply(
   content: string,
   Comment_User_email: string,
   Comment_sentAt: number
-) {
-  fetch(`http://127.0.0.1:4001/projects/reply`, {
+): void {
+  //TODO add new reply to page
+  void fetch(`http://127.0.0.1:4001/projects/reply`, {
     method: "POST",
     headers: { "content-type": "application/json;charset=UTF-8" },
     body: JSON.stringify({
@@ -95,7 +97,7 @@ function placeReply(
 /**
  * Makes the comment bar visible if the user is logged in, adds submit listener
  */
-export function loadCommentBar() {
+export function loadCommentBar(): void {
   const commentBar = document.getElementById("commentBar") as HTMLFormElement;
   if (localStorage.getItem("authToken")) {
     commentBar.style.display = "block";
@@ -111,7 +113,7 @@ export function loadCommentBar() {
  * @returns Base comment section element
  */
 function createCommentBase(commentData: ReplyData): HTMLElement {
-  let comment = document.createElement("section");
+  const comment = document.createElement("section");
   comment.appendChild(getTemplateAsChildNode("commentBaseTemplate"));
   (
     comment.getElementsByClassName("commentorLink")[0] as HTMLAnchorElement
@@ -150,12 +152,12 @@ export default class Comments {
   /**
    * Loads more comments if the user is close to scrolling to the bottom of the window
    */
-  commentScroll() {
+  commentScroll(): void {
     if (
       window.scrollY + window.innerHeight >=
       document.body.offsetHeight - 3000
     ) {
-      this.loadComments();
+      void this.loadComments();
     }
   }
 
@@ -166,23 +168,24 @@ export default class Comments {
    */
   private async getCommentData(
     limit: number
-  ): Promise<Array<CommentData> | void> {
-    let response = await fetch(
+  ): Promise<Array<CommentData> | undefined> {
+    const response = await fetch(
       `http://127.0.0.1:4001/projects/comments${window.location.search}&LIMIT=${limit}&OFFSET=${this.loadedCommentAmount}`,
       { method: "GET" }
     );
     if (response.status === 200) {
       this.loadedCommentAmount += limit;
-      return await response.json();
+      return await response.json() as CommentData[];
     } else {
       RedirectError(response.status.toString(), response.statusText);
+      return undefined
     }
   }
 
   /**
    * Calculates the amount of comments that should be requested and requests them
    */
-  async loadComments() {
+  async loadComments(): Promise<void> {
     const limit = Math.min(20, this.commentAmount - this.loadedCommentAmount);
     if (limit > 0) {
       const allCommentData = await this.getCommentData(limit);
@@ -198,7 +201,7 @@ export default class Comments {
  * Creates comment element for each comment
  * @param allCommentData Array of comment data from back-end
  */
-function processComments(allCommentData: CommentData[]) {
+function processComments(allCommentData: CommentData[]): void {
   const commentsSection = document.getElementById("comments") as HTMLElement;
   allCommentData.forEach((commentData) => {
     const comment = Object.assign(createCommentBase(commentData), {
@@ -230,7 +233,7 @@ function createReplies(
   replyAmount: number,
   User_email: string,
   sentAt: number
-) {
+): void {
   if (localStorage.getItem("authToken")) {
     const replyButton = Object.assign(document.createElement("button"), {
       innerHTML: "Reply",
@@ -260,8 +263,8 @@ function createReplies(
  * @param isBacker Whether the commentor is a backer or not
  * @returns
  */
-function parseSenderStatus(User_email: string, isBacker: number | null) {
-  let projectUserEmail = new URLSearchParams(window.location.search).get(
+function parseSenderStatus(User_email: string, isBacker: number | null): string {
+  const projectUserEmail = new URLSearchParams(window.location.search).get(
     "User_email"
   ) as string;
   let senderStatus: string = "";
@@ -280,7 +283,7 @@ function parseSenderStatus(User_email: string, isBacker: number | null) {
  * @returns Reply bar form element
  */
 function createReplyBar(User_email: string, sentAt: number): HTMLFormElement {
-  let replyBar = Object.assign(document.createElement("form"), {
+  const replyBar = Object.assign(document.createElement("form"), {
     id: "replyBar",
   });
   replyBar.addEventListener("submit", function (event) {
@@ -294,7 +297,7 @@ function createReplyBar(User_email: string, sentAt: number): HTMLFormElement {
     type: "submit",
     innerHTML: "Send",
   });
-  let cancel = Object.assign(document.createElement("button"), {
+  const cancel = Object.assign(document.createElement("button"), {
     innerHTML: "Cancel",
   });
   cancel.addEventListener("click", () => {
@@ -327,8 +330,8 @@ class Replies {
     repliesData: ReplyData[],
     User_email: string,
     sentAt: number
-  ) {
-    let replies = Object.assign(document.createElement("section"), {
+  ): void {
+    const replies = Object.assign(document.createElement("section"), {
       className: "replies",
     });
     repliesData.forEach((replyData) => {
@@ -355,22 +358,29 @@ class Replies {
       className: "moreRepliesButton",
       innerHTML: "More replies",
     });
-    moreRepliesButton.addEventListener("click", async () => {
-      const repliesData = await this.getReplies(User_email, sentAt);
-      console.log(repliesData);
-      if (repliesData) {
-        this.addMoreReplies(repliesData);
-      }
-      this.removeMoreReplies();
-    });
+    moreRepliesButton.addEventListener("click", () => {void this.getMoreReplies(User_email, sentAt)});
     return moreRepliesButton;
+  }
+
+  /**
+   * Tries to get more replies and adds them to the specified comment, removes the more replies button.
+   * @param User_email User email of the writer of the parent comment
+   * @param sentAt sentAt timestamp of the parent comment
+   */
+  async getMoreReplies(User_email: string, sentAt: number): Promise<void> {
+    const repliesData = await this.getReplies(User_email, sentAt);
+    console.log(repliesData);
+    if (repliesData) {
+      this.addMoreReplies(repliesData);
+    }
+    this.removeMoreReplies();
   }
 
   /**
    * Adds more replies before the more replies button element
    * @param repliesData Array of replies to be added
    */
-  addMoreReplies(repliesData: ReplyData[]) {
+  addMoreReplies(repliesData: ReplyData[]): void {
     repliesData.forEach((replyData) => {
       this.repliesElement.insertBefore(
         Object.assign(createCommentBase(replyData), {
@@ -384,7 +394,7 @@ class Replies {
   /**
    * Removes the more replies button if all replies have been collected
    */
-  private removeMoreReplies() {
+  private removeMoreReplies(): void {
     if (this.loadedReplyAmount === this.replyAmount) {
       this.repliesElement.removeChild(
         this.repliesElement.getElementsByClassName("moreRepliesButton")[0]
@@ -401,17 +411,18 @@ class Replies {
   async getReplies(
     ProjectComment_User_email: string,
     ProjectComment_sentAt: number
-  ): Promise<Array<ReplyData> | void> {
-    let limit = Math.min(20, this.replyAmount - this.loadedReplyAmount);
-    let response = await fetch(
+  ): Promise<Array<ReplyData> | undefined> {
+    const limit = Math.min(20, this.replyAmount - this.loadedReplyAmount);
+    const response = await fetch(
       `http://127.0.0.1:4001/projects/replies?User_email=${ProjectComment_User_email}&sentAt=${ProjectComment_sentAt}&LIMIT=${limit}&OFFSET=${this.loadedReplyAmount}`,
       { method: "GET" }
     );
     if (response.status === 200) {
       this.loadedReplyAmount += limit;
-      return await response.json();
+      return await response.json() as ReplyData[];
     } else {
       RedirectError(response.status.toString(), response.statusText);
+      return undefined
     }
   }
 }

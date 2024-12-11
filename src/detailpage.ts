@@ -4,13 +4,6 @@ import { default as Comments, loadCommentBar } from "./comments.js";
 
 init();
 
-export enum ProjectStatus {
-  Private = "Private",
-  Live = "Live",
-  Finished = "Finished",
-  Suspended = "Suspended",
-}
-
 interface FaqQuestion {
   name: string;
   answer: string;
@@ -32,13 +25,13 @@ interface ProjectUpdate {
 interface ProjectData {
   name: string;
   username: string;
+  projectPublic: boolean;
   profilePicturePath: string;
   deadline: number;
   goal: number;
   raised: number;
   backers: number;
   frontImagePath: string | null;
-  status: ProjectStatus; //String
   story: string | null;
   faq: Array<FaqQuestion> | null;
   tiers: Array<Tier> | null;
@@ -50,20 +43,20 @@ interface ProjectData {
  * Sets up tab bar buttons to open their respective contents,
  * sets up the comment bar and loads project data
  */
-function init() {
+function init(): void{
   addTabBarListeners((elementId) => {
     openTab(elementId);
   });
   loadCommentBar();
-  loadProjectData();
+  void loadProjectData();
 }
 
 /**
  * Gets project data and starts processing and
  * adds event listener to comment button
  */
-async function loadProjectData() {
-  let projectData = await getProjectData();
+async function loadProjectData(): Promise<void> {
+  const projectData = await getProjectData();
   if (projectData) {
     console.log(projectData);
     processData(projectData);
@@ -75,18 +68,18 @@ async function loadProjectData() {
  * Adds an event listener to refresh comments when the tab is opened
  * @param commentAmount Amount of comments on this project
  */
-function resetCommentsOnCommentsOpen(commentAmount: number) {
+function resetCommentsOnCommentsOpen(commentAmount: number): void {
   document
     .getElementById("commentsButton")
-    ?.addEventListener("click", () => resetComments(commentAmount));
+    ?.addEventListener("click", () => {void resetComments(commentAmount)});
 }
 
 /**
  * Adds an event handler to each tab bar button
  * @param eventHandler Event handler that is attatched to the click event of each tab bar button
  */
-function addTabBarListeners(eventHandler: (elementId: string) => any) {
-  let tabBarButtons = Array.from(
+function addTabBarListeners(eventHandler: (elementId: string) => unknown): void {
+  const tabBarButtons = Array.from(
     document.getElementById("tabBar")?.children as HTMLCollection
   ) as HTMLButtonElement[];
   tabBarButtons.forEach((element) => {
@@ -98,14 +91,14 @@ function addTabBarListeners(eventHandler: (elementId: string) => any) {
  * Function to open a content tab on the page
  * @param tabButtonName Name of the button that corresponds to the tab
  */
-function openTab(tabButtonName: string) {
-  let selectedTabs = document.getElementsByClassName("selectedTab");
+function openTab(tabButtonName: string): void {
+  const selectedTabs = document.getElementsByClassName("selectedTab");
   if (selectedTabs.length > 0) {
     selectedTabs[0].classList.toggle("selectedTab");
   }
-  let selectedTabButton = document.getElementsByClassName("selectedTabButton");
-  if (selectedTabButton.length) {
-    selectedTabButton[0].classList.toggle("selectedTabButton");
+  const selectedTabButtons = document.getElementsByClassName("selectedTabButton");
+  if (selectedTabButtons.length) {
+    selectedTabButtons[0].classList.toggle("selectedTabButton");
   }
   (document.getElementById(tabButtonName) as HTMLElement).classList.toggle(
     "selectedTabButton"
@@ -119,12 +112,12 @@ function openTab(tabButtonName: string) {
  * Empties the comment contents, then gets comments
  * @param commentAmount Amount of comments in the current project
  */
-async function resetComments(commentAmount: number) {
-  let comments = document.getElementById("comments") as HTMLElement;
+async function resetComments(commentAmount: number): Promise<void> {
+  const comments = document.getElementById("comments") as HTMLElement;
   comments.innerHTML = "";
-  let commentsObject = new Comments(commentAmount);
+  const commentsObject = new Comments(commentAmount);
   await commentsObject.loadComments();
-  let scrollEventHandler = () => commentsObject.commentScroll();
+  const scrollEventHandler = (): void => {commentsObject.commentScroll()};
   window.addEventListener("scroll", scrollEventHandler);
   addTabBarListeners(() => {
     window.removeEventListener("scroll", scrollEventHandler);
@@ -135,16 +128,16 @@ async function resetComments(commentAmount: number) {
  * Requests project data from back-end
  * @returns Either the projectdata or redirects to error page
  */
-async function getProjectData(): Promise<ProjectData | void> {
-  //testdata at ?User_email=robin.walthuis@hva.nl&createdAt=1730812675
-  let response = await fetch(
+async function getProjectData(): Promise<ProjectData | undefined> {
+  const response = await fetch(
     "http://127.0.0.1:4001/projects/details" + window.location.search,
     { method: "GET" }
   );
   if (response.status === 200) {
-    return await response.json();
+    return await response.json() as ProjectData;
   } else {
     RedirectError(response.status.toString(), response.statusText);
+    return undefined
   }
 }
 
@@ -152,17 +145,17 @@ async function getProjectData(): Promise<ProjectData | void> {
  * Loads top data, then tab data
  * @param data Project data
  */
-function processData(data: ProjectData) {
+function processData(data: ProjectData): void {
   loadTopData(
     data.name,
     data.profilePicturePath,
     data.username,
     data.deadline,
-    data.status,
     data.raised,
     data.goal,
     data.backers,
-    data.frontImagePath
+    data.frontImagePath,
+    data.projectPublic
   );
   loadTabBar(data.story, data.faq, data.tiers, data.updates);
 }
@@ -179,7 +172,7 @@ function loadTabBar(
   faq: FaqQuestion[] | null,
   tiers: Tier[] | null,
   updates: ProjectUpdate[] | null
-) {
+): void {
   let selectedTab = "";
   if (story !== null) {
     selectedTab = "storyButton";
@@ -213,52 +206,48 @@ function loadTabBar(
  * Loads the contents of the update tab and makes the updates tab bar button visible
  * @param updates Project update data
  */
-function loadUpdates(updates: ProjectUpdate[]) {
-  let updatesContents = document.getElementById(
+function loadUpdates(updates: ProjectUpdate[]): void {
+  const updatesContents = document.getElementById(
     "updatesContents"
   ) as HTMLElement;
   updates.forEach((updateData) => {
     updatesContents.appendChild(createUpdate(updateData));
   });
-  (document.getElementById("updatesButton") as HTMLButtonElement).className =
-    "visible";
+  (document.getElementById("updatesButton") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
  * Loads the contents of the tiers tab and makes the tiers tab bar button visible
  * @param tiers Project tiers data
  */
-function loadTiers(tiers: Tier[]) {
-  let tiersContents = document.getElementById("tiersContents") as HTMLElement;
+function loadTiers(tiers: Tier[]): void {
+  const tiersContents = document.getElementById("tiersContents") as HTMLElement;
   tiers.forEach((tierData) => {
     tiersContents.appendChild(createTier(tierData));
   });
-  (document.getElementById("tiersButton") as HTMLButtonElement).className =
-    "visible";
+  (document.getElementById("tiersButton") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
  * Loads the contents of the FAQ tab and makes the FAQ tab bar button visible
  * @param faq Project FAQ data
  */
-function loadFaq(faq: FaqQuestion[]) {
-  let faqContents = document.getElementById("faqContents") as HTMLElement;
+function loadFaq(faq: FaqQuestion[]): void {
+  const faqContents = document.getElementById("faqContents") as HTMLElement;
   faq.forEach((question) => {
     faqContents.appendChild(createFaqQuestion(question));
   });
-  (document.getElementById("faqButton") as HTMLButtonElement).className =
-    "visible";
+  (document.getElementById("faqButton") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
  * Loads the contents of the story tab and makes the story tab bar button visible
  * @param story Project story
  */
-function loadStory(story: string) {
-  let storyContents = document.getElementById("storyContents") as HTMLElement;
-  storyContents.appendChild(document.createTextNode(story));
-  (document.getElementById("storyButton") as HTMLButtonElement).className =
-    "visible";
+function loadStory(story: string): void {
+  const storyContents = document.getElementById("storyContents") as HTMLElement;
+  storyContents.innerHTML = story;
+  (document.getElementById("storyButton") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
@@ -267,23 +256,23 @@ function loadStory(story: string) {
  * @param profilePicturePath Path to the profile picture of the project creator
  * @param username Username of the project creator
  * @param deadline Project deadline
- * @param status Project status
  * @param raised Amount of money this project has raised
  * @param goal The goal this project is trying to reach
  * @param backers The amount of backers this project has
  * @param frontImagePath Path to the front image of the project
+ * @param projectPublic Whether the project is public
  */
 function loadTopData(
   name: string,
   profilePicturePath: string,
   username: string,
   deadline: number,
-  status: ProjectStatus,
   raised: number,
   goal: number,
   backers: number,
-  frontImagePath: string | null
-) {
+  frontImagePath: string | null,
+  projectPublic: boolean
+): void {
   (document.getElementById("projectName") as HTMLElement).appendChild(
     document.createTextNode(name)
   );
@@ -299,7 +288,7 @@ function loadTopData(
       timeDifference(Date.now(), deadline * 1000) + " left"
     )
   );
-  setStatus(status, raised, goal);
+  setStatus(projectPublic, raised, goal);
   (document.getElementById("backers") as HTMLParagraphElement).appendChild(
     document.createTextNode(backers.toString() + " backers")
   );
@@ -313,12 +302,12 @@ function loadTopData(
 /**
  * If the project is live, displays the goal and progress towards it,
  * otherwise displays project status
- * @param status Project status
+ * @param projectPublic Whether or not the project is public
  * @param raised Amount of money this project has raised
  * @param goal The goal this project is trying to reach
  */
-function setStatus(status: ProjectStatus, raised: number, goal: number) {
-  if (status === ProjectStatus.Live) {
+function setStatus(projectPublic: boolean, raised: number, goal: number): void {
+  if (projectPublic) {
     (
       document.getElementById("goalProgressLabel") as HTMLLabelElement
     ).appendChild(
@@ -338,9 +327,8 @@ function setStatus(status: ProjectStatus, raised: number, goal: number) {
       document.getElementById("goalProgressSection") as HTMLElement
     ).style.display = "block";
   } else {
-    (document.getElementById("status") as HTMLElement).appendChild(
-      document.createTextNode(status)
-    );
+    (document.getElementById("status") as HTMLElement).innerText = "Private";
+    //Check for suspended
   }
 }
 
@@ -377,7 +365,7 @@ function createFaqQuestion(question: FaqQuestion): HTMLElement {
  * @returns Tier section element
  */
 function createTier(tierData: Tier): HTMLElement {
-  let tier = Object.assign(document.createElement("section"), {
+  const tier = Object.assign(document.createElement("section"), {
     className: "tier",
   });
   tier.appendChild(getTemplateAsChildNode("tierTemplate"));
@@ -407,8 +395,8 @@ function createTier(tierData: Tier): HTMLElement {
  * @param rewards List of tier rewards
  * @param tierRewardsSection Section the tier rewards will be added to
  */
-function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement) {
-  let tierRewards: HTMLLIElement[] = [];
+function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement): void {
+  const tierRewards: HTMLLIElement[] = [];
   rewards.forEach((reward) => {
     const tierReward = document.createElement("li");
     tierReward.appendChild(document.createTextNode(reward));
@@ -423,12 +411,12 @@ function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement) {
  * @returns Project update section element
  */
 function createUpdate(updateData: ProjectUpdate): HTMLElement {
-  let update = document.createElement("section");
-  let updateBody = Object.assign(document.createElement("section"), {
+  const update = document.createElement("section");
+  const updateBody = Object.assign(document.createElement("section"), {
     className: "updateBody",
   });
   updateBody.appendChild(document.createTextNode(updateData.body));
-  let readMoreButton = Object.assign(document.createElement("button"), {
+  const readMoreButton = Object.assign(document.createElement("button"), {
     innerHTML: "Read more",
     className: "readMoreButton",
   });

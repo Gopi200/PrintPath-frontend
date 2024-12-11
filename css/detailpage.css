@@ -1,5 +1,5 @@
 body {
-    background-color: #f0f0f0;
+    background-color: silver;
 }
 
 label {
@@ -105,7 +105,7 @@ label {
 
         margin-bottom: 10px;
 
-        button:not(.visible, .selectedTabButton) {
+        button:not(.visible) {
             display: none;
         }
 
@@ -113,17 +113,19 @@ label {
             grid-row: 1;
             height: 100%;
             font-size: 1.5em;
-
-
         }
 
         .selectedTabButton {
-            background-color: lightgray;
+            background-color: #485155;
         }
     }
 
     #tabContents>section:not(.selectedTab) {
         display: none;
+    }
+
+    #storyContents {
+        padding: 10px;
     }
 
     #faqContents {
@@ -156,10 +158,8 @@ label {
 
         .tier {
             img {
-                float: left;
                 height: auto;
-                width: auto;
-                max-width: 100%;
+                width: 100%;
             }
 
             h3 {
@@ -198,7 +198,8 @@ label {
         .readMoreButton {
             position: relative;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, 0);
+            margin-top: 5px;
         }
 
         .updateName {
