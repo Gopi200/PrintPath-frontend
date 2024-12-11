@@ -26,10 +26,10 @@ class Notifications {
      * Async function to load the notifications
      */
     public async loadNotifications(): Promise<void> {
-        const notifications: NotificationData[] | boolean = await this.getNotifications();
+        const notifications: {notificationAmount: number, notificationData: NotificationData[]} | boolean = await this.getNotifications();
 
         if (notifications && typeof(notifications) == "object") {
-            notifications.forEach((notification: NotificationData) => {
+            notifications.notificationData.forEach((notification: NotificationData) => {
                 this.createNotification(notification);
             });
         } else {
@@ -40,12 +40,15 @@ class Notifications {
     /**
      * Async function to get the notifications for the user
      */
-    private async getNotifications(): Promise<NotificationData[] | boolean> {
+    private async getNotifications(): Promise<{
+        notificationAmount: number,
+        notificationData : NotificationData[]
+    } | boolean> {
         // TODO: Add Auth header
         const response: Response = await fetch('http://127.0.0.1:4001/notifications', {method: "GET"});
 
         if (response.status === 200) {
-            return await response.json() as NotificationData[];
+            return await response.json() as {notificationAmount: number, notificationData: NotificationData[]};
         } else if (response.status !== 404) {
             RedirectError(response.status.toString(), response.statusText);
         }
