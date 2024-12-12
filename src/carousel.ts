@@ -18,7 +18,7 @@ function init(): void {
 * Creates the carousel slider.
 */
 function createCarousel(): void {
-    const amountOfProjects:number = 7;
+    const amountOfProjects: number = 7;
     for (let index: number = 0; index < amountOfProjects; index++) {
         createProject(index);
     }
@@ -31,9 +31,11 @@ function createCarousel(): void {
 function showProjectInfo(amountOfProjects:number): void {
     hideProjectInfo(amountOfProjects);
     const projects:HTMLCollection = document.getElementsByClassName('project');
-    const infoBox:Element = projects[Math.floor(amountOfProjects / 2)].lastElementChild as Element;
+    const infoBox:Element = projects[3].lastElementChild as Element;
     infoBox.className += ' show-info';
+    projects[3].className += ' active';
 }
+
 
 /**
  * Hides all infoboxes currently displayed.
@@ -43,9 +45,11 @@ function hideProjectInfo(amountOfProjects:number): void {
     const projects:HTMLCollection = document.getElementsByClassName('project');
     for (let index: number = 0; index < amountOfProjects; index++) {
         const infoBox:Element = projects[index].lastElementChild as Element;
-        if (infoBox.classList.contains('show-info')) {
+        if (infoBox.classList.contains('show-info') && projects[index].classList.contains('active')) {
             infoBox.classList.remove('show-info');
-        }        
+            projects[index].classList.remove('active');
+        }
+
     }
 }
 /**
@@ -54,10 +58,11 @@ function hideProjectInfo(amountOfProjects:number): void {
  */
 function createProject(index: number): void {
     const project = document.createElement('section');
-    project.className = 'project';
+    project.className = `project-${index}`;
+    project.classList.add('project')
 
     const image = document.createElement('img');
-    image.src = `https://placehold.co/700x350?text=Project%20${index}`;
+    image.src = `https://placehold.co/700x350/000000/FFF?text=Project%20${index}`;
     image.alt = 'Project Image';
     image.className = 'project-image'
 
@@ -94,17 +99,17 @@ function structureProject(infoBox: HTMLElement, title: HTMLParagraphElement, con
  * @param project The given project.
  */
 function showProject(project: HTMLElement): void {
-    const projectContainer:HTMLElement = document.getElementById('projects') as HTMLElement;
+    const projectContainer: HTMLElement = document.getElementById('projects') as HTMLElement;
     projectContainer.appendChild(project);
 }
 /**
  * Deletes everything in the HTMLElement with the ID: 'projects' and adds the given projects to HTMLElement with the ID: 'projects'.
  * @param projects The given projects.
  */
-function showProjects(projects:HTMLElement[]): void {
-    const projectContainer:HTMLElement = document.getElementById('projects') as HTMLElement;
+function showProjects(projects: HTMLElement[]): void {
+    const projectContainer: HTMLElement = document.getElementById('projects') as HTMLElement;
     projectContainer.innerHTML = '';
-    projects.forEach((project) => { 
+    projects.forEach((project) => {
         projectContainer.innerHTML += project.outerHTML;
     });
 }
@@ -113,30 +118,29 @@ function showProjects(projects:HTMLElement[]): void {
 * Moves left when left arrow has has been clicked.
 */
 function moveLeft(): void {
-    const projects:HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
-    const movedProject:HTMLElement = projects.shift() as HTMLElement;
+    console.log('moveleft')
+    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
+    const movedProject: HTMLElement = projects.shift() as HTMLElement
     projects.push(movedProject);
     showProjects(projects);
     showProjectInfo(projects.length);
-    moveLeftAnimation(projects.length);
+    const projectsContainer = document.getElementById("projects") as HTMLElement;
+    projectsContainer.classList.add('slide-left');
+
 };
 
-function moveLeftAnimation(amountOfProjects:number): void {
-    const projects:HTMLElement = document.getElementById('projects') as HTMLElement;
-    for (let index:number = 0; index < amountOfProjects; index++) {
-        const project:HTMLElement = projects.children.item(index) as HTMLElement;
-        project.style.animation = 'slide-in 1s ease-in-out';
-    }
-}
 /** 
  * Moves right when right arrow has has been clicked.
  */
 function moveRight(): void {
-    const projects:HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
-    const movedProject:HTMLElement = projects.pop() as HTMLElement;
+    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
+    const movedProject: HTMLElement = projects.pop() as HTMLElement;
     projects.unshift(movedProject);
     showProjects(projects);
     showProjectInfo(projects.length);
+    const projectsContainer = document.getElementById("projects") as HTMLElement;
+    projectsContainer.classList.add('slide-right')
 };
 
 init();
+
