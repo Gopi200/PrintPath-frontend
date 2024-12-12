@@ -11,7 +11,13 @@ async function init(): Promise<void> {
             }
         );
         let description = await response.json();
-        console.log(description);
+        console.log(description.description);
+        if (description) {
+            let aboutMe = document.getElementById("aboutMe")
+            if (aboutMe) {
+                aboutMe.innerText = description.description
+            }
+        }
     } catch (error) {
         console.error("Fetch error:", error);
     }
