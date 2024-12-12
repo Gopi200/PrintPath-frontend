@@ -1,7 +1,8 @@
 body {
-    position: fixed;
     background-color: rgb(226, 226, 226);
-    width: 100vw
+    width: 100vw;
+    overflow-x: hidden;
+    margin: 0;
 }
 
 #call-to-actions {
@@ -40,20 +41,17 @@ body {
     background-color: rgb(114, 114, 114);
 }
 
-.arrow {
-    width: 75px;
-    transition: transform 300ms;
-}
-
-.arrow:hover {
-    transform: scale(1.4);
-}
 
 #projects {
     --project-width: 700px;
+    --project-gap: 20px;
     display: grid;
-    gap: 20px;
+    gap: var(--project-gap);
     grid-template-columns: repeat(7, var(--project-width));
+    position: absolute; /* or absolute */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .project {
@@ -62,16 +60,15 @@ body {
     height: 350px;
     width: var(--project-width);
     --project-border-radius: 20px;
-}
-.move-left {
-    transform: translateX(var(--project-width));
+    opacity: 20%;
+    transform: scale(0.8);
 }
 
-.move-right {
 
-}
 .project-image {
     border-radius: var(--project-border-radius);
+    height: 100%; /* gives the images an appropriate size to fit in the project */
+    width: 100%;
 }
 
 .info-box {
@@ -104,3 +101,35 @@ body {
     display: inline;
 }
 
+.project.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+#arrows {
+    z-index: 1;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 800px;
+}
+
+.arrow {
+    border: solid black;
+    border-width: 0 20px 20px 0;
+    display: inline-block;
+    padding: 50px;
+}
+
+#right-arrow {
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    
+}
+
+#left-arrow {
+    transform: rotate(135deg);
+    -webkit-transform: rotate(135deg);
+}
