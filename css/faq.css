@@ -71,3 +71,7 @@ a :hover{
     padding: 1%;
     color: rgb(71, 149, 223);
 }
+
+p{
+    font-size: 18px;
+}
