@@ -106,6 +106,19 @@ body {
     opacity: 1;
 }
 
+.project-link:has(>.project:not(.active)) {
+    pointer-events: none;
+}
+
+.project-link {
+    color: rgb(0, 0, 0);
+    transition: transform 300ms;
+}
+
+.project-link:hover {
+    transform: scale(1.1);
+}
+
 #arrows {
     z-index: 1;
     position: fixed;
@@ -114,6 +127,7 @@ body {
     transform: translate(-50%, -50%);
     display: flex;
     gap: 800px;
+    pointer-events: none;
 }
 
 .arrow {
@@ -121,15 +135,26 @@ body {
     border-width: 0 20px 20px 0;
     display: inline-block;
     padding: 50px;
+    pointer-events: auto;
 }
 
 #right-arrow {
     transform: rotate(-45deg);
     -webkit-transform: rotate(-45deg);
+    transition: transform 300ms;
     
 }
 
 #left-arrow {
     transform: rotate(135deg);
     -webkit-transform: rotate(135deg);
+    transition: transform 300ms;
+}
+
+#left-arrow:hover {
+    transform: scale(1.2) rotate(135deg);
+}
+
+#right-arrow:hover {
+    transform: scale(1.2) rotate(-45deg);
 }
