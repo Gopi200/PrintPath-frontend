@@ -1,3 +1,10 @@
+export interface Projects {
+    username:string;
+    createdAt:number;
+    description:string;
+    name:string;
+    frontImagePath:string;
+}
 /**
  * adds eventListeners to left and right arrow and creates the carousel.
  */
@@ -11,16 +18,29 @@ function init(): void {
     leftArrow.addEventListener('click', () => { moveLeft(); });
     rightArrow.addEventListener('click', () => { moveRight(); });
 
-    createCarousel();
+    void createCarousel();
 };
 
 /** 
 * Creates the carousel slider.
 */
-function createCarousel(): void {
+async function createCarousel(): Promise<void> {
     const amountOfProjects: number = 7;
+    const dummyProject:Projects = {
+        name: 'No project found!',
+        description: 'consider creating your own project!',
+        frontImagePath: 'https://placehold.co/700x350?text=:%27(',
+        createdAt: 0,
+        username: '',
+    }
+    const allProjects:Projects[] = await getProjects(amountOfProjects);
     for (let index: number = 0; index < amountOfProjects; index++) {
-        createProject(index);
+        if (index >= allProjects.length) {
+            createProject(dummyProject);
+        }
+        else {
+            createProject(allProjects[index]);
+        }
     }
     showProjectInfo(amountOfProjects);
 }
@@ -54,15 +74,14 @@ function hideProjectInfo(amountOfProjects:number): void {
 }
 /**
  * Creates all the elements inside a project.
- * @param index TODO: remove index.
+ * @param projectData all the data in a project.
  */
-function createProject(index: number): void {
+function createProject(projectData:Projects): void {
     const project = document.createElement('section');
-    project.className = `project-${index}`;
     project.classList.add('project')
 
     const image = document.createElement('img');
-    image.src = `https://placehold.co/700x350/000000/FFF?text=Project%20${index}`;
+    image.src = projectData.frontImagePath;
     image.alt = 'Project Image';
     image.className = 'project-image'
 
@@ -71,14 +90,25 @@ function createProject(index: number): void {
 
     const title = document.createElement('p');
     title.className = 'project-title';
-    title.textContent = 'title';
+    title.textContent = projectData.name;
 
     const content = document.createElement('p');
-    content.textContent = 'In this llanfairpwllgwyngyllgogogoch, you can move multiple positioned elements around, associating them with different anchors. This example demonstrates how an anchor can be associated with multiple positioned elements, but an anchor-positioned element can only be associated with a single anchor at a time, the anchor defined by the anchor-position property.';
+    content.textContent = projectData.description;
 
-    structureProject(infoBox, title, content, image, project);
-
+    const link = document.createElement('a');
+    link.href = `detailpage.html?username=${projectData.username}&createdAt=${projectData.createdAt}`;
+    link.className = 'project-link';
+    structureProject(infoBox, title, content, image, project, link);
 }
+
+async function getProjects(amountOfProjects:number): Promise<Projects[]> {
+    const response:Response = await fetch(`http://localhost:4001/carousel?amount=${amountOfProjects}`, {method:'GET'});
+    // await response.json();
+    return await response.json() as Projects[];
+    // console.log(await response.json());
+}
+
+
 /**
  * Structures the project HTMLElement.
  * @param infoBox The infobox of the project.
@@ -86,21 +116,23 @@ function createProject(index: number): void {
  * @param content The description of the project.
  * @param image The thumbnail of the project.
  * @param project The parent element containing all the previous elements.
+ * @param link The link to the detailpage of the project.
  */
-function structureProject(infoBox: HTMLElement, title: HTMLParagraphElement, content: HTMLParagraphElement, image: HTMLImageElement, project: HTMLElement): void {
+function structureProject(infoBox: HTMLElement, title: HTMLParagraphElement, content: HTMLParagraphElement, image: HTMLImageElement, project: HTMLElement, link:HTMLAnchorElement): void {
     infoBox.appendChild(title);
     infoBox.appendChild(content);
     project.appendChild(image);
     project.appendChild(infoBox);
-    showProject(project);
+    link.appendChild(project);
+    showProject(link);
 }
 /**
  * Appends the given project to the HTMLElement with the ID: 'projects'.
- * @param project The given project.
+ * @param link The given project.
  */
-function showProject(project: HTMLElement): void {
+function showProject(link: HTMLElement): void {
     const projectContainer: HTMLElement = document.getElementById('projects') as HTMLElement;
-    projectContainer.appendChild(project);
+    projectContainer.appendChild(link);
 }
 /**
  * Deletes everything in the HTMLElement with the ID: 'projects' and adds the given projects to HTMLElement with the ID: 'projects'.
@@ -118,8 +150,7 @@ function showProjects(projects: HTMLElement[]): void {
 * Moves left when left arrow has has been clicked.
 */
 function moveLeft(): void {
-    console.log('moveleft')
-    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
+    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project-link')) as HTMLElement[];
     const movedProject: HTMLElement = projects.shift() as HTMLElement
     projects.push(movedProject);
     showProjects(projects);
@@ -133,7 +164,7 @@ function moveLeft(): void {
  * Moves right when right arrow has has been clicked.
  */
 function moveRight(): void {
-    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project')) as HTMLElement[];
+    const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project-link')) as HTMLElement[];
     const movedProject: HTMLElement = projects.pop() as HTMLElement;
     projects.unshift(movedProject);
     showProjects(projects);
