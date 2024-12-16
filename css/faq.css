@@ -1,16 +1,16 @@
-*{
+* {
     margin: 0;
     padding: 0;
 }
 
-#questionSelect{
+#questionSelect {
     border-top: 2px solid lightgray;
     border-bottom: 2px solid lightgray;
     margin: 3%;
     padding: 0.5%;
 }
 
-#title{
+#title {
     display: flex;
     justify-content: center;
     font-size: 2rem;
@@ -37,53 +37,53 @@ a {
     text-decoration: none;
 }
 
-a :hover{
+a :hover {
     text-decoration: underline;
 }
 
-.topic h3{
+.topic h3 {
     font-size: 1.7rem;
     padding: 1vh;
     background-color: lightgrey;
     box-shadow: inset 0px 0px 5px 0px rgb(98, 98, 98);
-    
+
 }
 
-.topic h3 :hover{
+.topic h3 :hover {
     text-decoration: underline;
 }
 
-.topic{
+.topic {
     display: flex;
     flex-direction: column;
 }
 
-.questionTitle{
+.questionTitle {
     font-weight: bold;
 }
 
-.hidden{
+.hidden {
     display: none;
 }
 
-.see-all{
+.see-all {
     text-align: right;
     padding: 1%;
     color: rgb(71, 149, 223);
 }
 
-p{
+p {
     font-size: 18px;
 }
 
-#contact{
+#contact {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-bottom: 2vh;
 }
 
-#contact a{
+#contact a {
     color: gray;
     text-decoration: underline;
 }

@@ -130,10 +130,10 @@ function buildFooter(): HTMLElement {
     const linkSection: HTMLElement = document.createElement("section");
     linkSection.id = "link-section";
 
-    const footerLinkElements: {label: string, href: string}[] = [
-        {"label": "Contact", "href": "/html/contact-page"},
-        {"label": "FAQ", "href": "/html/faq"},
-        {"label": "Terms & Conditions", "href": "/html/terms-and-conditions"},
+    const footerLinkElements: { label: string, href: string }[] = [
+        { "label": "Contact", "href": "/html/contact-page" },
+        { "label": "FAQ", "href": "/html/faq" },
+        { "label": "Terms & Conditions", "href": "/html/terms-and-conditions" },
     ];
 
     footerLinkElements.forEach((element): void => {

@@ -1,11 +1,11 @@
-async function init(){
+async function init() {
     const topic = getTopic()
     setTitle(topic)
     const questions = await getFaqQuestions(topic)
     sendToHTML(questions);
 }
 
-async function getFaqQuestions(topic:string | null) {
+async function getFaqQuestions(topic: string | null) {
     // vraag de FAQ op
     const response = await fetch('http://127.0.0.1:4001/topic/' + topic);
     // sla de FAQ op in een variabele
@@ -14,20 +14,20 @@ async function getFaqQuestions(topic:string | null) {
     return result;
 }
 
-function getTopic(){
+function getTopic() {
     // kijk naar de tekst na het vraagteken in de url
-    const queryString:string = window.location.search;
+    const queryString: string = window.location.search;
     // verander deze tekst in een bruikbare parameter
     const urlParams: URLSearchParams = new URLSearchParams(queryString);
     // geef deze parameter door naar de volgende functie
     return urlParams.get('topic');
 }
 
-function sendToHTML(results:any){
+function sendToHTML(results: any) {
     for (let i = 0; i < results.questions.length; i++) {
         const article = document.getElementById("questions")!;
         //creëer een niew 'section' element met een 'a' element erin
-        const section:HTMLElement = document.createElement("section");
+        const section: HTMLElement = document.createElement("section");
         section.className = "questionBox"
         const P1 = document.createElement("p");
         const P2 = document.createElement("p");
@@ -41,15 +41,15 @@ function sendToHTML(results:any){
         const answer = document.createTextNode(results.answers[i] + "...");
         const readMore = document.createTextNode("read more")
 
-        
+
         P1.className = "question";
         P2.classList.add("answer", "closed");
         P3.className = "readMore";
         section.addEventListener("click", () => {
             P2.classList.toggle("closed")
         })
-            
-        
+
+
         // nest alle nieuwe nodes op correcte wijze
         // a.appendChild(section);
         P1.appendChild(question)
@@ -64,10 +64,10 @@ function sendToHTML(results:any){
     }
 }
 
-function setTitle(topic: string | null){
-    if(typeof topic == "string"){
+function setTitle(topic: string | null) {
+    if (typeof topic == "string") {
         document.getElementById("topic")!.innerText = "Questions in the topic '" + topic + "'";
-    }else{
+    } else {
         document.getElementById("topic")!.innerText = "error";
     }
 }
