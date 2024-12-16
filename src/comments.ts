@@ -1,12 +1,6 @@
 import { RedirectError } from "./error.js";
 import { getTemplateAsChildNode, timeDifference } from "./utils.js";
 
-export const enum CommentorStatus {
-  None = "",
-  Backer = "Backer",
-  Creator = "Creator",
-}
-
 interface ReplyData {
   content: string;
   sentAt: number;
@@ -98,7 +92,7 @@ function placeReply(
  * Makes the comment bar visible if the user is logged in, adds submit listener
  */
 export function loadCommentBar(): void {
-  const commentBar = document.getElementById("commentBar") as HTMLFormElement;
+  const commentBar = document.getElementById("comment-bar") as HTMLFormElement;
   if (localStorage.getItem("authToken")) {
     commentBar.style.display = "block";
     commentBar.addEventListener("submit", (event) => {
@@ -114,32 +108,32 @@ export function loadCommentBar(): void {
  */
 function createCommentBase(commentData: ReplyData): HTMLElement {
   const comment = document.createElement("section");
-  comment.appendChild(getTemplateAsChildNode("commentBaseTemplate"));
+  comment.appendChild(getTemplateAsChildNode("comment-base-template"));
   (
-    comment.getElementsByClassName("commentorLink")[0] as HTMLAnchorElement
+    comment.getElementsByClassName("commentor-link")[0] as HTMLAnchorElement
   ).href = ""; //TODONTS link to user profile
   (
-    comment.getElementsByClassName("commentorProfile")[0] as HTMLImageElement
+    comment.getElementsByClassName("commentor-profile")[0] as HTMLImageElement
   ).src = commentData.profilePicturePath;
   comment
-    .getElementsByClassName("commentorName")[0]
+    .getElementsByClassName("commentor-name")[0]
     .appendChild(document.createTextNode(commentData.username));
   comment
-    .getElementsByClassName("commentTimeSince")[0]
+    .getElementsByClassName("comment-time-since")[0]
     .appendChild(
       document.createTextNode(
         timeDifference(commentData.sentAt * 1000, Date.now()) + " ago"
       )
     );
   comment
-    .getElementsByClassName("commentorStatus")[0]
+    .getElementsByClassName("commentor-status")[0]
     .appendChild(
       document.createTextNode(
-        parseSenderStatus(commentData.User_email, commentData.isBacker)
+        parseSenderStatus(commentData.username, commentData.isBacker)
       )
     );
   comment
-    .getElementsByClassName("commentContent")[0]
+    .getElementsByClassName("comment-content")[0]
     .appendChild(document.createTextNode(commentData.content));
   return comment;
 }
@@ -239,7 +233,7 @@ function createReplies(
       innerHTML: "Reply",
     });
     replyButton.addEventListener("click", () => {
-      const replyBar = document.getElementById("replyBar");
+      const replyBar = document.getElementById("reply-bar");
       if (replyBar !== null) {
         replyBar.parentElement?.removeChild(replyBar);
       }
@@ -259,16 +253,16 @@ function createReplies(
 
 /**
  * Checks the status of the commentor
- * @param User_email User email of the commentor
+ * @param username Username of the commentor
  * @param isBacker Whether the commentor is a backer or not
  * @returns
  */
-function parseSenderStatus(User_email: string, isBacker: number | null): string {
-  const projectUserEmail = new URLSearchParams(window.location.search).get(
-    "User_email"
+function parseSenderStatus(username: string, isBacker: number | null): string {
+  const projectUsername = new URLSearchParams(window.location.search).get(
+    "username"
   ) as string;
   let senderStatus: string = "";
-  if (projectUserEmail === User_email) {
+  if (projectUsername === username) {
     senderStatus = "Creator";
   } else if (isBacker === 1) {
     senderStatus = "Backer";
@@ -284,7 +278,7 @@ function parseSenderStatus(User_email: string, isBacker: number | null): string 
  */
 function createReplyBar(User_email: string, sentAt: number): HTMLFormElement {
   const replyBar = Object.assign(document.createElement("form"), {
-    id: "replyBar",
+    id: "reply-bar",
   });
   replyBar.addEventListener("submit", function (event) {
     commentBarSubmit(this, event, User_email, sentAt);
@@ -355,7 +349,7 @@ class Replies {
    */
   private moreReplies(User_email: string, sentAt: number): HTMLButtonElement {
     const moreRepliesButton = Object.assign(document.createElement("button"), {
-      className: "moreRepliesButton",
+      className: "more-replies-button",
       innerHTML: "More replies",
     });
     moreRepliesButton.addEventListener("click", () => {void this.getMoreReplies(User_email, sentAt)});
@@ -386,7 +380,7 @@ class Replies {
         Object.assign(createCommentBase(replyData), {
           className: "reply",
         }),
-        this.repliesElement.getElementsByClassName("moreRepliesButton")[0]
+        this.repliesElement.getElementsByClassName("more-replies-button")[0]
       );
     });
   }
@@ -397,7 +391,7 @@ class Replies {
   private removeMoreReplies(): void {
     if (this.loadedReplyAmount === this.replyAmount) {
       this.repliesElement.removeChild(
-        this.repliesElement.getElementsByClassName("moreRepliesButton")[0]
+        this.repliesElement.getElementsByClassName("more-replies-button")[0]
       );
     }
   }

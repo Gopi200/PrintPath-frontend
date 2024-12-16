@@ -24,7 +24,7 @@ body {
     font-size: 32px;
 }
 
-#searchButton {
+#search-button {
     max-height: 100%;
     vertical-align: middle;
     cursor: pointer;
@@ -35,13 +35,13 @@ body {
     margin-right: 5%;
 }
 
-#filterDropdownButton {
+#filter-dropdown-button {
     width: 100%;
     height: 50px;
     font-size: 35px;
 }
 
-#filterDropdownButton::after {
+#filter-dropdown-button::after {
     background: url("../assets/filter_icon.png") no-repeat;
     background-size: cover;
     content: "";
@@ -50,11 +50,11 @@ body {
     height: 40px;
 }
 
-#filterDropdownContent:not(.active) {
+#filter-dropdown-content:not(.active) {
     display: none;
 }
 
-#autocompleteSection {
+#autocomplete-section {
 
     section {
         cursor: pointer;
@@ -65,17 +65,17 @@ body {
     }
 }
 
-#tagsSearch {
+#tags-search {
     background-color: white;
     display: inline-block;
     border: 1px solid gray;
 
-    input:not(#tagsSearchInput) {
+    input:not(#tags-search-input) {
         cursor: pointer;
     }
 }
 
-#projectSection {
+#project-section {
     display: grid;
     width: 90%;
     grid-template-columns: repeat(6, 15.833333333%);
@@ -86,40 +86,40 @@ body {
 }
 
 @media screen and (max-width: 3400px) {
-    #projectSection {
+    #project-section {
         grid-template-columns: repeat(5, 19.2%);
         column-gap: 1%
     }
 }
 
 @media screen and (max-width: 2700px) {
-    #projectSection {
+    #project-section {
         grid-template-columns: repeat(4, 24.25%);
         column-gap: 1%
     }
 }
 
 @media screen and (max-width: 2100px) {
-    #projectSection {
+    #project-section {
         grid-template-columns: 32% 32% 32%;
         column-gap: 2%
     }
 }
 
 @media screen and (max-width: 1400px) {
-    #projectSection {
+    #project-section {
         grid-template-columns: 47.5% 47.5%;
         column-gap: 5%
     }
 }
 
 @media screen and (max-width: 700px) {
-    #projectSection {
+    #project-section {
         grid-template-columns: 100%;
     }
 }
 
-.projectCard {
+.project-card {
     background-color: silver;
     width: 100%;
     border-radius: 10px;
@@ -128,53 +128,53 @@ body {
     color: black;
 }
 
-.projectStatusSection {
+.project-status-section {
     background-color: darkgray;
     padding-top: 5px;
     padding-bottom: 5px;
 }
 
-.projectStatus {
+.project-status {
     display: inline-block;
     margin: 10px;
     font-size: 32px;
 }
 
-.projectProgress {
+.project-progress {
     float: right;
     margin: 10px;
     font-size: 32px;
 }
 
-.projectName {
+.project-name {
     text-align: center;
     margin: 25px;
 }
 
-.frontImageWrapper {
+.front-image-wrapper {
     display: flex;
     width: 100%;
     height: 250px;
 }
 
-.frontImage {
+.front-image {
     height: 100%;
     width: 100%;
     object-fit: cover;
 }
 
-.projectStatistics {
+.project-statistics {
     display: grid;
     border-bottom: 1px solid darkgray;
 }
 
-.creatorSection {
+.creator-section {
     grid-row: 1 / 4;
     height: 100%;
     width: 100%;
 }
 
-.creatorLink {
+.creator-link {
     display: inline-block;
     position: relative;
     top: 50%;
@@ -188,7 +188,7 @@ body {
     font-size: 24px;
     left: 10px;
 
-    .creatorProfile {
+    .creator-profile {
         width: 40px;
         height: 40px;
         border-radius: 50%;
@@ -198,32 +198,32 @@ body {
     }
 }
 
-.projectBackers {
+.project-backers {
     grid-column: 2;
     grid-row: 1;
 
     margin: 5px;
 }
 
-.projectTiers {
+.project-tiers {
     grid-column: 2;
     grid-row: 2;
 
     margin: 5px;
 }
 
-.projectDeadline {
+.project-deadline {
     grid-column: 2;
     grid-row: 3;
 
     margin: 5px;
 }
 
-.projectDescription {
+.project-description {
     margin-left: 5px;
 }
 
-#pageSection {
+#page-section {
     display: inline-block;
     position: relative;
     left: 50%;
@@ -232,7 +232,7 @@ body {
     margin-bottom: 50px;
 }
 
-#tagsSearch {
+#tags-search {
     display: inline-block;
     overflow: visible;
     min-width: 10px;

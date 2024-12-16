@@ -14,18 +14,18 @@ label {
     border-radius: 10px;
     padding-bottom: 10px;
 
-    #topData {
+    #top-data {
         display: block;
         height: 60vh;
         overflow: hidden;
 
-        #projectName {
+        #project-name {
             font-size: 40px;
             margin-bottom: 10px;
         }
 
         @media screen and (min-width: 1900px) {
-            #projectName {
+            #project-name {
                 font-size: 80px;
             }
 
@@ -38,31 +38,31 @@ label {
             }
         }
 
-        #frontImageWrapper {
+        #front-image-wrapper {
             float: left;
             display: flex;
             height: 56vh;
             width: 66%;
             padding: 2vh;
 
-            #frontImage {
+            #front-image {
                 height: 100%;
                 width: 100%;
                 object-fit: cover;
             }
         }
 
-        #creatorText {
+        #creator-text {
             display: inline;
 
-            #creatorLink {
+            #creator-link {
                 text-decoration: none;
                 color: black;
                 background-color: lightgray;
                 border-radius: 999px;
                 padding: 10px;
 
-                #creatorProfile {
+                #creator-profile {
                     width: 50px;
                     height: 50px;
                     border-radius: 50%;
@@ -72,7 +72,7 @@ label {
                 }
 
                 @media screen and (max-width: 1900px) {
-                    #creatorProfile {
+                    #creator-profile {
                         width: 30px;
                         height: 30px;
                     }
@@ -80,16 +80,16 @@ label {
             }
         }
 
-        #goalProgressSection {
+        #goal-progress-section {
 
-            #goalProgressLabel {
+            #goal-progress-label {
                 display: block;
             }
 
             margin-top: 20px;
             display: none;
 
-            #goalProgress {
+            #goal-progress {
                 width: 30%;
                 height: 3vh;
                 appearance: none;
@@ -98,7 +98,7 @@ label {
         }
     }
 
-    #tabBar {
+    #tab-bar {
         display: grid;
 
         height: 10vh;
@@ -115,37 +115,37 @@ label {
             font-size: 1.5em;
         }
 
-        .selectedTabButton {
+        .selected-tab-button {
             background-color: #485155;
         }
     }
 
-    #tabContents>section:not(.selectedTab) {
+    #tab-contents>section:not(.selected-tab) {
         display: none;
     }
 
-    #storyContents {
+    #story-contents {
         padding: 10px;
     }
 
-    #faqContents {
-        .faqQuestionName {
+    #faq-contents {
+        .faq-question-name {
             text-align: left;
             width: 100%;
             font-size: 24px;
         }
 
-        .faqQuestionName::after {
+        .faq-question-name::after {
             content: "▼";
             float: right;
         }
 
-        .faqQuestionAnswer:not(.active) {
+        .faq-question-answer:not(.active) {
             display: none;
         }
     }
 
-    #tiersContents {
+    #tiers-contents {
         display: grid;
         width: 100%;
         grid-template-columns: 40% 40%;
@@ -174,47 +174,47 @@ label {
                 float: right;
             }
 
-            .tierPrice {
+            .tier-price {
                 clear: right;
                 margin-top: 0px;
                 margin-right: 10px;
                 float: right;
             }
 
-            .tierDescription {
+            .tier-description {
                 margin-left: 10px;
                 clear: left;
                 float: left;
             }
 
-            .tierRewards {
+            .tier-rewards {
                 clear: left;
                 float: left;
             }
         }
     }
 
-    #updatesContents {
-        .readMoreButton {
+    #updates-contents {
+        .read-more-button {
             position: relative;
             left: 50%;
             transform: translate(-50%, 0);
             margin-top: 5px;
         }
 
-        .updateName {
+        .update-name {
             text-align: center;
         }
 
-        .updateBody:not(.active) {
+        .update-body:not(.active) {
             max-height: 200px;
             overflow: hidden;
             mask-image: linear-gradient(white 80%, transparent);
         }
     }
 
-    #commentsContents {
-        #commentBar {
+    #comments-contents {
+        #comment-bar {
             display: none;
         }
 
@@ -222,43 +222,43 @@ label {
             .comment {
                 margin-top: 10px;
 
-                .commentorProfile {
+                .commentor-profile {
                     max-width: 40px;
                     max-height: 40px;
                     border-radius: 50%;
                     float: left;
                 }
 
-                .commentorName {
+                .commentor-name {
                     display: inline;
                 }
 
-                .commentTimeSince {
+                .comment-time-since {
                     display: inline;
                 }
 
-                .commentTimeSince::before {
+                .comment-time-since::before {
                     content: " • ";
                 }
 
-                .commentTimeSince::after {
+                .comment-time-since::after {
                     content: " • ";
                 }
 
-                .commentorStatus {
+                .commentor-status {
                     display: inline;
                 }
 
-                .commentContent {
+                .comment-content {
                     margin-left: 40px;
                 }
 
-                .moreRepliesButton {
+                .more-replies-button {
                     position: relative;
                     left: 50%;
                 }
 
-                .commentorStatusBackground {
+                .commentor-status-background {
                     background-color: lightgray;
                     border-radius: 999px;
                     padding: 10px

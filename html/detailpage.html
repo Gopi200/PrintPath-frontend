@@ -12,55 +12,55 @@
 </head>
 
 <body>
-    <template id="tierTemplate">
-        <img class="tierImage" />
-        <h3 class="tierName"></h3>
-        <button class="tierBuyButton">Buy</button>
-        <p class="tierPrice"></p>
-        <p class="tierDescription"></p>
-        <ul class="tierRewards"></ul>
+    <template id="tier-template">
+        <img class="tier-image" />
+        <h3 class="tier-name"></h3>
+        <button class="tier-buy-button">Buy</button>
+        <p class="tier-price"></p>
+        <p class="tier-description"></p>
+        <ul class="tier-rewards"></ul>
     </template>
 
-    <template id="commentBaseTemplate">
-        <a class="commentorLink">
-            <img class="commentorProfile" />
-            <p class="commentorName"></p>
+    <template id="comment-base-template">
+        <a class="commentor-link">
+            <img class="commentor-profile" />
+            <p class="commentor-name"></p>
         </a>
-        <p class="commentTimeSince"></p>
-        <span class="commentorStatusBackground">
-            <p class="commentorStatus"></p>
+        <p class="comment-time-since"></p>
+        <span class="commentor-status-background">
+            <p class="commentor-status"></p>
         </span>
-        <p class="commentContent"></p>
+        <p class="comment-content"></p>
     </template>
 
     <main>
         <section id="details">
-            <section id="topData">
-                <section id="frontImageWrapper"><img id="frontImage" /></section>
-                <h1 id="projectName"></h1>
-                <p id="creatorText">Created by <a id="creatorLink"><img id="creatorProfile" /></a></p>
-                <section id="goalProgressSection">
-                    <label id="goalProgressLabel" for="goalProgress"></label>
-                    <progress id="goalProgress"></progress>
+            <section id="top-data">
+                <section id="front-image-wrapper"><img id="front-image" /></section>
+                <h1 id="project-name"></h1>
+                <p id="creator-text">Created by <a id="creator-link"><img id="creator-profile" /></a></p>
+                <section id="goal-progress-section">
+                    <label id="goal-progress-label" for="goal-progress"></label>
+                    <progress id="goal-progress"></progress>
                 </section>
                 <p id="status"></p>
                 <p id="backers"></p>
-                <p id="timeLeft"></p>
+                <p id="time-left"></p>
             </section>
-            <section id="tabBar">
-                <button id="storyButton" class="button">Story</button>
-                <button id="faqButton" class="button">FAQ</button>
-                <button id="tiersButton" class="button">Tiers</button>
-                <button id="updatesButton" class="button">Updates</button>
-                <button id="commentsButton" class="visible button">Comments</button>
+            <section id="tab-bar">
+                <button id="story-button" class="button">Story</button>
+                <button id="faq-button" class="button">FAQ</button>
+                <button id="tiers-button" class="button">Tiers</button>
+                <button id="updates-button" class="button">Updates</button>
+                <button id="comments-button" class="visible button">Comments</button>
             </section>
-            <section id="tabContents">
-                <section id="storyContents"></section>
-                <section id="faqContents"></section>
-                <section id="tiersContents"></section>
-                <section id="updatesContents"></section>
-                <section id="commentsContents">
-                    <form id="commentBar">
+            <section id="tab-contents">
+                <section id="story-contents"></section>
+                <section id="faq-contents"></section>
+                <section id="tiers-contents"></section>
+                <section id="updates-contents"></section>
+                <section id="comments-contents">
+                    <form id="comment-bar">
                         <input type="text" name="content" />
                         <button type="submit">Send</button>
                     </form>

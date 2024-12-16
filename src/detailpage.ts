@@ -70,7 +70,7 @@ async function loadProjectData(): Promise<void> {
  */
 function resetCommentsOnCommentsOpen(commentAmount: number): void {
   document
-    .getElementById("commentsButton")
+    .getElementById("comments-button")
     ?.addEventListener("click", () => {void resetComments(commentAmount)});
 }
 
@@ -80,7 +80,7 @@ function resetCommentsOnCommentsOpen(commentAmount: number): void {
  */
 function addTabBarListeners(eventHandler: (elementId: string) => unknown): void {
   const tabBarButtons = Array.from(
-    document.getElementById("tabBar")?.children as HTMLCollection
+    document.getElementById("tab-bar")?.children as HTMLCollection
   ) as HTMLButtonElement[];
   tabBarButtons.forEach((element) => {
     element.addEventListener("click", () => eventHandler(element.id));
@@ -92,20 +92,20 @@ function addTabBarListeners(eventHandler: (elementId: string) => unknown): void 
  * @param tabButtonName Name of the button that corresponds to the tab
  */
 function openTab(tabButtonName: string): void {
-  const selectedTabs = document.getElementsByClassName("selectedTab");
+  const selectedTabs = document.getElementsByClassName("selected-tab");
   if (selectedTabs.length > 0) {
-    selectedTabs[0].classList.toggle("selectedTab");
+    selectedTabs[0].classList.toggle("selected-tab");
   }
-  const selectedTabButtons = document.getElementsByClassName("selectedTabButton");
+  const selectedTabButtons = document.getElementsByClassName("selected-tab-button");
   if (selectedTabButtons.length) {
-    selectedTabButtons[0].classList.toggle("selectedTabButton");
+    selectedTabButtons[0].classList.toggle("selected-tab-button");
   }
   (document.getElementById(tabButtonName) as HTMLElement).classList.toggle(
-    "selectedTabButton"
+    "selected-tab-button"
   );
   document
-    .getElementById(tabButtonName.slice(0, -6) + "Contents")
-    ?.setAttribute("class", "selectedTab");
+    .getElementById(tabButtonName.slice(0, -7) + "-contents")
+    ?.setAttribute("class", "selected-tab");
 }
 
 /**
@@ -175,29 +175,29 @@ function loadTabBar(
 ): void {
   let selectedTab = "";
   if (story !== null) {
-    selectedTab = "storyButton";
+    selectedTab = "story-button";
     loadStory(story);
   }
   if (faq !== null) {
     if (selectedTab === "") {
-      selectedTab = "faqButton";
+      selectedTab = "faq-button";
     }
     loadFaq(faq);
   }
   if (tiers !== null) {
     if (selectedTab === "") {
-      selectedTab = "tiersButton";
+      selectedTab = "tiers-button";
     }
     loadTiers(tiers);
   }
   if (updates !== null) {
     if (selectedTab === "") {
-      selectedTab = "updatesButton";
+      selectedTab = "updates-button";
     }
     loadUpdates(updates);
   }
   if (selectedTab === "") {
-    selectedTab = "commentsButton";
+    selectedTab = "comments-button";
   }
   openTab(selectedTab);
 }
@@ -208,12 +208,12 @@ function loadTabBar(
  */
 function loadUpdates(updates: ProjectUpdate[]): void {
   const updatesContents = document.getElementById(
-    "updatesContents"
+    "updates-contents"
   ) as HTMLElement;
   updates.forEach((updateData) => {
     updatesContents.appendChild(createUpdate(updateData));
   });
-  (document.getElementById("updatesButton") as HTMLButtonElement).classList.toggle("visible");
+  (document.getElementById("updates-button") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
@@ -221,11 +221,11 @@ function loadUpdates(updates: ProjectUpdate[]): void {
  * @param tiers Project tiers data
  */
 function loadTiers(tiers: Tier[]): void {
-  const tiersContents = document.getElementById("tiersContents") as HTMLElement;
+  const tiersContents = document.getElementById("tiers-contents") as HTMLElement;
   tiers.forEach((tierData) => {
     tiersContents.appendChild(createTier(tierData));
   });
-  (document.getElementById("tiersButton") as HTMLButtonElement).classList.toggle("visible");
+  (document.getElementById("tiers-button") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
@@ -233,11 +233,11 @@ function loadTiers(tiers: Tier[]): void {
  * @param faq Project FAQ data
  */
 function loadFaq(faq: FaqQuestion[]): void {
-  const faqContents = document.getElementById("faqContents") as HTMLElement;
+  const faqContents = document.getElementById("faq-contents") as HTMLElement;
   faq.forEach((question) => {
     faqContents.appendChild(createFaqQuestion(question));
   });
-  (document.getElementById("faqButton") as HTMLButtonElement).classList.toggle("visible");
+  (document.getElementById("faq-button") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
@@ -245,9 +245,9 @@ function loadFaq(faq: FaqQuestion[]): void {
  * @param story Project story
  */
 function loadStory(story: string): void {
-  const storyContents = document.getElementById("storyContents") as HTMLElement;
+  const storyContents = document.getElementById("story-contents") as HTMLElement;
   storyContents.innerHTML = story;
-  (document.getElementById("storyButton") as HTMLButtonElement).classList.toggle("visible");
+  (document.getElementById("story-button") as HTMLButtonElement).classList.toggle("visible");
 }
 
 /**
@@ -273,17 +273,17 @@ function loadTopData(
   frontImagePath: string | null,
   projectPublic: boolean
 ): void {
-  (document.getElementById("projectName") as HTMLElement).appendChild(
+  (document.getElementById("project-name") as HTMLElement).appendChild(
     document.createTextNode(name)
   );
-  (document.getElementById("creatorProfile") as HTMLImageElement).src =
+  (document.getElementById("creator-profile") as HTMLImageElement).src =
     profilePicturePath;
   const creatorLink = document.getElementById(
-    "creatorLink"
+    "creator-link"
   ) as HTMLAnchorElement;
   creatorLink.appendChild(document.createTextNode(username));
   creatorLink.href = ""; //TODONTS fix link
-  (document.getElementById("timeLeft") as HTMLElement).appendChild(
+  (document.getElementById("time-left") as HTMLElement).appendChild(
     document.createTextNode(
       timeDifference(Date.now(), deadline * 1000) + " left"
     )
@@ -294,7 +294,7 @@ function loadTopData(
   );
 
   if (frontImagePath !== null) {
-    (document.getElementById("frontImage") as HTMLImageElement).src =
+    (document.getElementById("front-image") as HTMLImageElement).src =
       frontImagePath;
   }
 }
@@ -309,22 +309,22 @@ function loadTopData(
 function setStatus(projectPublic: boolean, raised: number, goal: number): void {
   if (projectPublic) {
     (
-      document.getElementById("goalProgressLabel") as HTMLLabelElement
+      document.getElementById("goal-progress-label") as HTMLLabelElement
     ).appendChild(
       document.createTextNode(
         `€${raised.toFixed(2)}/€${goal.toFixed(2)} raised`
       )
     );
     try {
-      (document.getElementById("goalProgress") as HTMLProgressElement).value =
+      (document.getElementById("goal-progress") as HTMLProgressElement).value =
         raised / goal;
     } catch {
       (
-        document.getElementById("goalProgress") as HTMLProgressElement
+        document.getElementById("goal-progress") as HTMLProgressElement
       ).value = 1;
     }
     (
-      document.getElementById("goalProgressSection") as HTMLElement
+      document.getElementById("goal-progress-section") as HTMLElement
     ).style.display = "block";
   } else {
     (document.getElementById("status") as HTMLElement).innerText = "Private";
@@ -341,18 +341,18 @@ function createFaqQuestion(question: FaqQuestion): HTMLElement {
   const faqQuestion = document.createElement("section");
 
   const faqQuestionName = Object.assign(document.createElement("button"), {
-    className: "faqQuestionName",
+    className: "faq-question-name",
   });
   faqQuestionName.appendChild(document.createTextNode(question.name));
   faqQuestionName.addEventListener("click", () => {
     faqQuestion
-      .getElementsByClassName("faqQuestionAnswer")[0]
+      .getElementsByClassName("faq-question-answer")[0]
       .classList.toggle("active");
   });
 
   faqQuestion.appendChild(faqQuestionName);
   const faqQuestionAnswer = Object.assign(document.createElement("p"), {
-    className: "faqQuestionAnswer",
+    className: "faq-question-answer",
   });
   faqQuestionAnswer.appendChild(document.createTextNode(question.answer));
   faqQuestion.appendChild(faqQuestionAnswer);
@@ -368,23 +368,23 @@ function createTier(tierData: Tier): HTMLElement {
   const tier = Object.assign(document.createElement("section"), {
     className: "tier",
   });
-  tier.appendChild(getTemplateAsChildNode("tierTemplate"));
+  tier.appendChild(getTemplateAsChildNode("tier-template"));
   tier
-    .getElementsByClassName("tierName")[0]
+    .getElementsByClassName("tier-name")[0]
     .appendChild(document.createTextNode(tierData.name));
   if (tierData.imagePath !== null) {
-    (tier.getElementsByClassName("tierImage")[0] as HTMLImageElement).src =
+    (tier.getElementsByClassName("tier-image")[0] as HTMLImageElement).src =
       tierData.imagePath;
   }
   tier
-    .getElementsByClassName("tierPrice")[0]
+    .getElementsByClassName("tier-price")[0]
     .appendChild(document.createTextNode("€" + tierData.price.toFixed(2)));
   tier
-    .getElementsByClassName("tierDescription")[0]
+    .getElementsByClassName("tier-description")[0]
     .appendChild(document.createTextNode(tierData.description));
   addTierRewards(
     tierData.rewards,
-    tier.getElementsByClassName("tierRewards")[0] as HTMLElement
+    tier.getElementsByClassName("tier-rewards")[0] as HTMLElement
   );
   //TODONTS Make buy button add tier to shopping cart
   return tier;
@@ -413,19 +413,19 @@ function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement): voi
 function createUpdate(updateData: ProjectUpdate): HTMLElement {
   const update = document.createElement("section");
   const updateBody = Object.assign(document.createElement("section"), {
-    className: "updateBody",
+    className: "update-body",
   });
   updateBody.appendChild(document.createTextNode(updateData.body));
   const readMoreButton = Object.assign(document.createElement("button"), {
     innerHTML: "Read more",
-    className: "readMoreButton",
+    className: "read-more-button",
   });
   readMoreButton.addEventListener("click", () => {
     updateBody.classList.toggle("active");
   });
 
   const updateName = Object.assign(document.createElement("h3"), {
-    className: "updateName",
+    className: "update-name",
   });
   updateName.appendChild(document.createTextNode(updateData.name));
   update.append(updateName, updateBody, readMoreButton);

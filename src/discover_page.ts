@@ -23,10 +23,10 @@ async function init(): Promise<void> {
 
 function addDropdownToggle(): void {
   document
-    .getElementById("filterDropdownButton")
+    .getElementById("filter-dropdown-button")
     ?.addEventListener("click", () => {
       document
-        .getElementById("filterDropdownContent")
+        .getElementById("filter-dropdown-content")
         ?.classList.toggle("active");
     });
 }
@@ -48,7 +48,7 @@ function addSearchListeners(): void {
       }
     });
 
-  document.getElementById("searchButton")?.addEventListener("click", () => {
+  document.getElementById("search-button")?.addEventListener("click", () => {
     searchArea.submit();
   });
 }
@@ -62,10 +62,10 @@ function createTag(content: string): HTMLInputElement {
     value: content,
   });
   const autocompleteSection = document.getElementById(
-    "autocompleteSection"
+    "autocomplete-section"
   ) as HTMLElement;
   autocompleteSection.removeChild(
-    document.getElementById(`autocompleteTag${content}`) as HTMLElement
+    document.getElementById(`autocomplete-tag-${content}`) as HTMLElement
   );
 
   tag.addEventListener("click", () => {
@@ -74,7 +74,7 @@ function createTag(content: string): HTMLInputElement {
       createAutocompleteItem(
         content,
         autocompleteSection,
-        document.getElementById("tagsSearchInput") as HTMLInputElement
+        document.getElementById("tags-search-input") as HTMLInputElement
       )
     );
   });
@@ -99,16 +99,16 @@ class Projects {
     this.page = +(urlSearchParams.get("page") ?? "0");
     (document.getElementById("search-bar") as HTMLInputElement).value =
       this.name;
-    (document.getElementById("usernameSearch") as HTMLInputElement).value =
+    (document.getElementById("username-search") as HTMLInputElement).value =
       this.username;
-    (document.getElementById("finishedCheckBox") as HTMLInputElement).checked =
+    (document.getElementById("finished-checkbox") as HTMLInputElement).checked =
       this.finished;
     this.tags.forEach((tag) => {
       document
-        .getElementById("tagsSearch")
+        .getElementById("tags-search")
         ?.insertBefore(
           createTag(tag),
-          document.getElementById("tagsSearchInput")
+          document.getElementById("tags-search-input")
         );
     });
   }
@@ -126,14 +126,14 @@ class Projects {
 
   private createProjectCard(projectData: ProjectData): void {
     const projectCard = Object.assign(document.createElement("a"), {
-      className: "projectCard",
+      className: "project-card",
       href: `detailpage.html?username=${projectData.username}&createdAt=${projectData.createdAt}`,
     });
     projectCard.appendChild(this.createProjectStatus(projectData.raised));
     projectCard.appendChild(
       Object.assign(document.createElement("h2"), {
         innerText: projectData.name,
-        className: "projectName",
+        className: "project-name",
       })
     );
     projectCard.appendChild(createFrontImage(projectData));
@@ -141,16 +141,15 @@ class Projects {
     projectCard.appendChild(
       Object.assign(document.createElement("p"), {
         innerText: projectData.description,
-        className: "projectDescription",
+        className: "project-description",
       })
     );
 
-    document.getElementById("projectSection")?.appendChild(projectCard);
+    document.getElementById("project-section")?.appendChild(projectCard);
   }
 
   private loadPages(totalPages: number): void {
-    totalPages = 10;
-    const pageSection = document.getElementById("pageSection") as HTMLElement;
+    const pageSection = document.getElementById("page-section") as HTMLElement;
 
     this.createRelativePageButton(pageSection, 0, "↞", totalPages);
 
@@ -192,7 +191,7 @@ class Projects {
       innerHTML: this.page,
       className: "button"
     });
-    if (totalPages !== 1) {
+    if (totalPages > 1) {
       const urlSearchParams = new URLSearchParams(window.location.search);
       relativeButton.addEventListener("click", () => {
         const page = prompt(`Which page to go to? 0-${totalPages - 1}`);
@@ -234,18 +233,18 @@ class Projects {
 
   createProjectStatus(raised: number): HTMLElement {
     const projectStatus = Object.assign(document.createElement("section"), {
-      className: "projectStatusSection",
+      className: "project-status-section",
     });
     projectStatus.appendChild(
       Object.assign(document.createElement("p"), {
         innerText: this.finished? "Finished" : "Live",
-        className: "projectStatus",
+        className: "project-status",
       })
     );
     projectStatus.appendChild(
       Object.assign(document.createElement("p"), {
         innerText: "€" + raised.toFixed(2) + " raised",
-        className: "projectProgress",
+        className: "project-progress",
       })
     );
     return projectStatus;
@@ -254,10 +253,10 @@ class Projects {
 
 function createFrontImage(projectData: ProjectData): HTMLElement {
   const frontImageWrapper = Object.assign(document.createElement("section"), {
-    className: "frontImageWrapper",
+    className: "front-image-wrapper",
   });
   const frontImage = Object.assign(document.createElement("img"), {
-    className: "frontImage",
+    className: "front-image",
   });
   if (projectData.frontImagePath !== null) {
     frontImage.src = projectData.frontImagePath;
@@ -268,19 +267,19 @@ function createFrontImage(projectData: ProjectData): HTMLElement {
 
 function createProjectStatistics(projectData: ProjectData): HTMLElement {
   const projectStatistics = Object.assign(document.createElement("section"), {
-    className: "projectStatistics",
+    className: "project-statistics",
   });
   const creatorSection = Object.assign(document.createElement("section"), {
-    className: "creatorSection",
+    className: "creator-section",
   });
   const creatorLink = Object.assign(document.createElement("a"), {
-    className: "creatorLink",
+    className: "creator-link",
     href: "",
   }); //TODONTS Fix link
   creatorLink.append(
     Object.assign(document.createElement("img"), {
       src: projectData.profilePicturePath,
-      className: "creatorProfile",
+      className: "creator-profile",
     }),
     document.createTextNode(projectData.username)
   );
@@ -289,20 +288,20 @@ function createProjectStatistics(projectData: ProjectData): HTMLElement {
   projectStatistics.appendChild(
     Object.assign(document.createElement("p"), {
       innerText: projectData.backers.toString() + " Backers",
-      className: "projectBackers",
+      className: "project-backers",
     })
   );
   projectStatistics.appendChild(
     Object.assign(document.createElement("p"), {
       innerText: projectData.tiers.toString() + " Tiers",
-      className: "projectTiers",
+      className: "project-tiers",
     })
   );
   projectStatistics.appendChild(
     Object.assign(document.createElement("p"), {
       innerText:
         timeDifference(Date.now(), projectData.deadline * 1000) + " left",
-      className: "projectDeadline",
+      className: "project-deadline",
     })
   );
   return projectStatistics;
@@ -311,10 +310,10 @@ function createProjectStatistics(projectData: ProjectData): HTMLElement {
 function autocomplete(tags: Array<{ name: string }>): void {
   console.log(tags);
   const tagsSearchInput = document.getElementById(
-    "tagsSearchInput"
+    "tags-search-input"
   ) as HTMLInputElement;
   const autocompleteSection = document.getElementById(
-    "autocompleteSection"
+    "autocomplete-section"
   ) as HTMLElement;
   tags.forEach((tag) => {
     autocompleteSection.appendChild(
@@ -333,7 +332,7 @@ function createAutocompleteItem(
 ): HTMLElement {
   const autocompleteItem = Object.assign(document.createElement("section"), {
     innerHTML: tag,
-    id: `autocompleteTag${tag}`,
+    id: `autocomplete-tag-${tag}`,
   });
   autocompleteItem.addEventListener("click", () => {
     tagsSearchInput.parentElement?.insertBefore(
@@ -355,9 +354,9 @@ function setAutocompleteOptions(
       element.innerHTML.startsWith(tagsSearchInput.value) &&
       tagsSearchInput.value
     ) {
-      element.classList.add("Active");
+      element.classList.add("active");
     } else {
-      element.classList.remove("Active");
+      element.classList.remove("active");
     }
   });
 }
