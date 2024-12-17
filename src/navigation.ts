@@ -34,8 +34,11 @@ function showNavigationBar(): void {
  * Check if the current user is authenticated
  */
 function userIsAuthenticated(): boolean {
-    //TODO: Add authentication check
-    return false;
+    if (localStorage.getItem('user') != undefined) {
+        return true
+    } else {
+        return false;
+    }
 }
 
 /**
@@ -69,6 +72,12 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
  */
 function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): HTMLElement {
     //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
+    const pfp: HTMLElement = document.createElement("img");
+    pfp.className = 'pfp';
+    pfp.addEventListener('click', function () {
+        console.log(localStorage.getItem('user'));
+    })
+    navElement.appendChild(pfp);
     return navElement;
 }
 
@@ -130,10 +139,10 @@ function buildFooter(): HTMLElement {
     const linkSection: HTMLElement = document.createElement("section");
     linkSection.id = "link-section";
 
-    const footerLinkElements: {label: string, href: string}[] = [
-        {"label": "Contact", "href": "/html/contact-page"},
-        {"label": "FAQ", "href": "/html/faq"},
-        {"label": "Terms & Conditions", "href": "/html/terms-and-conditions"},
+    const footerLinkElements: { label: string, href: string }[] = [
+        { "label": "Contact", "href": "/html/contact-page" },
+        { "label": "FAQ", "href": "/html/faq" },
+        { "label": "Terms & Conditions", "href": "/html/terms-and-conditions" },
     ];
 
     footerLinkElements.forEach((element): void => {
