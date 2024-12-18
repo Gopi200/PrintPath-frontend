@@ -58,7 +58,7 @@ function placeComment(content: string): void {
     body: JSON.stringify({
       authToken: localStorage.getItem("authToken"),
       content: content,
-      Project_User_email: projectKey.get("User_email"),
+      Project_User_email: projectKey.get("User_email"), //TODOTS needs to work with username now
       Project_createdAt: projectKey.get("createdAt"),
     }),
   });
@@ -84,6 +84,84 @@ function placeReply(
       content: content,
       Comment_User_email: Comment_User_email,
       Comment_sentAt: Comment_sentAt,
+    }),
+  });
+}
+
+/**
+ * Sends a reply to the back-end
+ * @param content The reply content
+ * @param sentAt The reply parent comment sentAt timestamp
+ */
+function editComment(
+  content: string,
+  sentAt: number
+): void {
+  //TODO add new reply to page
+  void fetch(`http://127.0.0.1:4001/projects/comment`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json;charset=UTF-8" },
+    body: JSON.stringify({
+      authToken: localStorage.getItem("authToken"),
+      content: content,
+      sentAt: sentAt,
+    }),
+  });
+}
+
+/**
+ * Sends a reply to the back-end
+ * @param sentAt The reply parent comment sentAt timestamp
+ */
+function removeComment(
+  sentAt: number
+): void {
+  //TODO add new reply to page
+  void fetch(`http://127.0.0.1:4001/projects/comment`, {
+    method: "DELETE",
+    headers: { "content-type": "application/json;charset=UTF-8" },
+    body: JSON.stringify({
+      authToken: localStorage.getItem("authToken"),
+      sentAt: sentAt,
+    }),
+  });
+}
+
+/**
+ * Sends a reply to the back-end
+ * @param content The reply content
+ * @param sentAt The reply parent comment sentAt timestamp
+ */
+function editReply(
+  content: string,
+  sentAt: number
+): void {
+  //TODO add new reply to page
+  void fetch(`http://127.0.0.1:4001/projects/reply`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json;charset=UTF-8" },
+    body: JSON.stringify({
+      authToken: localStorage.getItem("authToken"),
+      content: content,
+      sentAt: sentAt,
+    }),
+  });
+}
+
+/**
+ * Sends a reply to the back-end
+ * @param sentAt The reply parent comment sentAt timestamp
+ */
+function removeReply(
+  sentAt: number
+): void {
+  //TODO add new reply to page
+  void fetch(`http://127.0.0.1:4001/projects/reply`, {
+    method: "DELETE",
+    headers: { "content-type": "application/json;charset=UTF-8" },
+    body: JSON.stringify({
+      authToken: localStorage.getItem("authToken"),
+      sentAt: sentAt,
     }),
   });
 }
