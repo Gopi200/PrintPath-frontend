@@ -7,7 +7,7 @@ async function init() {
 
 async function getFaqQuestions(topic: string | null) {
     // vraag de FAQ op
-    const response = await fetch('http://127.0.0.1:4001/topic/' + topic);
+    const response = await fetch(`http://127.0.0.1:4001/topic/${topic}`);
     // sla de FAQ op in een variabele
     const result = await response.json()
     // geef de variabele door aan de volgende functie

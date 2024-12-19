@@ -45,7 +45,6 @@ function sendToHTML(topic: Question) {
         answerP.className = "hidden";
 
         li.addEventListener("click", () => {
-            console.log("bup")
             answerP.classList.toggle("hidden")
         })
 
