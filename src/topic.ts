@@ -47,6 +47,11 @@ function sendToHTML(results: any) {
         P3.className = "readMore";
         section.addEventListener("click", () => {
             P2.classList.toggle("closed")
+            if (P3.innerText === "read more") {
+                P3.innerText = "read less";
+            } else {
+                P3.innerText = "read more";
+            }
         })
 
 
