@@ -68,14 +68,27 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
 }
 
 /**
+ *  creates a dropdown for the profile picture
+ */
+function createDropdown() {
+    const dropdownMenu: HTMLElement = document.createElement("ul");
+    dropdownMenu.innerHTML =
+        "<li><a href=''>settings</a?</li> <li><a href=''>profile</a?</li> <li><a href='' >projects</a?</li> <li><a href='' >orders</a?</li> <li><a href='' >notifications</a?</li> <li><a href='' >starred projects</a?</li>"
+    dropdownMenu.classList.add("hidden");
+    dropdownMenu.id = "dropdown";
+    return dropdownMenu;
+}
+
+/**
  * Adds CTA, chechkout and profile picture to the navigation bar
  */
 function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): HTMLElement {
     //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
-    const pfp: HTMLElement = document.createElement("img");
+    const pfp: HTMLElement = document.createElement("section");
     pfp.className = 'pfp';
+    pfp.appendChild(createDropdown());
     pfp.addEventListener('click', function () {
-        console.log(localStorage.getItem('user'));
+        document.getElementById("dropdown")!.classList.toggle("hidden");
     })
     navElement.appendChild(pfp);
     return navElement;
