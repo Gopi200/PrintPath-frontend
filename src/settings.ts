@@ -1,11 +1,12 @@
 async function init(): Promise<void> {
     await getDescription();
-    await updateDescription();
+
+    addEventListenerDescription()
 }
 
 
 async function getDescription() {
-    let email = "alicejohnson@example.com";
+    let email : string = "alicejohnson@example.com";
     try {
         let response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
@@ -15,10 +16,10 @@ async function getDescription() {
                 }
             }
         );
-        let description = await response.json();
+        const description: { description: string } = await response.json() as { description: string };
         console.log(description.description);
         if (description) {
-            let aboutMe = document.getElementById("aboutMe")
+            const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
             if (aboutMe) {
                 aboutMe.innerText = description.description
             }
@@ -30,11 +31,43 @@ async function getDescription() {
 
 
 async function updateDescription() {
-    let aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
-    
+    const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
+    console.log(aboutMe.value)
+    let email : string = "alicejohnson@example.com";
+    try {
+        let response = await fetch(`http://localhost:4001/settings/${email}/description`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body : JSON.stringify({
+                    "description": aboutMe.value
+                })
+            }
+        );
+        const description: { description: string } = await response.json() as { description: string };
+        console.log(description.description);
+        if (description) {
+            console.log(description)
+        }
+        else{
+            console.log('something went wrong')
+        }
+    } catch (error) {
+        console.error("Fetch error:", error);
+    }
+
 
 }
 
+
+async function addEventListenerDescription(){
+    const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
+    saveButton.addEventListener('click',  () =>{
+        updateDescription()
+    })
+}
 
 
 
