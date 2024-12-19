@@ -72,11 +72,24 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
  */
 function createDropdown() {
     const dropdownMenu: HTMLElement = document.createElement("ul");
-    dropdownMenu.innerHTML =
-        "<li><a href=''>settings</a?</li> <li><a href=''>profile</a?</li> <li><a href='' >projects</a?</li> <li><a href='' >orders</a?</li> <li><a href='' >notifications</a?</li> <li><a href='' >starred projects</a?</li>"
+
+    // in het derde argument komt de link te zitten, maar die is nog leeg. Deze links heb ik namelijk nog niet
+    createLink(dropdownMenu, "settings", "user/settings");
+    createLink(dropdownMenu, "profile", "");
+    createLink(dropdownMenu, "projects", "");
+    createLink(dropdownMenu, "orders", "");
+    createLink(dropdownMenu, "notifications", "");
+    createLink(dropdownMenu, "starred projects", "");
+
     dropdownMenu.classList.add("hidden");
     dropdownMenu.id = "dropdown";
     return dropdownMenu;
+}
+
+function createLink(parent: HTMLElement, name: string, href: string) {
+    const li: HTMLElement = document.createElement('li');
+    li.innerHTML = `<a href='${href}'>${name}</a>`;
+    parent.appendChild(li);
 }
 
 /**
