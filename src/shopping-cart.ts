@@ -1,6 +1,9 @@
 /**
  * Initialize functions for shopping-cart.
  */
+
+let totalProductValue:number = 0;
+
 function init(): void {
     createShoppingCart();
 }
@@ -42,7 +45,7 @@ function structureProduct(product: HTMLElement, image: HTMLImageElement, title: 
     product.appendChild(cancelButton);
     product.appendChild(price);
     showProduct(product);
-    calculateTotalPrice(price);
+    retrievePrice(price);
 }
 
 function showProduct(product: HTMLElement): void {
@@ -51,12 +54,32 @@ function showProduct(product: HTMLElement): void {
     
 }   
 
-function calculateTotalPrice(price:HTMLElement):void {
+function retrievePrice(price:HTMLElement):void {
     if (price.textContent != null) {
         const removeValuta:string[] = price.textContent.split('€');
         const value:number = +removeValuta[1];
-        console.log(value);
+        calculateTotalProductPrice(value);
     }
+    else {
+        calculateTotalProductPrice(0);
+    }
+}
+
+function calculateTotalProductPrice(value:number) {
+    totalProductValue += value;
+    const shippingValue:number = 5;
+    const roundedShippingValue:string | number = shippingValue.toFixed(2);
+    const rounded:string | number = totalProductValue.toFixed(2);
+    const totalValue:number | string = +roundedShippingValue + +rounded;
+
+    const productTotal:HTMLElement = document.getElementById("product-total") as HTMLElement;
+    const shipping:HTMLElement = document.getElementById("shipping") as HTMLElement;
+    const total:HTMLElement = document.getElementById("total") as HTMLElement;
+
+    productTotal.textContent = `Product total: €${rounded}`;
+    shipping.textContent = `Shipping: €${roundedShippingValue}`;
+    total.textContent = `Total: €${totalValue.toFixed(2)}`;
+
 
 }
 init();
