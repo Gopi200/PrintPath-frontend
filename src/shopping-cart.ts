@@ -2,20 +2,18 @@
  * Initialize functions for shopping-cart.
  */
 
-let totalProductValue:number = 0;
-
-function init(): void {
+let totalProductValue = 0;
+function init() {
     createShoppingCart();
 }
 
-function createShoppingCart(): void {
-
-    for (let index: number = 0; index < 8; index++) {
+function createShoppingCart() {
+    for (let index = 0; index < 8; index++) {
         createProducts();
     }
 }
 
-function createProducts():void {
+function createProducts() {
     const product = document.createElement('section');
     product.classList.add('product');
 
@@ -24,63 +22,75 @@ function createProducts():void {
     image.alt = 'Product image';
     image.className = 'product-image';
 
-    
     const title = document.createElement('h2');
     title.className = 'product-title';
     title.textContent = 'product-title';
 
+    
+    const amountInputFIeld = document.createElement('input');
+    amountInputFIeld.className = 'amount-input-field';
+    amountInputFIeld.type = 'number';
+    amountInputFIeld.min = '1';
+    amountInputFIeld.max = '999';
+    amountInputFIeld.defaultValue = '2';
+    
+    let amount:number = +amountInputFIeld.value;
+    const productPrice = 1.15;
+    let total = productPrice * 2
     const price = document.createElement('p');
     price.className = 'product-price';
-    price.textContent = '€1.15';
+    price.textContent = `Price: €${total.toFixed(2)}`;
 
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
-
-    structureProduct(product, image, title, price, cancelButton);
+    structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
 }
 
-function structureProduct(product: HTMLElement, image: HTMLImageElement, title: HTMLParagraphElement, price: HTMLParagraphElement, cancelButton: HTMLElement): void {
+function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement) {
     product.appendChild(image);
     product.appendChild(title);
     product.appendChild(cancelButton);
     product.appendChild(price);
+    price.appendChild(amountInputFIeld);
     showProduct(product);
-    retrievePrice(price);
+    retrievePrice(price, amountInputFIeld);
 }
 
-function showProduct(product: HTMLElement): void {
-    const productlist: HTMLElement = document.getElementById('productlist') as HTMLElement;
+function showProduct(product:HTMLElement) {
+    const productlist:HTMLElement = document.getElementById('productlist') as HTMLElement;
     productlist.appendChild(product);
-    
-}   
+}
 
-function retrievePrice(price:HTMLElement):void {
+function retrievePrice(price:HTMLParagraphElement, amountInputFIeld:HTMLInputElement) {
     if (price.textContent != null) {
-        const removeValuta:string[] = price.textContent.split('€');
+        const removeValuta = price.textContent.split('€');
+        console.log(amountInputFIeld.value);
         const value:number = +removeValuta[1];
-        calculateTotalProductPrice(value);
+        let amount = +amountInputFIeld.value;
+
+            calculateTotalProductPrice(value, amount);
     }
     else {
-        calculateTotalProductPrice(0);
+        calculateTotalProductPrice(0, 0);
     }
 }
 
-function calculateTotalProductPrice(value:number) {
-    totalProductValue += value;
-    const shippingValue:number = 5;
-    const roundedShippingValue:string | number = shippingValue.toFixed(2);
-    const rounded:string | number = totalProductValue.toFixed(2);
-    const totalValue:number | string = +roundedShippingValue + +rounded;
+function calculateTotalProductPrice(value:number, amount:number) {
+    totalProductValue += value * amount;
+    const shippingValue = 5;
+    const roundedShippingValue = shippingValue.toFixed(2);
+    const rounded = totalProductValue.toFixed(2);
+    const totalValue = +roundedShippingValue + +rounded;
+    const productTotal = document.getElementById("product-total");
+    const shipping = document.getElementById("shipping");
+    const total = document.getElementById("total");
 
-    const productTotal:HTMLElement = document.getElementById("product-total") as HTMLElement;
-    const shipping:HTMLElement = document.getElementById("shipping") as HTMLElement;
-    const total:HTMLElement = document.getElementById("total") as HTMLElement;
-
-    productTotal.textContent = `Product total: €${rounded}`;
-    shipping.textContent = `Shipping: €${roundedShippingValue}`;
-    total.textContent = `Total: €${totalValue.toFixed(2)}`;
-
-
+    if (productTotal != null && shipping != null && total != null) {
+        productTotal.textContent = `Product total: €${rounded}`;
+        shipping.textContent = `Shipping: €${roundedShippingValue}`;
+        total.textContent = `Total: €${totalValue.toFixed(2)}`;
+    }
 }
+
 init();
  
