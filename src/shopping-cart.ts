@@ -36,13 +36,14 @@ function createProducts() {
     
     let amount:number = +amountInputFIeld.value;
     const productPrice = 1.15;
-    let total = productPrice * 2
+    let total = productPrice * amount;
     const price = document.createElement('p');
     price.className = 'product-price';
     price.textContent = `Price: €${total.toFixed(2)}`;
-
+    
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
+    cancelButton.addEventListener('click', () => { removeProduct(); });
     structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
 }
 
@@ -92,5 +93,8 @@ function calculateTotalProductPrice(value:number, amount:number) {
     }
 }
 
+function removeProduct() {
+    console.log('removed');
+}
 init();
  
