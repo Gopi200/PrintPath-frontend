@@ -75,11 +75,10 @@ function createDropdown() {
 
     // in het derde argument komt de link te zitten, maar die is nog leeg. Deze links heb ik namelijk nog niet
     createLink(dropdownMenu, "settings", "user/settings");
-    createLink(dropdownMenu, "profile", "");
+    createLink(dropdownMenu, "profile", "user/profile");
     createLink(dropdownMenu, "projects", "");
-    createLink(dropdownMenu, "orders", "");
+    createLink(dropdownMenu, "orders", "user/order");
     createLink(dropdownMenu, "notifications", "");
-    createLink(dropdownMenu, "starred projects", "");
 
     dropdownMenu.classList.add("hidden");
     dropdownMenu.id = "dropdown";

@@ -126,6 +126,10 @@ footer p {
     list-style: none;
 }
 
+#dropdown li :hover {
+    background-color: darkgray;
+}
+
 #dropdown a {
     width: 100%;
 }
