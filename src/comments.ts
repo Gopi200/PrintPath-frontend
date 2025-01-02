@@ -166,6 +166,33 @@ function removeReply(
   });
 }
 
+function createEditArea(sentAt:number, isComment:boolean):HTMLFormElement {
+  const editArea = document.createElement("form");
+  editArea.className = "edit-area";
+  editArea.addEventListener("submit", function (event) {submitEdit(this, event, sentAt, isComment)})
+  const contentInput = document.createElement("input");
+  contentInput.name = "content"
+  const submitEditButton = document.createElement("button");
+  submitEditButton.type = "submit"
+  submitEditButton.innerText = "submit"
+  editArea.append(contentInput, submitEditButton)
+  return editArea
+}
+
+function submitEdit(form:HTMLFormElement, event:SubmitEvent, sentAt:number, isComment:boolean): void {
+  event.preventDefault()
+  const content:string|undefined = new FormData(form).get("content")?.toString()
+  if (content !== "" && content !== undefined) {
+    if (isComment) {
+      editComment(content, sentAt)
+    } else {
+      editReply(content, sentAt)
+    }
+  } else {
+    //Handle the empty
+  }
+}
+
 /**
  * Makes the comment bar visible if the user is logged in, adds submit listener
  */
@@ -213,6 +240,27 @@ function createCommentBase(commentData: ReplyData): HTMLElement {
   comment
     .getElementsByClassName("comment-content")[0]
     .appendChild(document.createTextNode(commentData.content));
+  console.log(commentData.username)
+  if (commentData.username === localStorage.getItem("username")) { //Check if the comment was made by the logged in user
+    const commentorButtons = document.createElement("section")
+    commentorButtons.className = "commentor-buttons"
+    const deleteButton = document.createElement("button");
+    deleteButton.innerText = "X"
+    deleteButton.className = "delete-comment button"
+    const editButton = document.createElement("button");
+    editButton.innerHTML = "&ZeroWidthSpace;"
+    editButton.className = "edit-comment button"
+    editButton.addEventListener("click", () => {comment.getElementsByClassName("edit-area")[0].classList.toggle("visible")})
+    const isComment:boolean = "replyAmount" in commentData
+    const editArea = createEditArea(commentData.sentAt, isComment)
+      if (isComment) {
+        deleteButton.addEventListener("click", () => {removeComment(commentData.sentAt)})
+      } else {
+        deleteButton.addEventListener("click", () => {removeReply(commentData.sentAt)})
+      }
+      commentorButtons.append(editButton, deleteButton, editArea)
+      comment.append(commentorButtons)
+    }
   return comment;
 }
 
@@ -454,10 +502,10 @@ class Replies {
    */
   addMoreReplies(repliesData: ReplyData[]): void {
     repliesData.forEach((replyData) => {
+      const reply: HTMLElement = createCommentBase(replyData);
+      reply.className = "reply"
       this.repliesElement.insertBefore(
-        Object.assign(createCommentBase(replyData), {
-          className: "reply",
-        }),
+        reply,
         this.repliesElement.getElementsByClassName("more-replies-button")[0]
       );
     });
