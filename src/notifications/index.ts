@@ -67,12 +67,63 @@ class Notifications {
             id: `notification-${notificationData.name}-${notificationData.sentAt}`
         });
 
-        notification.appendChild(
-            Object.assign(document.createElement("h2"), {
+        const topRow: HTMLElement = Object.assign(document.createElement("section"), {
+            className: "top-row"
+        });
+
+        topRow.appendChild(
+            Object.assign(document.createElement("h3"), {
                 innerText: notificationData.name,
                 className: "notification-name"
             })
         );
+
+        const buttonSection: HTMLElement = Object.assign(document.createElement("section"), {
+            className: "button-section hidden expand",
+        });
+
+        if (notificationData.link) {
+            const projectButton: HTMLButtonElement = Object.assign(document.createElement("button"), {
+                className: "button",
+                innerText: "Open Project"
+            });
+
+            projectButton.addEventListener("click", () => {
+                window.location.href = notificationData.link!.toString();
+            })
+
+            buttonSection.appendChild(projectButton);
+        }
+
+        const bottomRow: HTMLElement = Object.assign(document.createElement("section"), {
+            className: "bottom-row hidden expand",
+        });
+
+        bottomRow.appendChild(Object.assign(document.createElement("p"), {
+            className: "notification-description",
+            innerText: notificationData.description
+        }));
+
+        bottomRow.appendChild(Object.assign(document.createElement("p"), {
+            className: "notification-sent-at",
+            innerText: `Sent on ${this.formatDate(new Date(notificationData.sentAt * 1000))}`
+        }));
+
+        topRow.appendChild(buttonSection);
+
+        notification.appendChild(topRow);
+        notification.appendChild(bottomRow);
+
+        notification.addEventListener("click", () => {
+            Array.from(document.getElementsByClassName("expand")).forEach((element) => {
+                if (!element.classList.contains("hidden")) {
+                    element.classList.add("hidden");
+                };
+            })
+
+            buttonSection.classList.toggle("hidden");
+            bottomRow.classList.toggle("hidden");
+        });
 
         document.getElementById("notification-section")?.appendChild(notification);
     }
@@ -87,6 +138,16 @@ class Notifications {
                 id: "no-notifications-message"
             })
         );
+    }
+
+    private formatDate(date: Date): string {
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+        const hours = date.getHours();
+        const minutes = date.getMinutes();
+
+        return `${day < 10 ? `0${day}` : day}-${month < 10 ? `0${month}` : month}-${year} ${hours < 10 ? `0${hours}` : hours}:${minutes < 10 ? `0${minutes}` : minutes}`;
     }
 }
 
