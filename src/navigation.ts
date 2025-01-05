@@ -70,15 +70,16 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
 /**
  *  creates a dropdown for the profile picture
  */
-function createDropdown() {
+async function createDropdown() {
     const dropdownMenu: HTMLElement = document.createElement("ul");
+    const notifications = await getNotificationAmount();
 
     // in het derde argument komt de link te zitten, maar die is nog leeg. Deze links heb ik namelijk nog niet
     createLink(dropdownMenu, "settings", "user/settings");
     createLink(dropdownMenu, "profile", "user/profile");
     createLink(dropdownMenu, "projects", "");
     createLink(dropdownMenu, "orders", "user/order");
-    createLink(dropdownMenu, "notifications", "");
+    createLink(dropdownMenu, `notifications ${notifications}`, "");
 
     dropdownMenu.classList.add("hidden");
     dropdownMenu.id = "dropdown";
@@ -91,14 +92,23 @@ function createLink(parent: HTMLElement, name: string, href: string) {
     parent.appendChild(li);
 }
 
+async function getNotificationAmount(): Promise<string> {
+    // const response = await fetch('http://127.0.0.1:4001/');
+    // const result = response.json;
+
+    const response = await fetch('http://127.0.0.1:4001/notificationCount');
+    const result = await response.json();
+    return `(${result})`;
+}
+
 /**
  * Adds CTA, chechkout and profile picture to the navigation bar
  */
-function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): HTMLElement {
+async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): Promise<HTMLElement> {
     //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
     const pfp: HTMLElement = document.createElement("section");
     pfp.className = 'pfp';
-    pfp.appendChild(createDropdown());
+    pfp.appendChild(await createDropdown());
     pfp.addEventListener('click', function () {
         document.getElementById("dropdown")!.classList.toggle("hidden");
     })
@@ -126,7 +136,8 @@ function buildNavigationBar(): HTMLElement {
     navElement.appendChild(imageAnchorElement);
 
     if (userIsAuthenticated()) {
-        navElement = addAuthenticatedSectionsToNavigationBar(navElement);
+        // 'navElement =' weggehaald. nu werkt het. Anders niet
+        addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
