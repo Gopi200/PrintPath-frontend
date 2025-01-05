@@ -74,12 +74,13 @@ async function createDropdown() {
     const dropdownMenu: HTMLElement = document.createElement("ul");
     const notifications = await getNotificationAmount();
 
-    // in het derde argument komt de link te zitten, maar die is nog leeg. Deze links heb ik namelijk nog niet
+    // in het derde argument komt de link te zitten, maar bij sommige is die nog leeg. Deze links heb ik namelijk nog niet
     createLink(dropdownMenu, "settings", "user/settings");
     createLink(dropdownMenu, "profile", "user/profile");
     createLink(dropdownMenu, "projects", "");
     createLink(dropdownMenu, "orders", "user/order");
     createLink(dropdownMenu, `notifications ${notifications}`, "");
+    createLink(dropdownMenu, "uitloggen", "");
 
     dropdownMenu.classList.add("hidden");
     dropdownMenu.id = "dropdown";
@@ -93,12 +94,10 @@ function createLink(parent: HTMLElement, name: string, href: string) {
 }
 
 async function getNotificationAmount(): Promise<string> {
-    // const response = await fetch('http://127.0.0.1:4001/');
-    // const result = response.json;
-
     const response = await fetch('http://127.0.0.1:4001/notificationCount');
     const result = await response.json();
-    return `(${result})`;
+    // geeft het resulterende nummer terug tussen haakjes
+    return "(" + result + ")";
 }
 
 /**
