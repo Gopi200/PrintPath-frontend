@@ -73,6 +73,10 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
 async function createDropdown() {
     const dropdownMenu: HTMLElement = document.createElement("ul");
     const notifications = await getNotificationAmount();
+    const logout: HTMLElement = document.createElement("li");
+    logout.innerHTML = "uitloggen";
+    logout.id = "logout";
+
 
     // in het derde argument komt de link te zitten, maar bij sommige is die nog leeg. Deze links heb ik namelijk nog niet
     createLink(dropdownMenu, "settings", "user/settings");
@@ -80,7 +84,13 @@ async function createDropdown() {
     createLink(dropdownMenu, "projects", "");
     createLink(dropdownMenu, "orders", "user/order");
     createLink(dropdownMenu, `notifications ${notifications}`, "");
-    createLink(dropdownMenu, "uitloggen", "");
+    dropdownMenu.appendChild(logout);
+
+    // als je op logout drukt, leegt de local storage (de browser weet niet meer wie je bent) en je wordt teruggenavigeerd naar de landingspagina, anders blijf je misschien op een gebruikerspecifieke pagina
+    logout.addEventListener("click", function () {
+        localStorage.clear()
+        window.location.href = "http://localhost:8080/html/index.html";
+    })
 
     dropdownMenu.classList.add("hidden");
     dropdownMenu.id = "dropdown";
@@ -94,7 +104,7 @@ function createLink(parent: HTMLElement, name: string, href: string) {
 }
 
 async function getNotificationAmount(): Promise<string> {
-    const response = await fetch('http://127.0.0.1:4001/notificationCount');
+    const response = await fetch('http://localhost:4001/notificationCount');
     const result = await response.json();
     // geeft het resulterende nummer terug tussen haakjes
     return "(" + result + ")";
