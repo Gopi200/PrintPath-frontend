@@ -45,7 +45,7 @@ class Notifications {
         notificationData : NotificationData[]
     } | boolean> {
         // TODO: Add Auth header
-        const response: Response = await fetch('http://127.0.0.1:4001/notifications', {method: "GET"});
+        const response: Response = await fetch('http://localhost:4001/notifications', {method: "GET"});
 
         if (response.status === 200) {
             return await response.json() as {notificationAmount: number, notificationData: NotificationData[]};
