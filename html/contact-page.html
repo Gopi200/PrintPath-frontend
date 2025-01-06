@@ -6,29 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="/css/contact-page.css">
+    <link rel="icon" href="../assets/ico.ico">
     <title>Printpath | Contact</title>
 </head>
 
 <body>
-    <!-- <header style="display: block; height: 10%; width: 100%; border: solid red 1px;"></header> -->
-    <main class="contact-form">
-        <form class="form-container">
+    <section id="container">
+        <section id="intro">
             <h1>Contact Us</h1>
             <p>We'd love to hear from you. Fill out the form below and we'll get back to you shortly!</p>
+        </section>
+        <form>
+            <label for="name">What's your name?</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
 
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            <label for="email">What's your email address?</label>
+            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com" required>
 
-            <label for="email">Your Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <label for="question">What's your question?</label>
+            <textarea id="question" name="question" required></textarea>
 
-            <label for="question">Your Message</label>
-            <textarea id="question" name="question" placeholder="Enter your message here..." required></textarea>
-
-            <button type="submit" class="submit-button">Submit</button>
+            <button type="submit" class="button" id="submit-button">Submit</button>
         </form>
-            <img id="contact-page-image" src="/assets/question_mark.png" alt="Question mark illustration">
-    </main>
-    <!-- <footer style="display: block; height: 10%; width: 100%; border: solid blue 1px;"></footer> -->
+    </section>
 </body>
+<script type="module" src="/build/navigation.js"></script>
 </html>

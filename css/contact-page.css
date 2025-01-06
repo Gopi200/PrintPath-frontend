@@ -1,36 +1,41 @@
 body {
-    background: linear-gradient(to right, #949494, #e9ecef);
+    --contact-page-width: 60%;
+    --contact-page-min-width: 300px;
+}
+
+#container {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    height: 100vh;
+
+    --contact-page-padding-top: 10px;
+    --contact-page-padding-bottom: 10px;
+
+    padding-top: var(--contact-page-padding-top);
+    padding-bottom: var(--contact-page-padding-bottom);
+
+    height: calc(100vh - var(--nav-height) - var(--footer-height) - var(--contact-page-padding-top) - var(--contact-page-padding-bottom));
+    overflow-y: auto;
 }
 
-.contact-form {
-    display: flex;
-    background: #ffffff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-    padding: 20px;
+#intro {
+    width: var(--contact-page-width);
+    min-width: var(--contact-page-min-width);
 }
 
-.form-container {
+#intro p {
+    font-size: 1rem;
+    color: #555;
+}
+
+form {
+    width: var(--contact-page-width);
+    min-width: var(--contact-page-min-width);
+
     padding: 30px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-}
-
-.form-container h1 {
-    font-size: 1.8rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.form-container p {
-    font-size: 1rem;
-    color: #555;
-    margin-bottom: 20px;
+    gap: 10px;
 }
 
 input[type="text"], input[type="email"], textarea {
@@ -45,6 +50,6 @@ textarea {
     height: 120px;
 }
 
-#contact-page-image {
-    object-fit: contain;
+#submit-button {
+    width: 20%;
 }
