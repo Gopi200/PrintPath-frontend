@@ -8,23 +8,26 @@ function init() {
 }
 
 function createShoppingCart() {
-    for (let index = 0; index < 8; index++) {
-        createProducts();
+    const productAmount:number = 8;
+    for (let index = 0; index < productAmount; index++) {
+        createProducts(index);
+    }
+    if (productAmount === 0) {
     }
 }
 
-function createProducts() {
+function createProducts(index:number) {
     const product = document.createElement('section');
     product.classList.add('product');
 
     const image = document.createElement('img');
-    image.src = 'https://placehold.co/300x150?text=product';
+    image.src = `https://placehold.co/300x150?text=product${[index]}`;
     image.alt = 'Product image';
     image.className = 'product-image';
 
     const title = document.createElement('h2');
-    title.className = 'product-title';
-    title.textContent = 'product-title';
+    title.className = `product-title`;
+    title.textContent = `product-title${index}`;
 
     
     const amountInputFIeld = document.createElement('input');
@@ -43,7 +46,7 @@ function createProducts() {
     
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
-    cancelButton.addEventListener('click', () => { removeProduct(); });
+    cancelButton.addEventListener('click', (event) => { removeProduct(event); });
     structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
 }
 
@@ -93,8 +96,13 @@ function calculateTotalProductPrice(value:number, amount:number) {
     }
 }
 
-function removeProduct() {
-    console.log('removed');
+function removeProduct(event: Event) {
+    const cancelButton = event.target as HTMLElement;
+    const product = cancelButton.closest('.product');
+
+    if (product) {
+        product.remove();
+    }
 }
 init();
  
