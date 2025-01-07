@@ -46,6 +46,27 @@ async function updateDescription() {
                 })
             }
         );
+        console.log(response.ok)
+        let failDescription = document.getElementById('failDescription') as HTMLElement
+        let succesDescription = document.getElementById('succesDescription') as HTMLElement
+        if(response.ok){
+            if (succesDescription){
+                succesDescription.style.display = "block"
+                failDescription.style.display = "none"
+                setTimeout(() => {
+                    succesDescription.style.display = "none"
+                }, 7500);
+            }
+        }
+        else{
+            if (failDescription){
+                failDescription.style.display = "block"
+                succesDescription.style.display = "none"
+                setTimeout(() => {
+                    failDescription.style.display = "none"
+                }, 7500);
+            }
+        }
         const description: { description: string } = await response.json() as { description: string };
         console.log(description.description);
         if (description) {
