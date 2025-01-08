@@ -54,8 +54,8 @@ function showProjectInfo(amountOfProjects: number): void {
     hideProjectInfo(amountOfProjects)
     const projects: HTMLCollection = document.getElementsByClassName('project')
     const infoBox: Element = projects[amountOfProjects/2-0.5].getElementsByClassName('info-box')[0]
-    infoBox.classList.add(' show-info')
-    projects[3].classList.add(' active')
+    infoBox.classList.add('show-info')
+    projects[amountOfProjects/2-0.5].classList.add('active')
 }
 
 /**
