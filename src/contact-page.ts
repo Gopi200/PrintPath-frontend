@@ -10,8 +10,33 @@ interface ContactPrefillData {
  * Initialize function for the notifications page
  */
 async function init(): Promise<void> {
+    (document.getElementById("confirm") as HTMLParagraphElement).style.visibility = "hidden";
+    hideErrorText();
+
     // Check if user is logged in before calling next function
     await new Contact().loadPrefillData();
+
+    const formElement: HTMLFormElement = document.getElementById("form") as HTMLFormElement;
+    formElement.addEventListener("submit",  (event) => {
+        event.preventDefault();
+        const formData = new FormData(formElement);
+        const name = formData.get("name") as string;
+        const email = formData.get("email") as string;
+        const question = formData.get("question") as string;
+
+        void new Contact().submitQuestion(name, email, question);
+    });
+}
+
+/**
+ * Function to hide the error text
+ */
+function hideErrorText(): void {
+    Array.from(
+        document.getElementsByClassName("error-text") as HTMLCollectionOf<HTMLParagraphElement>
+    ).forEach((element: HTMLParagraphElement) => {
+        element.style.visibility = "hidden";
+    });
 }
 
 /**
@@ -47,7 +72,7 @@ class Contact {
 
     /**
      * Function to fill the input fields
-     * @param contactPrefillData Data to fill the fields
+     * @param contactPrefillData
      */
     private fillInputFields(contactPrefillData: ContactPrefillData): void {
         const nameField: HTMLInputElement = document.getElementById("name") as HTMLInputElement;
@@ -55,6 +80,71 @@ class Contact {
 
         const emailField: HTMLInputElement = document.getElementById("email") as HTMLInputElement;
         emailField.value = contactPrefillData.email;
+    }
+
+    /**
+     * Async function to submit the question to the backend
+     * @param name
+     * @param email
+     * @param question
+     */
+    public async submitQuestion(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void> {
+        hideErrorText();
+        const confirmationText: HTMLParagraphElement = document.getElementById("confirm") as HTMLParagraphElement;
+        confirmationText.style.visibility = "hidden";
+        const validated: boolean = this.validate(name, email, question);
+
+        if (!validated) {
+            return;
+        }
+
+        const submitButton: HTMLButtonElement = document.getElementById("submit-button") as HTMLButtonElement;
+        submitButton.disabled = true;
+
+        await fetch("http://localhost:4001/contact", {
+            method: "POST",
+            headers: { "content-type": "application/json;charset=UTF-8" },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                question: question
+            })
+        });
+
+        confirmationText.style.visibility = "visible";
+        (document.getElementById("question") as HTMLTextAreaElement).value = "";
+
+        submitButton.disabled = false;
+    }
+
+    /**
+     * Function to validate formfields
+     * @param key
+     * @param value
+     */
+    private validate(name: string, email: string, question: string): boolean {
+        const fieldsToCheck = [
+            {key: "name", value: name},
+            {key: "email", value: email},
+            {key: "question", value: question}
+        ];
+
+        let validated = true;
+
+        fieldsToCheck.forEach((field) => {
+            if (!field.value) {
+                const errorElement: HTMLParagraphElement = document.getElementById(`${field.key}-error`) as HTMLParagraphElement;
+                errorElement.innerText = "Please fill the field above";
+                errorElement.style.visibility = "visible";
+                validated = false;
+            }
+        });
+
+        return validated;
     }
 }
 

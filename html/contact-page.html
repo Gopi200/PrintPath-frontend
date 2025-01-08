@@ -16,17 +16,21 @@
             <h1>Contact Us</h1>
             <p>We'd love to hear from you. Fill out the form below and we'll get back to you shortly!</p>
         </section>
-        <form>
+        <form id="form">
             <label for="name">What's your name?</label>
-            <input type="text" id="name" name="name" placeholder="John Doe" required>
+            <input type="text" id="name" name="name" placeholder="John Doe">
+            <p class="error-text" id="name-error"></p>
 
             <label for="email">What's your email address?</label>
-            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com" required>
+            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com">
+            <p class="error-text" id="email-error"></p>
 
             <label for="question">What's your question?</label>
-            <textarea id="question" name="question" required></textarea>
+            <textarea id="question" name="question"></textarea>
+            <p class="error-text" id="question-error"></p>
 
             <button type="submit" class="button" id="submit-button">Submit</button>
+            <p class="confirmation" id="confirm">Uw vraag is succesvol verzonden.</p>
         </form>
     </section>
 </body>
