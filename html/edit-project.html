@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPath | Create Project</title>
+    <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../build/navigation.js" type="module"></script>
+    <script src="../build/create-project.js" type="module"></script>
+</head>
+<body>
+    <main>
+        <form id="create-form">
+            <input type="text" name="name" id="name-input">
+            <!--Tags-->
+            <input type="text" name="description" id="description-input">
+            <input type="number" step="0.01" name="goal" id="goal-input">
+            <input type="date" name="deadline" id="deadline-input">
+            <input type="file" name="frontImage" id="front-image-input" accept="image/png, image/jpeg">
+            <button type="submit">Save</button>
+        </form>
+    </main>
+</body>
+</html>

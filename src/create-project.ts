@@ -3,22 +3,29 @@ function init(): void {
     "submit",
     function (event) {
       event.preventDefault();
-      const formData = new FormData(this);
-      const name = formData.get("name") as string;
-      const description = formData.get("description") as string;
-      const goal = +(formData.get("goal") as string);
-      const deadline = Math.floor(
-        new Date(formData.get("deadline") as string).getTime() / 1000
-      );
-      const frontImage = formData.get("frontImage") as File;
-      console.log(name);
-      console.log(description);
-      console.log(goal);
-      console.log(deadline);
-      console.log(frontImage);
-      void createProject(name, description, goal, deadline, frontImage);
+      void submitForm(this);
     }
   );
+}
+
+async function submitForm(form: HTMLFormElement): Promise<void> {
+  const formData = new FormData(form);
+  const name = formData.get("name") as string;
+  const description = formData.get("description") as string;
+  const goal = +(formData.get("goal") as string);
+  const deadline = Math.floor(
+    new Date(formData.get("deadline") as string).getTime() / 1000
+  );
+  const frontImage = formData.get("frontImage") as File;
+  const createdAt = await createProject(
+    name,
+    description,
+    goal,
+    deadline,
+    frontImage
+  );
+  console.log(createdAt);
+  window.location.href = `/html/edit-project?createdAt=${createdAt}`;
 }
 
 async function createProject(
@@ -27,7 +34,7 @@ async function createProject(
   goal: number,
   deadline: number,
   frontImage: File
-): Promise<void> {
+): Promise<number> {
   const frontImagePath = await postImage(frontImage);
 
   const response = await fetch(`http://127.0.0.1:4001/projects`, {
@@ -43,9 +50,9 @@ async function createProject(
     }),
   });
 
-  const createdAt:number = await response.json() as number;
+  const createdAt: number = (await response.json()) as number;
 
-  console.log(createdAt)
+  return createdAt;
 }
 
 async function postImage(image: File): Promise<string> {
