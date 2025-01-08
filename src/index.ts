@@ -2,8 +2,8 @@
  * Adds eventListeners to left and right arrow and creates the carousel.
  */
 function init(): void {
-    const leftArrow: HTMLInputElement = document.getElementById('left-arrow') as HTMLInputElement
-    const rightArrow: HTMLInputElement = document.getElementById('right-arrow') as HTMLInputElement
+    const leftArrow: HTMLSpanElement = document.getElementById('left-arrow') as HTMLSpanElement
+    const rightArrow: HTMLSpanElement = document.getElementById('right-arrow') as HTMLSpanElement
     if (!leftArrow || !rightArrow) {
         console.error("One or more elements are missing in the DOM")
     }
@@ -14,7 +14,7 @@ function init(): void {
     void createCarousel()
 }
 
-export interface Projects {
+export interface Project {
     username: string
     createdAt: number
     description: string
@@ -27,14 +27,14 @@ export interface Projects {
 */
 async function createCarousel(): Promise<void> {
     const amountOfProjects: number = 7
-    const dummyProject: Projects = {
+    const dummyProject: Project = {
         name: 'No project found!',
         description: 'consider creating your own project!',
         frontImagePath: 'https://placehold.co/700x350?text=:%27(',
         createdAt: 0,
         username: '',
     }
-    const allProjects: Projects[] = await getProjects(amountOfProjects)
+    const allProjects: Project[] = await getProjects(amountOfProjects)
     for (let index: number = 0; index < amountOfProjects; index++) {
         if (index >= allProjects.length) {
             createProject(dummyProject)
@@ -53,9 +53,9 @@ async function createCarousel(): Promise<void> {
 function showProjectInfo(amountOfProjects: number): void {
     hideProjectInfo(amountOfProjects)
     const projects: HTMLCollection = document.getElementsByClassName('project')
-    const infoBox: Element = projects[3].lastElementChild as Element
-    infoBox.className += ' show-info'
-    projects[3].className += ' active'
+    const infoBox: Element = projects[amountOfProjects/2-0.5].getElementsByClassName('info-box')[0]
+    infoBox.classList.add(' show-info')
+    projects[3].classList.add(' active')
 }
 
 /**
@@ -78,7 +78,7 @@ function hideProjectInfo(amountOfProjects: number): void {
  * Creates all the elements inside a project.
  * @param projectData all the data in a project.
  */
-function createProject(projectData: Projects): void {
+function createProject(projectData: Project): void {
     const project = document.createElement('section')
     project.classList.add('project')
 
@@ -108,9 +108,9 @@ function createProject(projectData: Projects): void {
  * @param amountOfProjects 
  * @returns 
  */
-async function getProjects(amountOfProjects: number): Promise<Projects[]> {
+async function getProjects(amountOfProjects: number): Promise<Project[]> {
     const response: Response = await fetch(`http://localhost:4001/carousel?amount=${amountOfProjects}`, { method: 'GET' })
-    return await response.json() as Projects[]
+    return await response.json() as Project[]
 }
 
 /**
@@ -161,8 +161,6 @@ function moveRight(): void {
     projects.push(movedProject)
     showProjects(projects)
     showProjectInfo(projects.length)
-    const projectsContainer = document.getElementById("projects") as HTMLElement
-    projectsContainer.classList.add('slide-left')
 
 }
 
@@ -175,8 +173,6 @@ function moveLeft(): void {
     projects.unshift(movedProject)
     showProjects(projects)
     showProjectInfo(projects.length)
-    const projectsContainer = document.getElementById("projects") as HTMLElement
-    projectsContainer.classList.add('slide-right')
 }
 
 init()
