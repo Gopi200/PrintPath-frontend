@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+    <main>
+        <section id="registration">
+            <h1>Create an account</h1>
+            <p>Already have an acccount? <a href="login">Log in</a></p>
+
+            <form>
+                <!-- TODO All tags currently have ids, not certain if that's the approach we want to do. Might be because getElementById() is the fastest. -->
+                 <!-- TODO Change order to better UX. -->
+                <!-- All the tags have a type to be able to be targeted easier with CSS. -->
+                <input required autofocus type="text" id="username" name="username" placeholder="Username">
+                <input required type="email" id="email" name="email" placeholder="Email">
+                <input required type="password" id="password" name="password" placeholder="Password">
+                <input required type="password" placeholder="Confirm Password">
+                <input required type="text" id="first_name" name="first_name" placeholder="First Name">
+                <input required type="text" id="last_name" name="last_name" placeholder="Last Name">
+                <input required type="text" id="country" list="countries" name="country" placeholder="Country">
+                <!-- TODO Move this logic to TS, should take from the DB, not a predefined list. -->
+                <datalist id="countries"></datalist>
+                <input required type="text" id="city" name="city" placeholder="City">
+                <input required type="text" id="street" name="street" placeholder="Street">
+                <input required type="text" id="house_number" name="house_number" placeholder="House Number">
+                <input required type="text" id="postal_code" name="postal_code" placeholder="Postal Code">
+                <input required type="checkbox" name="checkbox" id="checkbox">
+                <!-- TODO There seems to live whitespace here. Get rid of it. -->
+                <!-- Displays a checkmark in the checkbox when displayed. -->
+                <span class="checkmark-symbol"></span>
+                <label for="checkbox">By signing up, you agree to PrintPath's <a href="terms-and-conditions">Terms
+                        & Conditions</a></label>
+                <input required type="button" value="Sign Up" id="submitButton">
+            </form>
+        </section>
+        <section id="company-image-wrapper">
+            <img class="company-image" src="https://placehold.co/4000x4000?text=Placeholder Company Image"
+                alt="Placeholder">
+        </section>
+    </main>
+</body>
+
+<script type="module" src="/build/navigation.js"></script>
+<script type="module" src="/build/register.js"></script>
+
+</html>
