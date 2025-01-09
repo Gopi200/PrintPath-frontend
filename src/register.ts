@@ -19,7 +19,7 @@ function init(): void {
     // TODO Can be another function.
     // TODO Fix the form submitting on register but not login.
     const button: HTMLInputElement = document.getElementById("submitButton") as HTMLInputElement;
-    
+
     button.addEventListener('click', () => {
         (async (): Promise<void> => {
             await handleSubmitButton();
@@ -242,6 +242,14 @@ async function login(): Promise<void> {
     const result: ResponseRegisterData = await createPost(registerData);
 
     console.log(`${result.username} ${result.authtoken}`);
+    console.log(result.authToken);
+    localStorage.setItem("user", registerData.getUsername());
+    localStorage.setItem("authToken", result.authToken);
+
+    // TODO: Make redirect function.
+    if (localStorage.getItem("user") != undefined) {
+        window.location.replace("/html/");
+    }
 }
 
 function getFormInput(): RegisterData {
@@ -293,8 +301,7 @@ class RegisterData {
  * Interface for parsing the response from the back end
  */
 interface ResponseRegisterData {
-    username: string;
-    authtoken: string;
+    authToken: string;
 }
 
 /**
