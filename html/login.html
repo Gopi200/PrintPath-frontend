@@ -1,31 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../css/index.css">
-    <link rel="stylesheet" href="../css/styles.css">
+    <title>PrintPath | Login</title>
+    <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/login.css">
 </head>
+
 <body>
-    <section>
-        <p>
+    <main>
+        <section id="registration">
+            <h1>Welcome Back, Please login to your account</h1>
+
             <form>
-                <section id="usernameSection">
-                    <label for="user">
-                    <input type="text" name="username" id="username">
-                </section>
-                <section id="passwordSection">
-                    <label for="password">
-                    <input type="password" name="password" id="password">
-                </section>
-                <section>
-                    <input type="button" value="submit" id="submitButton">
-                </section>
+                <!-- TODO All tags currently have ids, not certain if that's the approach we want to do. Might be because getElementById() is the fastest. -->
+                <!-- All the tags have a type to be able to be targeted easier with CSS. -->
+                <input required autofocus type="text" id="username" name="username" placeholder="Username">
+                <input required type="email" id="email" name="email" placeholder="Email">
+                <input required type="password" id="password" name="password" placeholder="Password">
+                <input required type="checkbox" name="checkbox" id="checkbox">
+                <!-- TODO There seems to live whitespace here. Get rid of it. -->
+                <!-- Displays a checkmark in the checkbox when displayed. -->
+                <span class="checkmark-symbol"></span>
+                <label for="checkbox">Remember Me</label>
+                <input required type="button" value="Log In" id="submitButton">
+                <a href="register">Sign Up</a>
             </form>
-        </p>
-    </section>
+        </section>
+        <section id="company-image-wrapper">
+            <img class="company-image" src="https://placehold.co/4000x4000?text=Placeholder Company Image"
+                alt="Placeholder">
+        </section>
+    </main>
 </body>
-<script type="module" src="../build/login.js"></script>                                                                          
-<script type="module" src="../build/navigation.js"></script>
+
+<script type="module" src="/build/navigation.js"></script>
+<script type="module" src="/build/register.js"></script>
+
 </html>
