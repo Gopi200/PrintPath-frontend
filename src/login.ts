@@ -1,5 +1,3 @@
-//npx http-server
-//http://localhost:8080
 /**
  * Initialize function for the index.html page
  */
@@ -22,6 +20,7 @@ async function handleSubmitButton(): Promise<void> {
         checkInput();
         await login();
     } catch (error) {
+        console.log(error);
         handleError(error as Error);
     }
 }
@@ -52,12 +51,15 @@ function hideHTMLElement(id: string): void {
  * @param error The error which was thrown
  */
 function handleError(error: Error): void {
+    console.log("Error: ");
+    console.log(error);
     if ("user" === error.message) {
-        showErrorElement("userError", "userSection", "Vul in je user name.");
+        showErrorElement("userError", "userSection", "Please enter a username or email.");
     }
     if ("password" === error.message) {
-        showErrorElement("passwordError", "passwordSection", "Vul in je password in.");
+        showErrorElement("passwordError", "passwordSection", "Please enter your password.");
     }
+    // TODO: Add error handling for non-existent username/email and wrong password.
 }
 
 /**
@@ -137,7 +139,14 @@ async function login(): Promise<void> {
     const loginData: LoginData = new LoginData(user.value, password.value);
     const result: ResponseLoginData = await createPost(loginData);
 
-    console.log(`${result.user} ${result.password}`);
+    console.log(result.authToken);
+    localStorage.setItem("user", user.value);
+    localStorage.setItem("authToken", result.authToken);
+
+    // TODO: Make redirect function.
+    if (localStorage.getItem("user") != undefined) {
+        window.location.replace("/html/");
+    }
 }
 
 /**
@@ -148,7 +157,7 @@ class LoginData {
     /**
      * Constructor for making an object of the LoginData class
      */
-    public constructor(private user: string, private password: string) {
+    public constructor(private user?: string, private password?: string) {
 
     }
 
@@ -156,7 +165,7 @@ class LoginData {
      * User name getter
      * @returns The value of user
      */
-    public getuser(): string {
+    public getuser(): string | undefined {
         return this.user;
     }
 
@@ -172,8 +181,7 @@ class LoginData {
  * Interface for parsing the response from the back end
  */
 interface ResponseLoginData {
-    user: string;
-    password: string;
+    authToken: string;
 }
 
 /**
@@ -195,7 +203,6 @@ async function createPost(data: LoginData): Promise<ResponseLoginData> {
 
     const responseData: ResponseLoginData = await response.json() as ResponseLoginData;
     console.log(JSON.stringify(responseData));
-    console.log(responseData.user);
     return responseData;
 }
 
