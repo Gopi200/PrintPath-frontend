@@ -118,12 +118,19 @@ footer p {
 }
 
 #dropdown {
+    border-radius: 5px;
+    background-color: #D9D9D9;
     min-width: 136px;
     margin-top: 70px;
     z-index: 1;
     position: relative;
     right: 100px;
     list-style: none;
+}
+
+#dropdown li {
+    position: relative;
+    right: 40px;
 }
 
 #dropdown a {
@@ -142,6 +149,14 @@ footer p {
 
 #dropdown a {
     width: 100%;
+}
+
+#logout {
+    background-color: #D9D9D9;
+    border-radius: 5px;
+    min-width: 136px;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
 .hidden {
