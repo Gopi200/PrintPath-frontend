@@ -4,11 +4,19 @@ import { default as Comments, loadCommentBar } from "./comments.js";
 
 init();
 
+/**
+ * An interface for the frequently asked question data as received from the backend
+ * @author Robin Walthuis
+ */
 interface FaqQuestion {
   name: string;
   answer: string;
 }
 
+/**
+ * An interface for the tier data as received from the backend
+ * @author Robin Walthuis
+ */
 interface Tier {
   name: string;
   price: number;
@@ -17,11 +25,19 @@ interface Tier {
   imagePath: string | null;
 }
 
+/**
+ * An interface for the project update data as received from the backend
+ * @author Robin Walthuis
+ */
 interface ProjectUpdate {
   name: string;
   body: string;
 }
 
+/**
+ * An interface for the whole project data as received from the backend
+ * @author Robin Walthuis
+ */
 interface ProjectData {
   name: string;
   username: string;
@@ -42,6 +58,7 @@ interface ProjectData {
 /**
  * Sets up tab bar buttons to open their respective contents,
  * sets up the comment bar and loads project data
+ * @author Robin Walthuis
  */
 function init(): void{
   addTabBarListeners((elementId) => {
@@ -54,6 +71,7 @@ function init(): void{
 /**
  * Gets project data and starts processing and
  * adds event listener to comment button
+ * @author Robin Walthuis
  */
 async function loadProjectData(): Promise<void> {
   const projectData = await getProjectData();
@@ -66,6 +84,7 @@ async function loadProjectData(): Promise<void> {
 
 /**
  * Adds an event listener to refresh comments when the tab is opened
+ * @author Robin Walthuis
  * @param commentAmount Amount of comments on this project
  */
 function resetCommentsOnCommentsOpen(commentAmount: number): void {
@@ -76,6 +95,7 @@ function resetCommentsOnCommentsOpen(commentAmount: number): void {
 
 /**
  * Adds an event handler to each tab bar button
+ * @author Robin Walthuis
  * @param eventHandler Event handler that is attatched to the click event of each tab bar button
  */
 function addTabBarListeners(eventHandler: (elementId: string) => unknown): void {
@@ -89,6 +109,7 @@ function addTabBarListeners(eventHandler: (elementId: string) => unknown): void 
 
 /**
  * Function to open a content tab on the page
+ * @author Robin Walthuis
  * @param tabButtonName Name of the button that corresponds to the tab
  */
 function openTab(tabButtonName: string): void {
@@ -110,6 +131,7 @@ function openTab(tabButtonName: string): void {
 
 /**
  * Empties the comment contents, then gets comments
+ * @author Robin Walthuis
  * @param commentAmount Amount of comments in the current project
  */
 async function resetComments(commentAmount: number): Promise<void> {
@@ -126,11 +148,12 @@ async function resetComments(commentAmount: number): Promise<void> {
 
 /**
  * Requests project data from back-end
+ * @author Robin Walthuis
  * @returns Either the projectdata or redirects to error page
  */
 async function getProjectData(): Promise<ProjectData | undefined> {
   const response = await fetch(
-    "http://127.0.0.1:4001/projects/details" + window.location.search,
+    "http://localhost:4001/projects/details" + window.location.search,
     { method: "GET" }
   );
   if (response.status === 200) {
@@ -143,6 +166,7 @@ async function getProjectData(): Promise<ProjectData | undefined> {
 
 /**
  * Loads top data, then tab data
+ * @author Robin Walthuis
  * @param data Project data
  */
 function processData(data: ProjectData): void {
@@ -162,6 +186,7 @@ function processData(data: ProjectData): void {
 
 /**
  * Loads all tabs and their tab bar buttons, sets one by priority as default selected
+ * @author Robin Walthuis
  * @param story Project story
  * @param faq Project FAQ
  * @param tiers Project tiers
@@ -204,6 +229,7 @@ function loadTabBar(
 
 /**
  * Loads the contents of the update tab and makes the updates tab bar button visible
+ * @author Robin Walthuis
  * @param updates Project update data
  */
 function loadUpdates(updates: ProjectUpdate[]): void {
@@ -218,6 +244,7 @@ function loadUpdates(updates: ProjectUpdate[]): void {
 
 /**
  * Loads the contents of the tiers tab and makes the tiers tab bar button visible
+ * @author Robin Walthuis
  * @param tiers Project tiers data
  */
 function loadTiers(tiers: Tier[]): void {
@@ -230,6 +257,7 @@ function loadTiers(tiers: Tier[]): void {
 
 /**
  * Loads the contents of the FAQ tab and makes the FAQ tab bar button visible
+ * @author Robin Walthuis
  * @param faq Project FAQ data
  */
 function loadFaq(faq: FaqQuestion[]): void {
@@ -242,6 +270,7 @@ function loadFaq(faq: FaqQuestion[]): void {
 
 /**
  * Loads the contents of the story tab and makes the story tab bar button visible
+ * @author Robin Walthuis
  * @param story Project story
  */
 function loadStory(story: string): void {
@@ -252,14 +281,15 @@ function loadStory(story: string): void {
 
 /**
  * Loads the project details at the top of the page
+ * @author Robin Walthuis
  * @param name Project name
- * @param profilePicturePath Path to the profile picture of the project creator
+ * @param profilePicturePath Link to the profile picture of the project creator
  * @param username Username of the project creator
  * @param deadline Project deadline
  * @param raised Amount of money this project has raised
  * @param goal The goal this project is trying to reach
  * @param backers The amount of backers this project has
- * @param frontImagePath Path to the front image of the project
+ * @param frontImagePath Link to the front image of the project
  * @param projectPublic Whether the project is public
  */
 function loadTopData(
@@ -302,6 +332,7 @@ function loadTopData(
 /**
  * If the project is live, displays the goal and progress towards it,
  * otherwise displays project status
+ * @author Robin Walthuis
  * @param projectPublic Whether or not the project is public
  * @param raised Amount of money this project has raised
  * @param goal The goal this project is trying to reach
@@ -334,6 +365,7 @@ function setStatus(projectPublic: boolean, raised: number, goal: number): void {
 
 /**
  * Creates an element for a FAQ question
+ * @author Robin Walthuis
  * @param question FAQ question data
  * @returns FAQ question section element
  */
@@ -361,6 +393,7 @@ function createFaqQuestion(question: FaqQuestion): HTMLElement {
 
 /**
  * Creates an element for a project tier
+ * @author Robin Walthuis
  * @param tierData Project tier data
  * @returns Tier section element
  */
@@ -392,6 +425,7 @@ function createTier(tierData: Tier): HTMLElement {
 
 /**
  * Adds the rewards to the project tier
+ * @author Robin Walthuis
  * @param rewards List of tier rewards
  * @param tierRewardsSection Section the tier rewards will be added to
  */
@@ -407,6 +441,7 @@ function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement): voi
 
 /**
  * Creates a project update html element
+ * @author Robin Walthuis
  * @param updateData Project update data
  * @returns Project update section element
  */

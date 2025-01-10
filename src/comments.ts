@@ -1,21 +1,29 @@
 import { RedirectError } from "./error.js";
 import { getTemplateAsChildNode, timeDifference } from "./utils.js";
 
+/**
+ * An interface of reply data as received from the backend
+ * @author Robin Walthuis
+ */
 interface ReplyData {
   content: string;
   sentAt: number;
   username: string;
   profilePicturePath: string;
-  isBacker: 1 | null;
+  isBacker: boolean;
   User_email: string;
 }
 
+/**
+ * An interface of comment data as received from the backend
+ * @author Robin Walthuis
+ */
 interface CommentData {
   content: string;
   sentAt: number;
   username: string;
   profilePicturePath: string;
-  isBacker: 1 | null;
+  isBacker: boolean;
   User_email: string;
   replyAmount: number;
   replies: Array<ReplyData>;
@@ -23,6 +31,7 @@ interface CommentData {
 
 /**
  * Submits a comment or reply to the back-end
+ * @author Robin Walthuis
  * @param form The form element being submitted
  * @param event The submit event
  * @param Comment_User_email The reply parent comment user email
@@ -47,18 +56,19 @@ function commentBarSubmit(
 
 /**
  * Sends the comment to the back-end
+ * @author Robin Walthuis
  * @param content Comment content
  */
 function placeComment(content: string): void {
   //TODO add new comment to page
   const projectKey = new URLSearchParams(window.location.search);
-  void fetch(`http://127.0.0.1:4001/projects/comment`, {
+  void fetch(`http://localhost:4001/projects/comment`, {
     method: "POST",
     headers: { "content-type": "application/json;charset=UTF-8" },
     body: JSON.stringify({
       authToken: localStorage.getItem("authToken"),
       content: content,
-      Project_User_email: projectKey.get("User_email"), //TODOTS needs to work with username now
+      Project_username: projectKey.get("username"),
       Project_createdAt: projectKey.get("createdAt"),
     }),
   });
@@ -66,6 +76,7 @@ function placeComment(content: string): void {
 
 /**
  * Sends a reply to the back-end
+ * @author Robin Walthuis
  * @param content The reply content
  * @param Comment_User_email The reply parent comment user email
  * @param Comment_sentAt The reply parent comment sentAt timestamp
@@ -76,7 +87,7 @@ function placeReply(
   Comment_sentAt: number
 ): void {
   //TODO add new reply to page
-  void fetch(`http://127.0.0.1:4001/projects/reply`, {
+  void fetch(`http://localhost:4001/projects/reply`, {
     method: "POST",
     headers: { "content-type": "application/json;charset=UTF-8" },
     body: JSON.stringify({
@@ -89,9 +100,10 @@ function placeReply(
 }
 
 /**
- * Sends a reply to the back-end
- * @param content The reply content
- * @param sentAt The reply parent comment sentAt timestamp
+ * Sends a request to edit a comment to the back-end
+ * @author Robin Walthuis
+ * @param content The new comment content
+ * @param sentAt The timestamp at which the comment was originally sent
  */
 function editComment(
   content: string,
@@ -110,8 +122,9 @@ function editComment(
 }
 
 /**
- * Sends a reply to the back-end
- * @param sentAt The reply parent comment sentAt timestamp
+ * Sends a request to remove a comment to the back-end
+ * @author Robin Walthuis
+ * @param sentAt The comment sentAt timestamp
  */
 function removeComment(
   sentAt: number
@@ -128,9 +141,10 @@ function removeComment(
 }
 
 /**
- * Sends a reply to the back-end
- * @param content The reply content
- * @param sentAt The reply parent comment sentAt timestamp
+ * Sends a request to edit a reply to the back-end
+ * @author Robin Walthuis
+ * @param content The new reply content
+ * @param sentAt The timestamp of when the original reply was sent
  */
 function editReply(
   content: string,
@@ -149,13 +163,14 @@ function editReply(
 }
 
 /**
- * Sends a reply to the back-end
+ * Sends a request to remove a reply to the back-end
+ * @author Robin Walthuis
  * @param sentAt The reply parent comment sentAt timestamp
  */
 function removeReply(
   sentAt: number
 ): void {
-  //TODO add new reply to page
+  //TODO remove reply from page
   void fetch(`http://127.0.0.1:4001/projects/reply`, {
     method: "DELETE",
     headers: { "content-type": "application/json;charset=UTF-8" },
@@ -166,6 +181,13 @@ function removeReply(
   });
 }
 
+/**
+ * Creates a form where a user can edit their comment
+ * @author Robin Walthuis
+ * @param sentAt The timestamp at which the comment or reply was sent
+ * @param isComment Whether the comment is an actual comment or a reply
+ * @returns A form where a user can edit their comment
+ */
 function createEditArea(sentAt:number, isComment:boolean):HTMLFormElement {
   const editArea = document.createElement("form");
   editArea.className = "edit-area";
@@ -179,6 +201,14 @@ function createEditArea(sentAt:number, isComment:boolean):HTMLFormElement {
   return editArea
 }
 
+/**
+ * Submits the edit form, creating the request depending on whether it is a comment or a reply
+ * @author Robin Walthuis
+ * @param form The edit comment form
+ * @param event The submit event of the form
+ * @param sentAt The time at which the comment was sent
+ * @param isComment Whether it is a comment or a reply
+ */
 function submitEdit(form:HTMLFormElement, event:SubmitEvent, sentAt:number, isComment:boolean): void {
   event.preventDefault()
   const content:string|undefined = new FormData(form).get("content")?.toString()
@@ -195,6 +225,7 @@ function submitEdit(form:HTMLFormElement, event:SubmitEvent, sentAt:number, isCo
 
 /**
  * Makes the comment bar visible if the user is logged in, adds submit listener
+ * @author Robin Walthuis
  */
 export function loadCommentBar(): void {
   const commentBar = document.getElementById("comment-bar") as HTMLFormElement;
@@ -208,6 +239,7 @@ export function loadCommentBar(): void {
 
 /**
  * Creates a base comment that can be used for either a reply or a comment
+ * @author Robin Walthuis
  * @param commentData Comment data
  * @returns Base comment section element
  */
@@ -264,13 +296,23 @@ function createCommentBase(commentData: ReplyData): HTMLElement {
   return comment;
 }
 
+/**
+ * The class used for loading in comments
+ * @author Robin Walthuis
+ */
 export default class Comments {
   private loadedCommentAmount: number = 0;
 
+  /**
+   * Creates an object of the comments class
+   * @author Robin Walthuis
+   * @param commentAmount The total amount of comments on the current project
+   */
   constructor(private commentAmount: number) {}
 
   /**
    * Loads more comments if the user is close to scrolling to the bottom of the window
+   * @author Robin Walthuis
    */
   commentScroll(): void {
     if (
@@ -283,6 +325,7 @@ export default class Comments {
 
   /**
    * Gets a specific amount of comments from the back-end
+   * @author Robin Walthuis
    * @param limit The amount of comments that should be requested
    * @returns An array of commentdata
    */
@@ -290,7 +333,7 @@ export default class Comments {
     limit: number
   ): Promise<Array<CommentData> | undefined> {
     const response = await fetch(
-      `http://127.0.0.1:4001/projects/comments${window.location.search}&LIMIT=${limit}&OFFSET=${this.loadedCommentAmount}`,
+      `http://localhost:4001/projects/comments${window.location.search}&LIMIT=${limit}&OFFSET=${this.loadedCommentAmount}`,
       { method: "GET" }
     );
     if (response.status === 200) {
@@ -304,6 +347,7 @@ export default class Comments {
 
   /**
    * Calculates the amount of comments that should be requested and requests them
+   * @author Robin Walthuis
    */
   async loadComments(): Promise<void> {
     const limit = Math.min(20, this.commentAmount - this.loadedCommentAmount);
@@ -318,7 +362,8 @@ export default class Comments {
 }
 
 /**
- * Creates comment element for each comment
+ * Creates a comment element for each comment
+ * @author Robin Walthuis
  * @param allCommentData Array of comment data from back-end
  */
 function processComments(allCommentData: CommentData[]): void {
@@ -341,11 +386,12 @@ function processComments(allCommentData: CommentData[]): void {
 
 /**
  * Creates a reply button and bar and adds replies to the comment element
+ * @author Robin Walthuis
  * @param comment Comment element
  * @param replyData Reply data
  * @param replyAmount Amount of replies this comment has
- * @param User_email User email of the commentor
- * @param sentAt sentAt timestamp of the comment
+ * @param User_email The email of the commentor
+ * @param sentAt Timestamp at which the comment was sent
  */
 function createReplies(
   comment: HTMLElement,
@@ -379,25 +425,27 @@ function createReplies(
 
 /**
  * Checks the status of the commentor
+ * @author Robin Walthuis
  * @param username Username of the commentor
  * @param isBacker Whether the commentor is a backer or not
- * @returns
+ * @returns A string of the senders status
  */
-function parseSenderStatus(username: string, isBacker: number | null): string {
+function parseSenderStatus(username: string, isBacker: boolean): string {
   const projectUsername = new URLSearchParams(window.location.search).get(
     "username"
   ) as string;
-  let senderStatus: string = "";
   if (projectUsername === username) {
-    senderStatus = "Creator";
-  } else if (isBacker === 1) {
-    senderStatus = "Backer";
+    return "Creator";
+  } else if (isBacker) {
+    return "Backer";
+  } else {
+    return "Visitor"
   }
-  return senderStatus;
 }
 
 /**
  * Creates a form where one can write a reply to a comment
+ * @author Robin Walthuis
  * @param User_email User email of the writer of the parent comment
  * @param sentAt sentAt timestamp of the parent comment
  * @returns Reply bar form element
@@ -427,10 +475,22 @@ function createReplyBar(User_email: string, sentAt: number): HTMLFormElement {
   return replyBar;
 }
 
+/**
+ * The class used to load in comment replies
+ * @author Robin Walthuis
+ */
 class Replies {
   loadedReplyAmount: number = 2;
   repliesElement!: HTMLElement;
 
+  /**
+   * Creates an object of the replies class
+   * @author Robin Walthuis
+   * @param repliesData The data of already loaded replies
+   * @param replyAmount The amount of replies
+   * @param User_email The email of the writer of the parent comment
+   * @param sentAt The timestamp at which the parent comment was sent
+   */
   constructor(
     repliesData: ReplyData[],
     private replyAmount: number,
@@ -441,7 +501,8 @@ class Replies {
   }
 
   /**
-   * Creates a replies section and adds a more replies button if there are more than 2
+   * Creates a replies section and adds a more replies button if there are more than 2 replies on a comment
+   * @author Robin Walthuis
    * @param repliesData Array of reply data
    * @param User_email User email of the writer of the parent comment
    * @param sentAt sentAt timestamp of the parent comment
@@ -469,6 +530,7 @@ class Replies {
 
   /**
    * Creates a button element that loads more replies when clicked
+   * @author Robin Walthuis
    * @param User_email User email of the writer of the parent comment
    * @param sentAt sentAt timestamp of the parent comment
    * @returns More replies button element
@@ -484,6 +546,7 @@ class Replies {
 
   /**
    * Tries to get more replies and adds them to the specified comment, removes the more replies button.
+   * @author Robin Walthuis
    * @param User_email User email of the writer of the parent comment
    * @param sentAt sentAt timestamp of the parent comment
    */
@@ -498,6 +561,7 @@ class Replies {
 
   /**
    * Adds more replies before the more replies button element
+   * @author Robin Walthuis
    * @param repliesData Array of replies to be added
    */
   addMoreReplies(repliesData: ReplyData[]): void {
@@ -513,6 +577,7 @@ class Replies {
 
   /**
    * Removes the more replies button if all replies have been collected
+   * @author Robin Walthuis
    */
   private removeMoreReplies(): void {
     if (this.loadedReplyAmount === this.replyAmount) {
@@ -523,7 +588,8 @@ class Replies {
   }
 
   /**
-   * Requests an amount of replies from the back-end
+   * Requests a specific amount of replies from the back-end
+   * @author Robin Walthuis
    * @param ProjectComment_User_email User email of the writer of the parent comment
    * @param ProjectComment_sentAt sentAt timestamp of the parent comment
    * @returns An array of replies, or redirects to the error page
@@ -534,7 +600,7 @@ class Replies {
   ): Promise<Array<ReplyData> | undefined> {
     const limit = Math.min(20, this.replyAmount - this.loadedReplyAmount);
     const response = await fetch(
-      `http://127.0.0.1:4001/projects/replies?User_email=${ProjectComment_User_email}&sentAt=${ProjectComment_sentAt}&LIMIT=${limit}&OFFSET=${this.loadedReplyAmount}`,
+      `http://localhost:4001/projects/replies?User_email=${ProjectComment_User_email}&sentAt=${ProjectComment_sentAt}&LIMIT=${limit}&OFFSET=${this.loadedReplyAmount}`,
       { method: "GET" }
     );
     if (response.status === 200) {
