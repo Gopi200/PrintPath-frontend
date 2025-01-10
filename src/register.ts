@@ -243,7 +243,8 @@ async function login(): Promise<void> {
 
     console.log(`${result.username} ${result.authtoken}`);
     console.log(result.authToken);
-    localStorage.setItem("user", registerData.getUsername());
+    localStorage.setItem("username", registerData.getUsername());
+    localStorage.setItem("email", registerData.getEmail());
     localStorage.setItem("authToken", result.authToken);
 
     // TODO: Make redirect function.
@@ -294,6 +295,10 @@ class RegisterData {
      */
     public set setUsername(value: string) {
         this.username = value;
+    }
+
+    public getEmail(): string {
+        return this.email;
     }
 }
 
