@@ -3,20 +3,18 @@
  */
 
 let totalProductValue = 0;
-function init() {
+function init():void {
     createShoppingCart();
 }
 
-function createShoppingCart() {
+function createShoppingCart():void {
     const productAmount:number = 8;
     for (let index = 0; index < productAmount; index++) {
         createProducts(index);
     }
-    if (productAmount === 0) {
-    }
 }
 
-function createProducts(index:number) {
+function createProducts(index:number):void {
     const product = document.createElement('section');
     product.classList.add('product');
 
@@ -37,7 +35,7 @@ function createProducts(index:number) {
     amountInputFIeld.max = '999';
     amountInputFIeld.defaultValue = '2';
     
-    let amount:number = +amountInputFIeld.value;
+    const amount:number = +amountInputFIeld.value;
     const productPrice = 1.15;
     let total = productPrice * amount;
     const price = document.createElement('p');
@@ -50,7 +48,7 @@ function createProducts(index:number) {
     structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
 }
 
-function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement) {
+function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement):void {
     product.appendChild(image);
     product.appendChild(title);
     product.appendChild(cancelButton);
@@ -60,17 +58,17 @@ function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTM
     retrievePrice(price, amountInputFIeld);
 }
 
-function showProduct(product:HTMLElement) {
+function showProduct(product:HTMLElement):void {
     const productlist:HTMLElement = document.getElementById('productlist') as HTMLElement;
     productlist.appendChild(product);
 }
 
-function retrievePrice(price:HTMLParagraphElement, amountInputFIeld:HTMLInputElement) {
+function retrievePrice(price:HTMLParagraphElement, amountInputFIeld:HTMLInputElement):void {
     if (price.textContent != null) {
         const removeValuta = price.textContent.split('€');
         console.log(amountInputFIeld.value);
         const value:number = +removeValuta[1];
-        let amount = +amountInputFIeld.value;
+        const amount = +amountInputFIeld.value;
 
             calculateTotalProductPrice(value, amount);
     }
@@ -79,7 +77,7 @@ function retrievePrice(price:HTMLParagraphElement, amountInputFIeld:HTMLInputEle
     }
 }
 
-function calculateTotalProductPrice(value:number, amount:number) {
+function calculateTotalProductPrice(value:number, amount:number):void {
     totalProductValue += value * amount;
     const shippingValue = 5;
     const roundedShippingValue = shippingValue.toFixed(2);
@@ -96,7 +94,7 @@ function calculateTotalProductPrice(value:number, amount:number) {
     }
 }
 
-function removeProduct(event: Event) {
+function removeProduct(event: Event):void {
     const cancelButton = event.target as HTMLElement;
     const product = cancelButton.closest('.product');
 
