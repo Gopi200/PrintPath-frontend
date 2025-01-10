@@ -140,11 +140,21 @@ async function login(): Promise<void> {
     const result: ResponseLoginData = await createPost(loginData);
 
     console.log(result.authToken);
-    localStorage.setItem("user", user.value);
-    localStorage.setItem("authToken", result.authToken);
+    console.log(result.username);
+    if (result.username == undefined) {
+        localStorage.setItem("username", user.value);
+    } else {
+        localStorage.setItem("username", result.username);
+    }
+
+    if (result.email == undefined) {
+        localStorage.setItem("email", user.value);
+    } else {
+        localStorage.setItem("email", result.email);
+    }
 
     // TODO: Make redirect function.
-    if (localStorage.getItem("user") != undefined) {
+    if (localStorage.getItem("username") != undefined) {
         window.location.replace("/html/");
     }
 }
@@ -182,6 +192,8 @@ class LoginData {
  */
 interface ResponseLoginData {
     authToken: string;
+    email: string;
+    username: string;
 }
 
 /**
