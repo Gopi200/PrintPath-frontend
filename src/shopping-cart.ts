@@ -7,6 +7,18 @@ function init():void {
     createShoppingCart();
 }
 
+export interface Product {
+    User_email:string;
+    amount:number;
+    ProjectTier_Project_User_email:string;
+    ProjectTier_Project_createdAt:string;
+    ProjectTier_createdAt:string;
+
+    name:string;
+    price:number;
+    imagePath:string;
+}
+
 function createShoppingCart():void {
     const productAmount:number = 8;
     for (let index = 0; index < productAmount; index++) {
@@ -46,6 +58,11 @@ function createProducts(index:number):void {
     cancelButton.className = 'cancel-button';
     cancelButton.addEventListener('click', (event) => { removeProduct(event); });
     structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
+}
+
+async function getProducts(User_email:string): Promise<Product[]> {
+    const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'GET'})
+    return await response.json() as Product[];
 }
 
 function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement):void {
