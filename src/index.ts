@@ -1,6 +1,7 @@
 /**
- * Adds eventListeners to left and right arrow and creates the carousel.
- */
+* Adds eventListeners to left and right arrow and creates the carousel.
+* @author Denny Ye
+*/
 function init(): void {
     const leftArrow: HTMLSpanElement = document.getElementById('left-arrow') as HTMLSpanElement
     const rightArrow: HTMLSpanElement = document.getElementById('right-arrow') as HTMLSpanElement
@@ -13,7 +14,10 @@ function init(): void {
 
     void createCarousel()
 }
-
+/**
+* Interface for projects received from the database
+* @author Denny Ye
+*/
 export interface Project {
     username: string
     createdAt: number
@@ -22,8 +26,9 @@ export interface Project {
     frontImagePath: string
 }
 
-/** 
+/**
 * Creates the carousel slider.
+* @author Denny Ye
 */
 async function createCarousel(): Promise<void> {
     const amountOfProjects: number = 7
@@ -47,21 +52,23 @@ async function createCarousel(): Promise<void> {
 }
 
 /**
- * Shows the infobox of the project which is currently in the middle.
- * @param amountOfProjects The amount of projects.
- */
+* Shows the infobox of the project which is currently in the middle.
+* @author Denny Ye
+* @param amountOfProjects The amount of projects.
+*/
 function showProjectInfo(amountOfProjects: number): void {
     hideProjectInfo(amountOfProjects)
     const projects: HTMLCollection = document.getElementsByClassName('project')
-    const infoBox: Element = projects[amountOfProjects/2-0.5].getElementsByClassName('info-box')[0]
+    const infoBox: Element = projects[amountOfProjects / 2 - 0.5].getElementsByClassName('info-box')[0]
     infoBox.classList.add('show-info')
-    projects[amountOfProjects/2-0.5].classList.add('active')
+    projects[amountOfProjects / 2 - 0.5].classList.add('active')
 }
 
 /**
- * Hides all infoboxes currently displayed.
- * @param amountOfProjects The amount of projects.
- */
+* Hides all infoboxes currently displayed.
+* @author Denny Ye
+* @param amountOfProjects The amount of projects.
+*/
 function hideProjectInfo(amountOfProjects: number): void {
     const projects: HTMLCollection = document.getElementsByClassName('project')
     for (let index: number = 0; index < amountOfProjects; index++) {
@@ -75,9 +82,10 @@ function hideProjectInfo(amountOfProjects: number): void {
 }
 
 /**
- * Creates all the elements inside a project.
- * @param projectData all the data in a project.
- */
+* Creates all the elements inside a project.
+* @author Denny Ye
+* @param projectData all the data in a project.
+*/
 function createProject(projectData: Project): void {
     const project = document.createElement('section')
     project.classList.add('project')
@@ -104,24 +112,26 @@ function createProject(projectData: Project): void {
 }
 
 /**
- *  Gets the projects from the backend.
- * @param amountOfProjects 
- * @returns 
- */
+*  Gets the projects from the backend.
+* @author Denny Ye
+* @param amountOfProjects 
+* @returns 
+*/
 async function getProjects(amountOfProjects: number): Promise<Project[]> {
     const response: Response = await fetch(`http://localhost:4001/carousel?amount=${amountOfProjects}`, { method: 'GET' })
     return await response.json() as Project[]
 }
 
 /**
- * Structures the project HTMLElement.
- * @param infoBox The infobox of the project.
- * @param title The title of the project.
- * @param content The description of the project.
- * @param image The thumbnail of the project.
- * @param project The parent element containing all the previous elements.
- * @param link The link to the detailpage of the project.
- */
+* Structures the project HTMLElement.
+* @author Denny Ye
+* @param infoBox The infobox of the project.
+* @param title The title of the project.
+* @param content The description of the project.
+* @param image The thumbnail of the project.
+* @param project The parent element containing all the previous elements.
+* @param link The link to the detailpage of the project.
+*/
 function structureProject(infoBox: HTMLElement, title: HTMLParagraphElement, content: HTMLParagraphElement, image: HTMLImageElement, project: HTMLElement, link: HTMLAnchorElement): void {
     infoBox.appendChild(title)
     infoBox.appendChild(content)
@@ -132,18 +142,20 @@ function structureProject(infoBox: HTMLElement, title: HTMLParagraphElement, con
 }
 
 /**
- * Appends the given project to the HTMLElement with the ID: 'projects'.
- * @param link The given project.
- */
+* Appends the given project to the HTMLElement with the ID: 'projects'.
+* @author Denny Ye
+* @param link The given project.
+*/
 function showProject(link: HTMLElement): void {
     const projectContainer: HTMLElement = document.getElementById('projects') as HTMLElement
     projectContainer.appendChild(link)
 }
 
 /**
- * Deletes everything in the HTMLElement with the ID: 'projects' and adds the given projects to HTMLElement with the ID: 'projects'.
- * @param projects The given projects.
- */
+* Deletes everything in the HTMLElement with the ID: 'projects' and adds the given projects to HTMLElement with the ID: 'projects'.
+* @author Denny Ye
+* @param projects The given projects.
+*/
 function showProjects(projects: HTMLElement[]): void {
     const projectContainer: HTMLElement = document.getElementById('projects') as HTMLElement
     projectContainer.innerHTML = ''
@@ -154,6 +166,7 @@ function showProjects(projects: HTMLElement[]): void {
 
 /** 
 * Moves right when right arrow has has been clicked.
+* @author Denny Ye
 */
 function moveRight(): void {
     const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project-link')) as HTMLElement[]
@@ -166,6 +179,7 @@ function moveRight(): void {
 
 /** 
 * Moves left when left arrow has has been clicked.
+* @author Denny Ye
 */
 function moveLeft(): void {
     const projects: HTMLElement[] = Array.from(document.getElementsByClassName('project-link')) as HTMLElement[]
