@@ -1,3 +1,6 @@
+/**
+     * @author Bart Nieman
+*/
 function init(): void {
     // get error page elements to set variables
     let errorCodeElement = document.getElementById("error-code");
@@ -16,6 +19,9 @@ function init(): void {
     }
 };
 
+/**
+     * @author Bart Nieman
+*/
 function RedirectError(code: string, message: string): void {
     if (code && message) {
         window.location.href = `error.html?&code=${code}&message=${message}`;

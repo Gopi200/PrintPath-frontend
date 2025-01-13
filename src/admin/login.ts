@@ -1,14 +1,16 @@
 import { RedirectError } from "../error.js";
-
+/**
+     * @author Bart Nieman
+*/
 function init(): void {
-    const togglePassword = document.getElementById('toggle-password') as HTMLImageElement;
+    const togglePassword: HTMLImageElement = document.getElementById('toggle-password') as HTMLImageElement;
     if (togglePassword) {
         togglePassword.addEventListener('click', function () {
             handlePasswordEye();
         });
     }
 
-    const loginForm = document.getElementById("login-form") as HTMLFormElement;
+    const loginForm: HTMLFormElement = document.getElementById("login-form") as HTMLFormElement;
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
             const username = (document.getElementById("username") as HTMLInputElement).value;
@@ -18,7 +20,9 @@ function init(): void {
         });
     }
 }
-
+/**
+     * @author Bart Nieman
+*/
 async function handleLogin(Username: string, Password: string) {
     try {
         let errorHtml = document.getElementById("error-message") as HTMLElement;
@@ -38,7 +42,7 @@ async function handleLogin(Username: string, Password: string) {
         })
         if (response.status === 200) {
             alert("Login successful!");
-            // TODO window.location.href = "admin/contact.html";
+            window.location.href = "admin/contact.html";
         }
         else if (response.status === 500) {
             RedirectError("500", "Internal server error. (/admin/login)");
@@ -50,14 +54,15 @@ async function handleLogin(Username: string, Password: string) {
         }
     }
     catch (error) {
-        console.log("Error: " + error);
-        RedirectError("500", "Internal server error.");
+        RedirectError("500", "Something went wrong, try again later!");
     }
 }
-
+/**
+     * @author Bart Nieman
+*/
 function handlePasswordEye() {
-    let passwordInput = document.getElementById("password") as HTMLInputElement;
-    let passwordEye = document.getElementById("toggle-password") as HTMLImageElement;
+    const passwordInput = document.getElementById("password") as HTMLInputElement;
+    const passwordEye = document.getElementById("toggle-password") as HTMLImageElement;
     if (passwordEye) {
 
         if (passwordInput.type === "password") {
