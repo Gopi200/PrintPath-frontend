@@ -2,17 +2,27 @@
  * deze pagina is volledig geschreven door: Melissa Blankenburgh
  */
 
+/**
+ * zodra de pagina inlaadt, haal de vragen op uit de backend, en stuur ze per topic naar de HTML
+ */
 async function init() {
     const questions = await getFaqQuestions();
     handleResult(questions);
 }
 
+/**
+ * dit is een interface voor Questions. 
+ */
 interface Question {
     topic: string,
     names: Array<string>,
     answers: Array<string>
 }
 
+/**
+ * haalt alle faq vragen op uit de backend/database en geeft hem door aan de volgende functie
+ * @returns de data uit de database
+ */
 async function getFaqQuestions(): Promise<Question[]> {
     // vraag de FAQ op
     const response = await fetch('http://127.0.0.1:4001/faqs');
@@ -22,6 +32,10 @@ async function getFaqQuestions(): Promise<Question[]> {
     return result;
 }
 
+/**
+ * een functie die zegt: pak een topic en stuur hem naar de html
+ * @param results de data vanuit de database
+ */
 function handleResult(results: Array<Question>) {
     for (let i = 0; i < results.length; i++) {
         const currentTopic: Question = results[i];
@@ -29,6 +43,10 @@ function handleResult(results: Array<Question>) {
     }
 }
 
+/**
+ * Deze functie zorgt dat alle vragen binnen een bepaald topic in de HTML komen te staan
+ * @param topic De topic waarbinnen we op dit moment zitten te werken.
+ */
 function sendToHTML(topic: Question) {
     for (let i = 0; i < topic.names.length; i++) {
         //bepaal welke unordered list we nodig hebben
