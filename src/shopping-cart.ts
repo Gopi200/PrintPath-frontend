@@ -2,9 +2,8 @@
  * Initialize functions for shopping-cart.
  */
 
-let totalProductValue = 0;
 function init():void {
-    createShoppingCart();
+    void createShoppingCart();
 }
 
 export interface Product {
@@ -19,25 +18,32 @@ export interface Product {
     imagePath:string;
 }
 
-function createShoppingCart():void {
-    const productAmount:number = 8;
-    for (let index = 0; index < productAmount; index++) {
-        createProducts(index);
+async function createShoppingCart(): Promise<void> {
+    const User_email:string = 'denny.ye@hva.nl';
+    const allShoppingCartProducts = await getProducts(User_email)
+    const amountOfProducts:number = allShoppingCartProducts.length
+    if (amountOfProducts > 0) {
+        for (let index = 0; index < amountOfProducts; index++) {
+            createProducts(allShoppingCartProducts, index);
+        }
+    }
+    else {
+        console.log('no products found!')
     }
 }
 
-function createProducts(index:number):void {
+function createProducts(Products:Product[], index:number):void {
     const product = document.createElement('section');
     product.classList.add('product');
 
     const image = document.createElement('img');
-    image.src = `https://placehold.co/300x150?text=product${[index]}`;
+    image.src = Products[index].imagePath;
     image.alt = 'Product image';
     image.className = 'product-image';
 
     const title = document.createElement('h2');
     title.className = `product-title`;
-    title.textContent = `product-title${index}`;
+    title.textContent = Products[index].name;
 
     
     const amountInputFIeld = document.createElement('input');
@@ -45,19 +51,19 @@ function createProducts(index:number):void {
     amountInputFIeld.type = 'number';
     amountInputFIeld.min = '1';
     amountInputFIeld.max = '999';
-    amountInputFIeld.defaultValue = '2';
+    amountInputFIeld.defaultValue = Products[index].amount.toString();
     
-    const amount:number = +amountInputFIeld.value;
-    const productPrice = 1.15;
-    let total = productPrice * amount;
+    const productPrice = Products[index].price
     const price = document.createElement('p');
     price.className = 'product-price';
-    price.textContent = `Price: €${total.toFixed(2)}`;
+    price.textContent = `Price: €${productPrice}`;
     
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
-    cancelButton.addEventListener('click', (event) => { removeProduct(event); });
-    structureProduct(product, image, title, price, cancelButton, amountInputFIeld);
+    cancelButton.setAttribute('project-tier-created-at', Products[index].ProjectTier_createdAt);
+    cancelButton.setAttribute('project-tier-name', Products[index].name);
+    cancelButton.addEventListener('click', (event) => { void removeProduct(event); });
+    structureProduct(product, image, title, price, cancelButton, amountInputFIeld, Products);
 }
 
 async function getProducts(User_email:string): Promise<Product[]> {
@@ -65,14 +71,14 @@ async function getProducts(User_email:string): Promise<Product[]> {
     return await response.json() as Product[];
 }
 
-function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement):void {
+function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement, Products:Product[]):void {
     product.appendChild(image);
     product.appendChild(title);
     product.appendChild(cancelButton);
     product.appendChild(price);
     price.appendChild(amountInputFIeld);
     showProduct(product);
-    retrievePrice(price, amountInputFIeld);
+    calculateTotalProductPrice(Products)
 }
 
 function showProduct(product:HTMLElement):void {
@@ -80,44 +86,57 @@ function showProduct(product:HTMLElement):void {
     productlist.appendChild(product);
 }
 
-function retrievePrice(price:HTMLParagraphElement, amountInputFIeld:HTMLInputElement):void {
-    if (price.textContent != null) {
-        const removeValuta = price.textContent.split('€');
-        console.log(amountInputFIeld.value);
-        const value:number = +removeValuta[1];
-        const amount = +amountInputFIeld.value;
+function calculateTotalProductPrice(Products: Product[]): void {
+    let totalProductValue = 0;
 
-            calculateTotalProductPrice(value, amount);
-    }
-    else {
-        calculateTotalProductPrice(0, 0);
-    }
-}
+    Products.forEach(product => {
+        totalProductValue += product.price * product.amount
+    });
 
-function calculateTotalProductPrice(value:number, amount:number):void {
-    totalProductValue += value * amount;
     const shippingValue = 5;
-    const roundedShippingValue = shippingValue.toFixed(2);
-    const rounded = totalProductValue.toFixed(2);
-    const totalValue = +roundedShippingValue + +rounded;
+    const totalValue = totalProductValue + shippingValue
+
     const productTotal = document.getElementById("product-total");
     const shipping = document.getElementById("shipping");
     const total = document.getElementById("total");
 
-    if (productTotal != null && shipping != null && total != null) {
-        productTotal.textContent = `Product total: €${rounded}`;
-        shipping.textContent = `Shipping: €${roundedShippingValue}`;
-        total.textContent = `Total: €${totalValue.toFixed(2)}`;
+    if (productTotal && shipping && total) {
+        productTotal.textContent = `Product total: €${totalProductValue.toFixed(2)}`
+        shipping.textContent = `Shipping: €${shippingValue.toFixed(2)}`
+        total.textContent = `Total: €${totalValue.toFixed(2)}`
     }
 }
 
-function removeProduct(event: Event):void {
-    const cancelButton = event.target as HTMLElement;
-    const product = cancelButton.closest('.product');
+async function removeProduct(event: Event):Promise<void> {
+    const cancelButton = event.target as HTMLElement
+    const product = cancelButton.closest('.product')
+    const User_email:string = 'denny.ye@hva.nl'
+    const ProjectTier_createdAt: string | null = cancelButton.getAttribute('project-tier-created-at')
+    if (ProjectTier_createdAt !== null && typeof ProjectTier_createdAt === 'string') {
+        const date:Date = new Date(ProjectTier_createdAt);
 
-    if (product) {
-        product.remove();
+        const unixTImestamp:string = Math.floor(date.getTime() / 1000).toString()
+        if (product) {
+            const confirmation = confirm(`You're about to delete the next product: "${cancelButton.getAttribute('project-tier-name')}". Are you sure you want to proceed?`)
+            if (confirmation) {
+                await deleteProducts(User_email, unixTImestamp);
+                product.remove();
+                console.log(`${cancelButton.getAttribute('project-tier-name')} has been deleted`);
+            } else {
+                console.log('product not deleted.')
+            }
+        } else {
+            console.error(404, 'Product not found!');
+        }
+    } else {
+        console.error(400, 'Invalid or missing attribute: project-tier-created-at');
     }
+
 }
+
+async function deleteProducts(User_email:string, unixTImestamp:string): Promise<void> {
+    await fetch(`http://localhost:4001/shoppingcart/${User_email}/${unixTImestamp}`, { method: 'DELETE'})
+}
+
 init();
  
