@@ -6,17 +6,17 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     // get error page elements to set variables
-    let errorCodeElement = document.getElementById("error-code");
-    let errorMessageElement = document.getElementById("error-message");
+    const errorCodeElement = document.getElementById("error-code");
+    const errorMessageElement = document.getElementById("error-message");
 
     // get the error code and message from the URL and set the elements
-    let searchParams = new URLSearchParams(window.location.search);
-    let errorCode = searchParams.get("code");
+    const searchParams = new URLSearchParams(window.location.search);
+    const errorCode = searchParams.get("code");
     if (errorCodeElement) {
         errorCodeElement.textContent = errorCode;
     }
 
-    let errorMessage = searchParams.get("message");
+    const errorMessage = searchParams.get("message");
     if (errorMessageElement) {
         errorMessageElement.textContent = errorMessage;
     }

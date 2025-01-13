@@ -1,17 +1,160 @@
-a {
+body {
+    background-color: rgb(226, 226, 226);
+    width: 100vw;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+#call-to-actions {
+    --button-width: 300px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: calc(100% - (var(--button-width) * 2) - (50px * 2)) calc(var(--button-width) + 50px) calc(var(--button-width) + 50px);
+}
+
+.title {
+    font-size: 60px;
     display: inline-block;
+    font-weight: bold;
+    margin: 0;
+}
+
+.call-to-action-button {
+    display: inline-block;
+    height: 53px;
     background-color: #D9D9D9;
     text-decoration: none;
     color: rgb(0, 0, 0);
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: larger;
+    width: var(--button-width);
+    border-radius: 20px;
+    font-size: 46px;
+    text-align: center;
+    padding: 20px 0px;
+    transition: background-color 0.3s;
 }
 
-a:hover {
-    background-color: rgb(187, 187, 187)
+.call-to-action-button:hover {
+    background-color: rgb(168, 168, 168);
 }
 
-a:active {
-    background-color: rgb(179, 179, 179)
+.call-to-action-button:active {
+    background-color: rgb(114, 114, 114);
+}
+
+
+#projects {
+    --project-width: 700px;
+    --project-gap: 20px;
+    display: grid;
+    gap: var(--project-gap);
+    grid-template-columns: repeat(7, var(--project-width));
+    position: absolute; /* or absolute */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.project {
+    /* position relative is needed, to position info-box inside the project. */
+    position: relative;
+    height: 350px;
+    width: var(--project-width);
+    --project-border-radius: 20px;
+    opacity: 20%;
+    transform: scale(0.8);
+}
+
+
+.project-image {
+    border-radius: var(--project-border-radius);
+    height: 100%; /* gives the images an appropriate size to fit in the project */
+    width: 100%;
+}
+
+.info-box {
+    display: none;
+    --info-box-padding: 20px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* calculation to remove extra height gain from padding. */
+    height: calc(100% - var(--info-box-padding) * 2);
+    width: calc(var(--project-width) * 0.3 - var(--info-box-padding) * 2);
+    padding: var(--info-box-padding);
+    overflow: hidden;
+    background-color: rgb(165, 165, 165);
+    border-radius: 0px var(--project-border-radius) var(--project-border-radius) 0px;
+    /* Splits up long words to be more viewable */
+    word-wrap: break-word;
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.project-title {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.show-info {
+    display: inline;
+}
+
+.project.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.project-link:has(>.project:not(.active)) {
+    pointer-events: none;
+}
+
+.project-link {
+    color: rgb(0, 0, 0);
+    transition: transform 300ms;
+}
+
+.project-link:hover {
+    transform: scale(1.1);
+}
+
+#arrows {
+    z-index: 1;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 800px;
+    pointer-events: none;
+}
+
+.arrow {
+    border: solid black;
+    border-width: 0 20px 20px 0;
+    display: inline-block;
+    padding: 50px;
+    pointer-events: auto;
+}
+
+#right-arrow {
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    transition: transform 300ms;
+    
+}
+
+#left-arrow {
+    transform: rotate(135deg);
+    -webkit-transform: rotate(135deg);
+    transition: transform 300ms;
+}
+
+#left-arrow:hover {
+    transform: scale(1.2) rotate(135deg);
+}
+
+#right-arrow:hover {
+    transform: scale(1.2) rotate(-45deg);
 }
