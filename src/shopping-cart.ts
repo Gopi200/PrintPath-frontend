@@ -1,11 +1,16 @@
 /**
  * Initialize functions for shopping-cart.
+ *  @author Denny Ye
  */
-
 function init():void {
-    void createShoppingCart();
+    void populateShoppingCart();
 }
 
+
+/**
+ * Interface for product received from the database.
+ * @author Denny Ye
+ */
 export interface Product {
     User_email:string;
     amount:number;
@@ -18,13 +23,17 @@ export interface Product {
     imagePath:string;
 }
 
-async function createShoppingCart(): Promise<void> {
+/**
+ *  Adds your selected products to the shopping cart.
+ *  @author Denny Ye
+ */
+async function populateShoppingCart(): Promise<void> {
     const User_email:string = 'denny.ye@hva.nl';
     const allShoppingCartProducts = await getProducts(User_email)
     const amountOfProducts:number = allShoppingCartProducts.length
     if (amountOfProducts > 0) {
         for (let index = 0; index < amountOfProducts; index++) {
-            createProducts(allShoppingCartProducts, index);
+            createProducts(allShoppingCartProducts[index]);
         }
     }
     else {
@@ -32,18 +41,23 @@ async function createShoppingCart(): Promise<void> {
     }
 }
 
-function createProducts(Products:Product[], index:number):void {
+/**
+ * Initialise elements which represents a specific product inside your shopping cart.
+ * @author Denny Ye
+ * @param products all the product data in a product
+ */
+function createProducts(products:Product):void {
     const product = document.createElement('section');
     product.classList.add('product');
 
     const image = document.createElement('img');
-    image.src = Products[index].imagePath;
+    image.src = products.imagePath;
     image.alt = 'Product image';
     image.className = 'product-image';
 
     const title = document.createElement('h2');
     title.className = `product-title`;
-    title.textContent = Products[index].name;
+    title.textContent = products.name;
 
     
     const amountInputFIeld = document.createElement('input');
@@ -51,47 +65,68 @@ function createProducts(Products:Product[], index:number):void {
     amountInputFIeld.type = 'number';
     amountInputFIeld.min = '1';
     amountInputFIeld.max = '999';
-    amountInputFIeld.defaultValue = Products[index].amount.toString();
+    amountInputFIeld.defaultValue = products.amount.toString();
     
-    const productPrice = Products[index].price
+    const productPrice = products.price
     const price = document.createElement('p');
     price.className = 'product-price';
     price.textContent = `Price: €${productPrice}`;
     
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
-    cancelButton.setAttribute('project-tier-created-at', Products[index].ProjectTier_createdAt);
-    cancelButton.setAttribute('project-tier-name', Products[index].name);
+    cancelButton.setAttribute('project-tier-created-at', products.ProjectTier_createdAt);
+    cancelButton.setAttribute('project-tier-name', products.name);
     cancelButton.addEventListener('click', (event) => { void removeProduct(event); });
-    structureProduct(product, image, title, price, cancelButton, amountInputFIeld, Products);
+    structureProduct(product, image, title, price, cancelButton, amountInputFIeld, products);
 }
 
+/**
+ * Retrieve the product from the backend.
+ * @author Denny Ye
+ * @param User_email The email of the logged in user.
+ * @returns 
+ */
 async function getProducts(User_email:string): Promise<Product[]> {
     const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'GET'})
     return await response.json() as Product[];
 }
-
-function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement, Products:Product[]):void {
+/**
+ * Structures the product HTMLELement
+ * @author Denny Ye
+ * @param product the parent element containing all the previous elements.
+ * @param image The image of the product.
+ * @param title The title of the product.
+ * @param price The price of the product.
+ * @param cancelButton The button to delete a product from your shopping cart
+ * @param amountInputFIeld The inputfield where you can adjust your amount for a specific product.
+ * @param products all the product data in a product
+ */
+function structureProduct(product:HTMLElement, image:HTMLImageElement, title:HTMLParagraphElement, price:HTMLParagraphElement, cancelButton:HTMLElement, amountInputFIeld:HTMLInputElement, products:Product):void {
     product.appendChild(image);
     product.appendChild(title);
     product.appendChild(cancelButton);
     product.appendChild(price);
     price.appendChild(amountInputFIeld);
     showProduct(product);
-    calculateTotalProductPrice(Products)
+    calculateTotalProductPrice(products)
 }
-
+/**
+ * Visualise the product inside the shoppingcart
+ * @author Denny Ye
+ * @param product The product.
+ */
 function showProduct(product:HTMLElement):void {
     const productlist:HTMLElement = document.getElementById('productlist') as HTMLElement;
     productlist.appendChild(product);
 }
-
-function calculateTotalProductPrice(Products: Product[]): void {
+/**
+ * Calculate the total price of all the products.
+ * @param products all the product data in a product
+ */
+function calculateTotalProductPrice(products: Product): void {
     let totalProductValue = 0;
 
-    Products.forEach(product => {
-        totalProductValue += product.price * product.amount
-    });
+        totalProductValue += products.price * products.amount
 
     const shippingValue = 5;
     const totalValue = totalProductValue + shippingValue
@@ -106,7 +141,10 @@ function calculateTotalProductPrice(Products: Product[]): void {
         total.textContent = `Total: €${totalValue.toFixed(2)}`
     }
 }
-
+/**
+ * Delete the product from the shopping cart when the 'red cross' has been clicked
+ * @param event The event when the element has been clicked.
+ */
 async function removeProduct(event: Event):Promise<void> {
     const cancelButton = event.target as HTMLElement
     const product = cancelButton.closest('.product')
@@ -133,7 +171,11 @@ async function removeProduct(event: Event):Promise<void> {
     }
 
 }
-
+/**
+ * Deletes the product from the database
+ * @param User_email The email of the logged in user.
+ * @param unixTImestamp The ProjectTier_createdAt of the product inside the user's shopping cart.
+ */
 async function deleteProducts(User_email:string, unixTImestamp:string): Promise<void> {
     await fetch(`http://localhost:4001/shoppingcart/${User_email}/${unixTImestamp}`, { method: 'DELETE'})
 }
