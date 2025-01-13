@@ -1,5 +1,7 @@
 /**
  * Interface for parsing the response from the backend
+ *
+ * @author Jordy Mol
  */
 interface ContactPrefillData {
     name: string;
@@ -8,6 +10,9 @@ interface ContactPrefillData {
 
 /**
  * Initialize function for the notifications page
+ *
+ * @author Jordy Mol
+ * @returns { Promise<void> }
  */
 async function init(): Promise<void> {
     (document.getElementById("confirm") as HTMLParagraphElement).style.visibility = "hidden";
@@ -30,6 +35,9 @@ async function init(): Promise<void> {
 
 /**
  * Function to hide the error text
+ *
+ * @author Jordy Mol
+ * @returns { void }
  */
 function hideErrorText(): void {
     Array.from(
@@ -41,10 +49,15 @@ function hideErrorText(): void {
 
 /**
  * Class to handle contact specific functions
+ *
+ * @author Jordy Mol
  */
 class Contact {
     /**
      * Async function to prefill the contact data
+     *
+     * @author Jordy Mol
+     * @returns { Promise<void> }
      */
     public async loadPrefillData(): Promise<void> {
         const prefillData: ContactPrefillData | null = await this.getPrefillData();
@@ -58,6 +71,9 @@ class Contact {
 
     /**
      * Async function to get the prefill data for the contact form
+     *
+     * @author Jordy Mol
+     * @returns { Promise<ContactPrefillData | null> }
      */
     private async getPrefillData(): Promise<ContactPrefillData | null> {
         //TODO: Add Auth header
@@ -72,7 +88,10 @@ class Contact {
 
     /**
      * Function to fill the input fields
-     * @param contactPrefillData
+     *
+     * @author Jordy Mol
+     * @param contactPrefillData Data used to prefill the form
+     * @returns { void }
      */
     private fillInputFields(contactPrefillData: ContactPrefillData): void {
         const nameField: HTMLInputElement = document.getElementById("name") as HTMLInputElement;
@@ -84,9 +103,12 @@ class Contact {
 
     /**
      * Async function to submit the question to the backend
-     * @param name
-     * @param email
-     * @param question
+     *
+     * @author Jordy Mol
+     * @param name Name of the person
+     * @param email Email of the person
+     * @param question Question of the person
+     * @returns { Promise<void> }
      */
     public async submitQuestion(
         name: string,
@@ -123,8 +145,11 @@ class Contact {
 
     /**
      * Function to validate formfields
-     * @param key
-     * @param value
+     *
+     * @author Jordy Mol
+     * @param key Key of formfield
+     * @param value Value of formfield
+     * @returns { boolean }
      */
     private validate(name: string, email: string, question: string): boolean {
         const fieldsToCheck = [
@@ -150,6 +175,9 @@ class Contact {
 
 /**
  * Anonymous async function call
+ *
+ * @author Jordy Mol
+ * @returns { Promise<void> }
  */
 (async (): Promise<void> => {
     await init();
