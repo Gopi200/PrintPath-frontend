@@ -2,31 +2,51 @@
  * deze pagina is volledig geschreven door: Melissa Blankenburgh
  */
 
+/**
+ * pakt de topic uit de url
+ * bepaalt wat de inhoud van de h1 wordt
+ * vraagt de faq-vragen op uit de backend
+ * zet de resultaten in html-formaat en stuur dit naar de pagina
+ */
 async function init() {
     const topic = getTopic()
     setTitle(topic)
     const questions = await getFaqQuestions(topic)
     sendToHTML(questions);
 }
-
+/**
+ * @author Melissa
+ * @param topic: vraag de vragen binnen deze topic op
+ * vraag de FAQ op,
+ * sla de FAQ op in een variabele
+ *  geef de variabele door aan de volgende functie
+ */
 async function getFaqQuestions(topic: string | null) {
-    // vraag de FAQ op
     const response = await fetch(`http://127.0.0.1:4001/topic/${topic}`);
-    // sla de FAQ op in een variabele
     const result = await response.json()
-    // geef de variabele door aan de volgende functie
     return result;
 }
-
-function getTopic() {
-    // kijk naar de tekst na het vraagteken in de url
+/**
+ * @author Melissa
+ * kijk naar de tekst na het vraagteken in de url
+ * verander deze tekst in een bruikbare parameter
+ * geef deze parameter door naar de volgende functie
+ * @returns 
+ */
+function getTopic(): string | null {
     const queryString: string = window.location.search;
-    // verander deze tekst in een bruikbare parameter
     const urlParams: URLSearchParams = new URLSearchParams(queryString);
-    // geef deze parameter door naar de volgende functie
     return urlParams.get('topic');
 }
 
+/**
+ * selecteer de juiste article uit de HTML via de DOM
+ * creëer een niew 'section' element met een 'a' element erin
+ * bepaal wat de inhoud van de nieuwe elementen wordt
+ * nest alle nieuwe nodes op correcte wijze
+ * zet alles in de HTML
+ * @param results De resultaten van de vorige functie, deze is any. Dit was bedoeld als tijdelijke oplossing om te zorgen dat het werkt. Ik had hier natuurlijk een interface van moeten maken
+ */
 function sendToHTML(results: any) {
     for (let i = 0; i < results.questions.length; i++) {
         const article = document.getElementById("questions")!;
@@ -37,12 +57,9 @@ function sendToHTML(results: any) {
         const P2 = document.createElement("p");
         const P3 = document.createElement("p");
 
-        // const a:HTMLAnchorElement =document.createElement("a");
-        // a.href=`faqQuestion?q=${results.questions[i]}`;
-
         // bepaal wat de inhoud van de nieuwe elementen wordt
         const question = document.createTextNode(results.questions[i]);
-        const answer = document.createTextNode(results.answers[i] + "...");
+        const answer = document.createTextNode(results.answers[i]);
         const readMore = document.createTextNode("read more")
 
 
@@ -60,7 +77,6 @@ function sendToHTML(results: any) {
 
 
         // nest alle nieuwe nodes op correcte wijze
-        // a.appendChild(section);
         P1.appendChild(question)
         P2.appendChild(answer);
         P3.appendChild(readMore);
@@ -73,6 +89,10 @@ function sendToHTML(results: any) {
     }
 }
 
+/**
+ * zorg dat de h1 bovenaan de pagina verandert om de gekozen topic te bevatten
+ * @param topic de topic die de titel moet bevatten
+ */
 function setTitle(topic: string | null) {
     if (typeof topic == "string") {
         document.getElementById("topic")!.innerText = "Questions in the topic '" + topic + "'";
