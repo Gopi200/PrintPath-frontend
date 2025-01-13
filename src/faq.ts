@@ -1,3 +1,7 @@
+/**
+ * deze pagina is volledig geschreven door: Melissa Blankenburgh
+ */
+
 async function init() {
     const questions = await getFaqQuestions();
     handleResult(questions);
