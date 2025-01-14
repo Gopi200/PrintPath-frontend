@@ -70,6 +70,12 @@ body {
     text-overflow: ellipsis;
 }
 
+.button-section {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
 .bottom-row {
     display: flex;
     flex-direction: row;

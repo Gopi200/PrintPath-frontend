@@ -115,6 +115,17 @@ class Notifications {
             buttonSection.appendChild(projectButton);
         }
 
+        const archiveButton: HTMLButtonElement = Object.assign(document.createElement("button"), {
+            className: "button",
+            innerText: "Archive"
+        });
+
+        archiveButton.addEventListener("click", () => {
+            void this.updateStatus("archived", notificationData, notification);
+        })
+
+        buttonSection.appendChild(archiveButton);
+
         const bottomRow: HTMLElement = Object.assign(document.createElement("section"), {
             className: "bottom-row hidden expand",
         });
@@ -136,7 +147,7 @@ class Notifications {
 
         notification.addEventListener("click", () => {
             this.toggleHidden(buttonSection, bottomRow);
-            void this.markAsRead(notificationData, notification);
+            void this.updateStatus("read", notificationData, notification);
         });
 
         document.getElementById("notification-section")?.appendChild(notification);
@@ -162,18 +173,26 @@ class Notifications {
     }
 
     /**
-     * Function to mark a notification as read
+     * Function to update notification status
      *
      * @author Jordy Mol
+     * @param type Read or archived status
      * @param notificationData Data for the notification
+     * @param notification The notification element
      * @returns { Promise<void> }
      */
-    private async markAsRead(notificationData: NotificationData, notification: HTMLElement): Promise<void> {
-        if (notificationData.read) {
+    private async updateStatus(type: string, notificationData: NotificationData, notification: HTMLElement): Promise<void> {
+        if (type == "read" && notificationData.read) {
             return;
         }
 
-        const response = await fetch("http://localhost:4001/notification/read", {
+        if (type == "archived") {
+            if (!confirm("Are you sure you want to archive this notification?")) {
+                return;
+            }
+        }
+
+        const response = await fetch(`http://localhost:4001/notification/${type}`, {
             method: "PATCH",
             //TODO: Add Auth header
             headers: { "content-type": "application/json;charset=UTF-8" },
@@ -184,7 +203,11 @@ class Notifications {
         });
 
         if (response.status === 200) {
-            notification.classList.add("read");
+            if (type == "read") {
+                notification.classList.add("read");
+            } else {
+                notification.remove();
+            }
         }
     }
 
