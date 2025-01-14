@@ -45,10 +45,19 @@ function commentBarSubmit(
 ): void {
   const content = new FormData(form).get("content") as string;
   if (content !== "") {
-    if (Comment_User_email === undefined || Comment_sentAt === undefined || replySection === undefined) {
+    if (
+      Comment_User_email === undefined ||
+      Comment_sentAt === undefined ||
+      replySection === undefined
+    ) {
       void placeComment(content);
     } else {
-      void placeReply(content, Comment_User_email, Comment_sentAt, replySection);
+      void placeReply(
+        content,
+        Comment_User_email,
+        Comment_sentAt,
+        replySection
+      );
     }
   }
 }
@@ -72,11 +81,13 @@ async function placeComment(content: string): Promise<void> {
     }),
   });
   if (result.status === 201) {
-    const commentData = await result.json() as CommentData
-    console.log(commentData)
-    document.getElementById("comments")?.prepend(Object.assign(createCommentBase(commentData), {
-      className: "comment",
-    }))
+    const commentData = (await result.json()) as CommentData;
+    console.log(commentData);
+    document.getElementById("comments")?.prepend(
+      Object.assign(createCommentBase(commentData), {
+        className: "comment",
+      })
+    );
   }
 }
 
@@ -106,10 +117,12 @@ async function placeReply(
     }),
   });
   if (result.status === 201) {
-    const replyData = await result.json() as ReplyData
-    replySection.prepend(Object.assign(createCommentBase(replyData), {
-      className: "comment",
-    }))
+    const replyData = (await result.json()) as ReplyData;
+    replySection.prepend(
+      Object.assign(createCommentBase(replyData), {
+        className: "comment",
+      })
+    );
   }
 }
 
@@ -120,7 +133,11 @@ async function placeReply(
  * @param sentAt The timestamp at which the comment was originally sent
  * @param comment The comment being edited
  */
-async function editComment(content: string, sentAt: number, comment:HTMLElement): Promise<void> {
+async function editComment(
+  content: string,
+  sentAt: number,
+  comment: HTMLElement
+): Promise<void> {
   //TODO add new reply to page
   const result = await fetch(`http://localhost:4001/projects/comment`, {
     method: "PATCH",
@@ -132,7 +149,7 @@ async function editComment(content: string, sentAt: number, comment:HTMLElement)
     }),
   });
   if (result.status === 200) {
-    comment.getElementsByClassName("comment-content")[0].innerHTML = content
+    comment.getElementsByClassName("comment-content")[0].innerHTML = content;
   }
 }
 
@@ -166,7 +183,11 @@ async function removeComment(
  * @param sentAt The timestamp of when the original reply was sent
  * @param reply The reply object being edited
  */
-async function editReply(content: string, sentAt: number, reply:HTMLElement): Promise<void> {
+async function editReply(
+  content: string,
+  sentAt: number,
+  reply: HTMLElement
+): Promise<void> {
   //TODO add new reply to page
   const result = await fetch(`http://localhost:4001/projects/reply`, {
     method: "PATCH",
@@ -178,7 +199,7 @@ async function editReply(content: string, sentAt: number, reply:HTMLElement): Pr
     }),
   });
   if (result.status === 200) {
-    reply.getElementsByClassName("comment-content")[0].innerHTML = content
+    reply.getElementsByClassName("comment-content")[0].innerHTML = content;
   }
 }
 
@@ -210,11 +231,15 @@ async function removeReply(sentAt: number, reply: HTMLElement): Promise<void> {
  * @param comment The comment object that is being edited
  * @returns A form where a user can edit their comment
  */
-function createEditArea(sentAt: number, isComment: boolean, comment: HTMLElement): HTMLFormElement {
+function createEditArea(
+  sentAt: number,
+  isComment: boolean,
+  comment: HTMLElement
+): HTMLFormElement {
   const editArea = document.createElement("form");
   editArea.className = "edit-area";
   editArea.addEventListener("submit", function (event) {
-    event.preventDefault()
+    event.preventDefault();
     submitEdit(this, sentAt, isComment, comment);
   });
   const contentInput = document.createElement("input");
@@ -263,7 +288,7 @@ export function loadCommentBar(): void {
   if (localStorage.getItem("authToken")) {
     commentBar.style.display = "block";
     commentBar.addEventListener("submit", (event) => {
-      event.preventDefault()
+      event.preventDefault();
       commentBarSubmit(commentBar);
     });
   }
@@ -444,17 +469,24 @@ function createReplies(
   sentAt: number
 ): void {
   comment.appendChild(
-    new Replies(replyData===null? []: replyData, replyAmount, User_email, sentAt).repliesElement
+    new Replies(
+      replyData === null ? [] : replyData,
+      replyAmount,
+      User_email,
+      sentAt
+    ).repliesElement
   );
-  console.log(1)
-  console.log(replyData)
+  console.log(1);
+  console.log(replyData);
   if (localStorage.getItem("authToken")) {
-    console.log(2)
+    console.log(2);
     const replyButton = Object.assign(document.createElement("button"), {
       innerHTML: "Reply",
     });
-    const replySection = comment.getElementsByClassName("replies")[0] as HTMLElement
-    console.log(replySection)
+    const replySection = comment.getElementsByClassName(
+      "replies"
+    )[0] as HTMLElement;
+    console.log(replySection);
     replyButton.addEventListener("click", () => {
       const replyBar = document.getElementById("reply-bar");
       if (replyBar !== null) {
@@ -497,12 +529,16 @@ function parseSenderStatus(username: string, isBacker: boolean): string {
  * @param replySection The section to apply replies to
  * @returns Reply bar form element
  */
-function createReplyBar(User_email: string, sentAt: number, replySection:HTMLElement): HTMLFormElement {
+function createReplyBar(
+  User_email: string,
+  sentAt: number,
+  replySection: HTMLElement
+): HTMLFormElement {
   const replyBar = Object.assign(document.createElement("form"), {
     id: "reply-bar",
   });
   replyBar.addEventListener("submit", function (event) {
-    event.preventDefault()
+    event.preventDefault();
     commentBarSubmit(this, User_email, sentAt, replySection);
   });
   const input = Object.assign(document.createElement("input"), {
