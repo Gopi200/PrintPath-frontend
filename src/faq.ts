@@ -25,7 +25,7 @@ interface Question {
  */
 async function getFaqQuestions(): Promise<Question[]> {
     // vraag de FAQ op
-    const response = await fetch('http://127.0.0.1:4001/faqs');
+    const response = await fetch('http://localhost:4001/faqs');
     // sla de FAQ op in een variabele
     const result: Question[] = await response.json()
     // geef de variabele door aan de volgende functie

@@ -22,7 +22,7 @@ async function init() {
  *  geef de variabele door aan de volgende functie
  */
 async function getFaqQuestions(topic: string | null) {
-    const response = await fetch(`http://127.0.0.1:4001/topic/${topic}`);
+    const response = await fetch(`http://localhost:4001/topic/${topic}`);
     const result = await response.json()
     return result;
 }
