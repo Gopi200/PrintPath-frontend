@@ -173,7 +173,7 @@ class Notifications {
             return;
         }
 
-        const response = await fetch("http://localhost:4001/notification", {
+        const response = await fetch("http://localhost:4001/notification/read", {
             method: "PATCH",
             //TODO: Add Auth header
             headers: { "content-type": "application/json;charset=UTF-8" },
