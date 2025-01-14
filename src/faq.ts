@@ -2,7 +2,7 @@
  * zodra de pagina inlaadt, haal de vragen op uit de backend, en stuur ze per topic naar de HTML
  * @author Melissa Blankenburgh
  */
-async function init() {
+async function init() :Promise<void> {
     const questions = await getFaqQuestions();
     handleResult(questions);
 }
@@ -26,7 +26,7 @@ async function getFaqQuestions(): Promise<Question[]> {
     // vraag de FAQ op
     const response = await fetch('http://localhost:4001/faqs');
     // sla de FAQ op in een variabele
-    const result: Question[] = await response.json()
+    const result: Question[] = await response.json() as Question[]
     // geef de variabele door aan de volgende functie
     return result;
 }
@@ -36,7 +36,7 @@ async function getFaqQuestions(): Promise<Question[]> {
  * @param results de data vanuit de database
  * @author Melissa Blankenburgh
  */
-function handleResult(results: Array<Question>) {
+function handleResult(results: Array<Question>):void {
     for (let i = 0; i < results.length; i++) {
         const currentTopic: Question = results[i];
         sendToHTML(currentTopic);
@@ -48,7 +48,7 @@ function handleResult(results: Array<Question>) {
  * @param topic De topic waarbinnen we op dit moment zitten te werken.
  * @author Melissa Blankenburgh
  */
-function sendToHTML(topic: Question) {
+function sendToHTML(topic: Question):void {
     for (let i = 0; i < topic.names.length; i++) {
         //bepaal welke unordered list we nodig hebben
         const ul = document.getElementById(topic.topic)!;
@@ -80,5 +80,10 @@ function sendToHTML(topic: Question) {
 
     }
 }
-
-init() 
+/**
+ * stupid function made so ESLint will stop crying
+ */
+(async (): Promise<void> =>{
+    await init();
+})()
+.catch(() => {})

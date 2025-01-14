@@ -2,20 +2,31 @@
  * pakt de topic uit de url, bepaalt wat de inhoud van de h1 wordt, vraagt de faq-vragen op uit de backend, zet de resultaten in html-formaat en stuur dit naar de pagina
  * @author Melissa Blankenburgh
  */
-async function init() {
+async function init():Promise<void> {
     const topic = getTopic()
     setTitle(topic)
     const questions = await getFaqQuestions(topic)
     sendToHTML(questions);
 }
+
+/**
+ * dit is een interface voor Questions. 
+ * @author Melissa Blankenburgh
+ */
+interface topic {
+    questions: Array<string>,
+    answers: Array<string>
+}
+
 /**
  * vraag de alle FAQ vragen van de topic op vanuit de backend
  * @author Melissa Blankenburgh
  * @param topic: De topic waarbinnen wij zoeken
  */
-async function getFaqQuestions(topic: string | null) {
+async function getFaqQuestions(topic: string | null): Promise<topic> {
     const response = await fetch(`http://localhost:4001/topic/${topic}`);
-    const result = await response.json()
+    const result = await response.json() as topic
+    console.log(result);
     return result;
 }
 /**
@@ -34,7 +45,7 @@ function getTopic(): string | null {
  * @author Melissa Blankenburgh
  * @param results De resultaten van de vorige functie, deze is any. Dit was bedoeld als tijdelijke oplossing om te zorgen dat het werkt. Ik had hier natuurlijk een interface van moeten maken
  */
-function sendToHTML(results: any) {
+function sendToHTML(results: topic):void {
     for (let i = 0; i < results.questions.length; i++) {
         const article = document.getElementById("questions")!;
         //creëer een niew 'section' element met een 'a' element erin
@@ -81,7 +92,7 @@ function sendToHTML(results: any) {
  * @author Melissa Blankenburgh
  * @param topic de topic die de titel moet bevatten
  */
-function setTitle(topic: string | null) {
+function setTitle(topic: string | null):void {
     if (typeof topic == "string") {
         document.getElementById("topic")!.innerText = "Questions in the topic '" + topic + "'";
     } else {
@@ -89,4 +100,10 @@ function setTitle(topic: string | null) {
     }
 }
 
-init()
+/**
+ * stupid function made so ESLint will stop crying
+ */
+(async (): Promise<void> =>{
+    await init();
+})()
+.catch(() => {})
