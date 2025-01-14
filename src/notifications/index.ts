@@ -83,6 +83,10 @@ class Notifications {
             id: `notification-${notificationData.name}-${notificationData.sentAt}`
         });
 
+        if (notificationData.read) {
+            notification.classList.add("read");
+        }
+
         const topRow: HTMLElement = Object.assign(document.createElement("section"), {
             className: "top-row"
         });
@@ -131,17 +135,57 @@ class Notifications {
         notification.appendChild(bottomRow);
 
         notification.addEventListener("click", () => {
-            Array.from(document.getElementsByClassName("expand")).forEach((element) => {
-                if (!element.classList.contains("hidden")) {
-                    element.classList.add("hidden");
-                };
-            })
-
-            buttonSection.classList.toggle("hidden");
-            bottomRow.classList.toggle("hidden");
+            this.toggleHidden(buttonSection, bottomRow);
+            void this.markAsRead(notificationData, notification);
         });
 
         document.getElementById("notification-section")?.appendChild(notification);
+    }
+
+    /**
+     * Function to hide extra notifications information for other notifications and show clicked notification
+     *
+     * @author Jordy Mol
+     * @param buttonSection Section for the buttons
+     * @param bottomRow Bottom row of the notification
+     * @returns { void }
+     */
+    private toggleHidden(buttonSection: HTMLElement, bottomRow: HTMLElement): void {
+        Array.from(document.getElementsByClassName("expand")).forEach((element) => {
+            if (!element.classList.contains("hidden")) {
+                element.classList.add("hidden");
+            };
+        })
+
+        buttonSection.classList.toggle("hidden");
+        bottomRow.classList.toggle("hidden");
+    }
+
+    /**
+     * Function to mark a notification as read
+     *
+     * @author Jordy Mol
+     * @param notificationData Data for the notification
+     * @returns { Promise<void> }
+     */
+    private async markAsRead(notificationData: NotificationData, notification: HTMLElement): Promise<void> {
+        if (notificationData.read) {
+            return;
+        }
+
+        const response = await fetch("http://localhost:4001/notification", {
+            method: "PATCH",
+            //TODO: Add Auth header
+            headers: { "content-type": "application/json;charset=UTF-8" },
+            body: JSON.stringify({
+                name: notificationData.name,
+                sentAt: notificationData.sentAt
+            })
+        });
+
+        if (response.status === 200) {
+            notification.classList.add("read");
+        }
     }
 
     /**
