@@ -1,9 +1,6 @@
 /**
- * deze pagina is volledig geschreven door: Melissa Blankenburgh
- */
-
-/**
  * zodra de pagina inlaadt, haal de vragen op uit de backend, en stuur ze per topic naar de HTML
+ * @author Melissa Blankenburgh
  */
 async function init() {
     const questions = await getFaqQuestions();
@@ -12,6 +9,7 @@ async function init() {
 
 /**
  * dit is een interface voor Questions. 
+ * @author Melissa Blankenburgh
  */
 interface Question {
     topic: string,
@@ -20,8 +18,9 @@ interface Question {
 }
 
 /**
- * haalt alle faq vragen op uit de backend/database en geeft hem door aan de volgende functie
+ * haalt alle faq vragen op vanuit de backend/database en geeft hem door aan de volgende functie
  * @returns de data uit de database
+ * @author Melissa Blankenburgh
  */
 async function getFaqQuestions(): Promise<Question[]> {
     // vraag de FAQ op
@@ -33,8 +32,9 @@ async function getFaqQuestions(): Promise<Question[]> {
 }
 
 /**
- * een functie die zegt: pak een topic en stuur hem naar de html
+ * een functie die zegt: pak een topic en roep de functie aan om alle vragen hierbinnen naar de HTML te sturen
  * @param results de data vanuit de database
+ * @author Melissa Blankenburgh
  */
 function handleResult(results: Array<Question>) {
     for (let i = 0; i < results.length; i++) {
@@ -46,6 +46,7 @@ function handleResult(results: Array<Question>) {
 /**
  * Deze functie zorgt dat alle vragen binnen een bepaald topic in de HTML komen te staan
  * @param topic De topic waarbinnen we op dit moment zitten te werken.
+ * @author Melissa Blankenburgh
  */
 function sendToHTML(topic: Question) {
     for (let i = 0; i < topic.names.length; i++) {

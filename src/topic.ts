@@ -1,12 +1,6 @@
 /**
- * deze pagina is volledig geschreven door: Melissa Blankenburgh
- */
-
-/**
- * pakt de topic uit de url
- * bepaalt wat de inhoud van de h1 wordt
- * vraagt de faq-vragen op uit de backend
- * zet de resultaten in html-formaat en stuur dit naar de pagina
+ * pakt de topic uit de url, bepaalt wat de inhoud van de h1 wordt, vraagt de faq-vragen op uit de backend, zet de resultaten in html-formaat en stuur dit naar de pagina
+ * @author Melissa Blankenburgh
  */
 async function init() {
     const topic = getTopic()
@@ -15,11 +9,9 @@ async function init() {
     sendToHTML(questions);
 }
 /**
- * @author Melissa
- * @param topic: vraag de vragen binnen deze topic op
- * vraag de FAQ op,
- * sla de FAQ op in een variabele
- *  geef de variabele door aan de volgende functie
+ * vraag de alle FAQ vragen van de topic op vanuit de backend
+ * @author Melissa Blankenburgh
+ * @param topic: De topic waarbinnen wij zoeken
  */
 async function getFaqQuestions(topic: string | null) {
     const response = await fetch(`http://localhost:4001/topic/${topic}`);
@@ -27,11 +19,9 @@ async function getFaqQuestions(topic: string | null) {
     return result;
 }
 /**
- * @author Melissa
- * kijk naar de tekst na het vraagteken in de url
- * verander deze tekst in een bruikbare parameter
- * geef deze parameter door naar de volgende functie
- * @returns 
+ * Kijkt naar de tekst na de vraagteken in de url en stuur de value hiervan terug
+ * @author Melissa Blankenburgh
+ * @returns de topic waar deze pagina over gaat
  */
 function getTopic(): string | null {
     const queryString: string = window.location.search;
@@ -40,11 +30,8 @@ function getTopic(): string | null {
 }
 
 /**
- * selecteer de juiste article uit de HTML via de DOM
- * creëer een niew 'section' element met een 'a' element erin
- * bepaal wat de inhoud van de nieuwe elementen wordt
- * nest alle nieuwe nodes op correcte wijze
- * zet alles in de HTML
+ * stuurt alle meegegeven vragen naar de HTML
+ * @author Melissa Blankenburgh
  * @param results De resultaten van de vorige functie, deze is any. Dit was bedoeld als tijdelijke oplossing om te zorgen dat het werkt. Ik had hier natuurlijk een interface van moeten maken
  */
 function sendToHTML(results: any) {
@@ -53,9 +40,9 @@ function sendToHTML(results: any) {
         //creëer een niew 'section' element met een 'a' element erin
         const section: HTMLElement = document.createElement("section");
         section.className = "questionBox"
-        const P1 = document.createElement("p");
-        const P2 = document.createElement("p");
-        const P3 = document.createElement("p");
+        const QuestionParagraph = document.createElement("p");
+        const AnswerParagraph = document.createElement("p");
+        const ReadMoreParagraph = document.createElement("p");
 
         // bepaal wat de inhoud van de nieuwe elementen wordt
         const question = document.createTextNode(results.questions[i]);
@@ -63,26 +50,26 @@ function sendToHTML(results: any) {
         const readMore = document.createTextNode("read more")
 
 
-        P1.className = "question";
-        P2.classList.add("answer", "closed");
-        P3.className = "readMore";
+        QuestionParagraph.className = "question";
+        AnswerParagraph.classList.add("answer", "closed");
+        ReadMoreParagraph.className = "readMore";
         section.addEventListener("click", () => {
-            P2.classList.toggle("closed")
-            if (P3.innerText === "read more") {
-                P3.innerText = "read less";
+            AnswerParagraph.classList.toggle("closed")
+            if (ReadMoreParagraph.innerText === "read more") {
+                ReadMoreParagraph.innerText = "read less";
             } else {
-                P3.innerText = "read more";
+                ReadMoreParagraph.innerText = "read more";
             }
         })
 
 
         // nest alle nieuwe nodes op correcte wijze
-        P1.appendChild(question)
-        P2.appendChild(answer);
-        P3.appendChild(readMore);
-        section.appendChild(P1);
-        section.appendChild(P2);
-        section.appendChild(P3);
+        QuestionParagraph.appendChild(question)
+        AnswerParagraph.appendChild(answer);
+        ReadMoreParagraph.appendChild(readMore);
+        section.appendChild(QuestionParagraph);
+        section.appendChild(AnswerParagraph);
+        section.appendChild(ReadMoreParagraph);
 
         // zet alles in de HTML
         article.appendChild(section);
@@ -91,6 +78,7 @@ function sendToHTML(results: any) {
 
 /**
  * zorg dat de h1 bovenaan de pagina verandert om de gekozen topic te bevatten
+ * @author Melissa Blankenburgh
  * @param topic de topic die de titel moet bevatten
  */
 function setTitle(topic: string | null) {
