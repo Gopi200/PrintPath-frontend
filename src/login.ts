@@ -110,6 +110,8 @@ function checkInput(): void {
     checkInputPassword();
 }
 
+// TODO: Don't allow special characters.
+
 /**
  * Function for checking the input of the password by the user
  */
@@ -136,11 +138,17 @@ function checkInputuser(): void {
 async function login(): Promise<void> {
     const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
     const password: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
-    const loginData: LoginData = new LoginData(user.value, password.value);
+    // TODO: Split into functions.
+    let loginData: LoginData;
+    if (user.value.includes("@") && user.value.includes(".")) {
+        loginData = new LoginData(undefined, user.value, password.value);
+    } else {
+        loginData = new LoginData(user.value, undefined, password.value);
+    }
     const result: ResponseLoginData = await createPost(loginData);
 
     console.log(result.authToken);
-    console.log(result.username);
+    localStorage.setItem("authToken", result.authToken);
     if (result.username == undefined) {
         localStorage.setItem("username", user.value);
     } else {
@@ -154,8 +162,9 @@ async function login(): Promise<void> {
     }
 
     // TODO: Make redirect function.
+    // TODO: Base off of result.
     if (localStorage.getItem("username") != undefined) {
-        window.location.replace("/html/");
+        // window.location.replace("/html/");
     }
 }
 
@@ -167,26 +176,10 @@ class LoginData {
     /**
      * Constructor for making an object of the LoginData class
      */
-    public constructor(private user?: string, private password?: string) {
-
-    }
-
-    /**
-     * User name getter
-     * @returns The value of user
-     */
-    public getuser(): string | undefined {
-        return this.user;
-    }
-
-    /**
-     * User name setter
-     */
-    public set setuser(value: string) {
-        this.user = value;
-    }
+    public constructor(private username?: string, private email?: string, private password?: string) { }
 }
 
+// TODO: Add docs. email and username are supplementary for the localStorage.
 /**
  * Interface for parsing the response from the back end
  */
