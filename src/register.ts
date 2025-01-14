@@ -265,7 +265,7 @@ function getFormInput(): RegisterData {
     const city: string = (document.getElementById("city") as HTMLInputElement).value;
     const postalCode: string = (document.getElementById("postal_code") as HTMLInputElement).value;
 
-    return new RegisterData(username, password, email, firstName, lastName, country, street, houseNumber, city, postalCode);
+    return new RegisterData(username, password, email, firstName, lastName, houseNumber, postalCode, country, street, city);
 }
 
 /**
@@ -276,11 +276,18 @@ class RegisterData {
     /**
      * Constructor for making an object of the RegisterData class
      */
-    public constructor(private username: string,
-        private password: string, private email: string, private firstName: string,
-        private lastName: string, private country: string, private street: string, private houseNumber: string, private city: string, private postalCode: string) {
-
-    }
+    public constructor(
+        private username: string,
+        private password: string,
+        private email: string,
+        private firstName: string,
+        private lastName: string,
+        private shippingHouseNumber: string,
+        private shippingPostalCode: string,
+        private country: string,
+        private street: string,
+        private city: string
+    ) { }
 
     /**
      * User name getter
@@ -325,6 +332,8 @@ async function createPost(data: RegisterData): Promise<ResponseRegisterData> {
     if (!response.ok) {
         throw new Error(`Error creating post: ${response.statusText}`);
     }
+
+    // TODO: If this gets a 400 it's probably of the user already existing.
 
     const responseData: ResponseRegisterData = await response.json() as ResponseRegisterData;
     console.log(JSON.stringify(responseData));

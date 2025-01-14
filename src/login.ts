@@ -164,7 +164,7 @@ async function login(): Promise<void> {
     // TODO: Make redirect function.
     // TODO: Base off of result.
     if (localStorage.getItem("username") != undefined) {
-        // window.location.replace("/html/");
+        window.location.replace("/html/");
     }
 }
 
