@@ -18,8 +18,9 @@ async function init(): Promise<void> {
     (document.getElementById("confirm") as HTMLParagraphElement).style.visibility = "hidden";
     hideErrorText();
 
+    const contactClass = new Contact();
     // Check if user is logged in before calling next function
-    await new Contact().loadPrefillData();
+    await contactClass.loadPrefillData();
 
     const formElement: HTMLFormElement = document.getElementById("form") as HTMLFormElement;
     formElement.addEventListener("submit",  (event) => {
@@ -29,7 +30,7 @@ async function init(): Promise<void> {
         const email = formData.get("email") as string;
         const question = formData.get("question") as string;
 
-        void new Contact().submitQuestion(name, email, question);
+        void contactClass.submitQuestion(name, email, question);
     });
 }
 
