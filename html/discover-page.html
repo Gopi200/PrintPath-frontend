@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPath | Discover projects</title>
+    <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/discover-page.css">
+</head>
+
+<body>
+    <main>
+        <form autocomplete="off" id="search-area">
+            <section id="search">
+                <input type="search" placeholder="Search for project" id="search-bar" name="projectName">
+                <img src="../assets/search_icon.png" id="search-button">
+            </section>
+            <section id="filter">
+                <button id="filter-dropdown-button" type="button">Filters</button>
+                <section id="filter-dropdown-content">
+                    <label for="username-search">Username: </label>
+                    <input type="search" id="username-search" name="username"> <br>
+                    <label for="finished-checkbox">Finished: </label>
+                    <input type="checkbox" id="finished-checkbox" name="finished"> <br>
+                    <section>
+                        <label for="tags-search">Tags: </label>
+                        <!-- <input type="search" id="tagsSearch" name="tags"> -->
+                        <span id="tags-search"><input id="tags-search-input"></span>
+                        <section id="autocomplete-section"></section>
+                    </section>
+                </section>
+            </section>
+        </form>
+        <section id="project-section"></section>
+        <section id="page-section"></section>
+    </main>
+</body>
+
+<script src="../build/discover-page.js" type="module"></script>
+    <script src="../build/navigation.js" type="module"></script>
+</html>
