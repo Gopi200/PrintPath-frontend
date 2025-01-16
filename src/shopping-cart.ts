@@ -74,8 +74,11 @@ function createProducts(products:Product):void {
     
     const cancelButton = document.createElement('section');
     cancelButton.className = 'cancel-button';
-    cancelButton.setAttribute('project-tier-created-at', products.ProjectTier_createdAt);
+
+    cancelButton.setAttribute('project-tier-created-at', products.ProjectTier_createdAt); //add attributes from the cancel button just pure for when deleting the product happens.
     cancelButton.setAttribute('project-tier-name', products.name);
+    cancelButton.setAttribute('project-tier-project-created-at', products.ProjectTier_Project_createdAt);
+
     cancelButton.addEventListener('click', (event) => { void removeProduct(event); });
     structureProduct(product, image, title, price, cancelButton, amountInputFIeld, products);
 }
@@ -150,14 +153,19 @@ async function removeProduct(event: Event):Promise<void> {
     const product = cancelButton.closest('.product')
     const User_email:string = 'denny.ye@hva.nl'
     const ProjectTier_createdAt: string | null = cancelButton.getAttribute('project-tier-created-at')
-    if (ProjectTier_createdAt !== null && typeof ProjectTier_createdAt === 'string') {
-        const date:Date = new Date(ProjectTier_createdAt);
+    const ProjectTier_Project_createdAt: string | null = cancelButton.getAttribute('project-tier-project-created-at')
+    if (ProjectTier_createdAt !== null && typeof ProjectTier_createdAt === 'string' && typeof ProjectTier_Project_createdAt === 'string') {
 
-        const unixTImestamp:string = Math.floor(date.getTime() / 1000).toString()
+        const projectTierDate:Date = new Date(ProjectTier_createdAt)
+        const unixTImestamp_projectTier:number = Math.floor(projectTierDate.getTime() / 1000)
+
+        const projectTierProjectDate:Date = new Date(ProjectTier_Project_createdAt)
+        const unixTImestamp_projectTierProject:number = Math.floor(projectTierProjectDate.getTime() / 1000)
+
         if (product) {
             const confirmation = confirm(`You're about to delete the next product: "${cancelButton.getAttribute('project-tier-name')}". Are you sure you want to proceed?`)
             if (confirmation) {
-                await deleteProducts(User_email, unixTImestamp);
+                await deleteProducts(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject);
                 product.remove();
                 console.log(`${cancelButton.getAttribute('project-tier-name')} has been deleted`);
             } else {
@@ -167,7 +175,7 @@ async function removeProduct(event: Event):Promise<void> {
             console.error(404, 'Product not found!');
         }
     } else {
-        console.error(400, 'Invalid or missing attribute: project-tier-created-at');
+        console.error(400, `one of the parameters are missing: User_email: ${User_email}, projectTier: ${ProjectTier_createdAt}, ProjectTierProject: ${ProjectTier_Project_createdAt}`);
     }
 
 }
@@ -176,8 +184,8 @@ async function removeProduct(event: Event):Promise<void> {
  * @param User_email The email of the logged in user.
  * @param unixTImestamp The ProjectTier_createdAt of the product inside the user's shopping cart.
  */
-async function deleteProducts(User_email:string, unixTImestamp:string): Promise<void> {
-    await fetch(`http://localhost:4001/shoppingcart/${User_email}/${unixTImestamp}`, { method: 'DELETE'})
+async function deleteProducts(User_email:string, unixTImestamp_projectTier:number, unixTImestamp_projectTierProject:number): Promise<void> {
+    await fetch(`http://localhost:4001/shoppingcart/${User_email}/${unixTImestamp_projectTier}/${unixTImestamp_projectTierProject}`, { method: 'DELETE'})
 }
 
 init();
