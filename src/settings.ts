@@ -1,14 +1,22 @@
 async function init(): Promise<void> {
     await getDescription();
-
     addEventListenerDescription()
 }
 
+function getEmail(): string | null{
+    if(!localStorage.getItem('email')){
+        return ''
+    }
+    else{
+        return localStorage.getItem('email')
+    }
+}
 
-async function getDescription() {
-    let email : string = "alicejohnson@example.com";
+
+async function getDescription():  Promise<void> {
+    const email : string | null = getEmail();
     try {
-        let response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
                 method: "GET",
                 headers: {
@@ -16,8 +24,7 @@ async function getDescription() {
                 }
             }
         );
-        const description: { description: string } = await response.json() as { description: string };
-        console.log(description.description);
+        const description = await response.json() as { description: string };
         if (description) {
             const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
             if (aboutMe) {
@@ -30,12 +37,12 @@ async function getDescription() {
 }
 
 
-async function updateDescription() {
+async function updateDescription():  Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
     console.log(aboutMe.value)
-    let email : string = "alicejohnson@example.com";
+    const email : string | null = getEmail();
     try {
-        let response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
                 method: "POST",
                 headers: {
@@ -46,9 +53,8 @@ async function updateDescription() {
                 })
             }
         );
-        console.log(response.ok)
-        let failDescription = document.getElementById('failDescription') as HTMLElement
-        let succesDescription = document.getElementById('succesDescription') as HTMLElement
+        const failDescription = document.getElementById('failDescription') as HTMLElement
+        const succesDescription = document.getElementById('succesDescription') as HTMLElement
         if(response.ok){
             if (succesDescription){
                 succesDescription.style.display = "block"
@@ -67,14 +73,11 @@ async function updateDescription() {
                 }, 7500);
             }
         }
-        const description: { description: string } = await response.json() as { description: string };
-        console.log(description.description);
-        if (description) {
-            console.log(description)
-        }
-        else{
+        const description = await response.json() as { description: string };
+        if (!description) {
             console.log('something went wrong')
         }
+
     } catch (error) {
         console.error("Fetch error:", error);
     }
@@ -83,14 +86,15 @@ async function updateDescription() {
 }
 
 
-async function addEventListenerDescription(){
+ function addEventListenerDescription(): void{
     const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
-    saveButton.addEventListener('click',  () =>{
+    saveButton.addEventListener('click', () => {
         updateDescription()
+        .catch(error => console.error("Update description error:", error));
     })
 }
 
 
 
 
-init();
+await init();
