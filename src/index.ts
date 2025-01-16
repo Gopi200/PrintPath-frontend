@@ -5,7 +5,7 @@
  */
 function init(): void {
     const btn: HTMLInputElement = document.getElementById("submitButton") as HTMLInputElement;
-    btn.addEventListener('click', async () => { await handleSubmitButton(); });
+    btn.addEventListener('click', () => { void handleSubmitButton(); });
 }
 
 /**

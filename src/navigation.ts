@@ -1,10 +1,10 @@
 /**
  * Initialize function for navigation bar and footer
  */
-function init(): void {
+async function init(): Promise<void> {
     loadCssFile();
 
-    showNavigationBar();
+    await showNavigationBar();
     showFooter();
 }
 
@@ -25,8 +25,8 @@ function loadCssFile(): void {
 /**
  * Show the navigation bar
  */
-function showNavigationBar(): void {
-    const navigationBar: HTMLElement = buildNavigationBar();
+async function showNavigationBar(): Promise<void> {
+    const navigationBar: string | Node =await buildNavigationBar();
     document.body.prepend(navigationBar);
 }
 
@@ -70,7 +70,7 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
 /**
  *  creates a dropdown for the profile picture
  */
-async function createDropdown() {
+async function createDropdown() : Promise<HTMLElement>{
     const dropdownMenu: HTMLElement = document.createElement("ul");
     const notifications = await getNotificationAmount();
     const logout: HTMLElement = document.createElement("li");
@@ -97,7 +97,7 @@ async function createDropdown() {
     return dropdownMenu;
 }
 
-function createLink(parent: HTMLElement, name: string, href: string) {
+function createLink(parent: HTMLElement, name: string, href: string):void {
     const li: HTMLElement = document.createElement('li');
     li.innerHTML = `<a href='${href}'>${name}</a>`;
     parent.appendChild(li);
@@ -105,7 +105,7 @@ function createLink(parent: HTMLElement, name: string, href: string) {
 
 async function getNotificationAmount(): Promise<string> {
     const response = await fetch('http://localhost:4001/notificationCount');
-    const result = await response.json();
+    const result:number = await response.json() as number;
     // geeft het resulterende nummer terug tussen haakjes
     return "(" + result + ")";
 }
@@ -128,7 +128,7 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
 /**
  * Build the navigation bar element
  */
-function buildNavigationBar(): HTMLElement {
+async function buildNavigationBar(): Promise<HTMLElement> {
     const headerElement: HTMLElement = document.createElement("header");
     let navElement: HTMLElement = document.createElement("nav");
 
@@ -146,7 +146,7 @@ function buildNavigationBar(): HTMLElement {
 
     if (userIsAuthenticated()) {
         // 'navElement =' weggehaald. nu werkt het. Anders niet
-        addAuthenticatedSectionsToNavigationBar(navElement);
+        await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
@@ -204,4 +204,7 @@ function buildFooter(): HTMLElement {
     return footerElement;
 }
 
-init();
+(async (): Promise<void> =>{
+    await init();
+})()
+.catch(() => {})
