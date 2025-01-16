@@ -74,7 +74,7 @@ async function createDropdown() : Promise<HTMLElement>{
     const dropdownMenu: HTMLElement = document.createElement("ul");
     const notifications = await getNotificationAmount();
     const logout: HTMLElement = document.createElement("li");
-    logout.innerHTML = "uitloggen";
+    logout.innerText = "log out";
     logout.id = "logout";
 
 
@@ -89,7 +89,7 @@ async function createDropdown() : Promise<HTMLElement>{
     // als je op logout drukt, leegt de local storage (de browser weet niet meer wie je bent) en je wordt teruggenavigeerd naar de landingspagina, anders blijf je misschien op een gebruikerspecifieke pagina
     logout.addEventListener("click", function () {
         localStorage.clear()
-        window.location.href = "http://localhost:8080/html/index.html";
+        window.location.href = "/html";
     })
 
     dropdownMenu.classList.add("hidden");
@@ -99,7 +99,12 @@ async function createDropdown() : Promise<HTMLElement>{
 
 function createLink(parent: HTMLElement, name: string, href: string):void {
     const li: HTMLElement = document.createElement('li');
-    li.innerHTML = `<a href='${href}'>${name}</a>`;
+    // const link:HTMLAnchorElement = '<a href='${href}'>${name}</a>';
+    const link:HTMLAnchorElement = document.createElement('a');
+    link.href = href;
+    link.innerText = name;
+
+    li.appendChild(link)
     parent.appendChild(li);
 }
 
@@ -107,7 +112,11 @@ async function getNotificationAmount(): Promise<string> {
     const response = await fetch('http://localhost:4001/notificationCount');
     const result:number = await response.json() as number;
     // geeft het resulterende nummer terug tussen haakjes
-    return "(" + result + ")";
+    if( result > 9 ){
+        return "(9+)";
+    }else{
+        return "(" + result + ")";
+    }
 }
 
 /**
@@ -116,6 +125,7 @@ async function getNotificationAmount(): Promise<string> {
 async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): Promise<HTMLElement> {
     //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
     const pfp: HTMLElement = document.createElement("section");
+    //TODO: hier moet nog de profielfoto opgehaald worden
     pfp.className = 'pfp';
     pfp.appendChild(await createDropdown());
     pfp.addEventListener('click', function () {
@@ -145,7 +155,6 @@ async function buildNavigationBar(): Promise<HTMLElement> {
     navElement.appendChild(imageAnchorElement);
 
     if (userIsAuthenticated()) {
-        // 'navElement =' weggehaald. nu werkt het. Anders niet
         await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
