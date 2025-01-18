@@ -12,17 +12,18 @@
 
 <body>
     <main>
-        <section id="registration">
+        <section id="login">
             <h1>Welcome Back, Please login to your account</h1>
 
             <form>
-                <!-- TODO All tags currently have ids, not certain if that's the approach we want to do. Might be because getElementById() is the fastest. -->
-                <!-- All the tags have a type to be able to be targeted easier with CSS. -->
-                <input required autofocus type="text" id="user" name="user" placeholder="Username or Email">
-                <input required type="password" id="password" name="password" placeholder="Password">
-                <!-- TODO There seems to live whitespace here. Get rid of it. -->
-                <input required type="button" value="Log In" id="submitButton">
-                <a href="register">Sign Up</a>
+                <section id="user-section">
+                    <input required autofocus type="text" id="user" placeholder="Username or Email">
+                </section>
+                <section id="password-section">
+                    <input required type="password" id="password" placeholder="Password">
+                </section>
+                <input required type="button" value="Log In" id="submit-button">
+                <a href="/html/register" id="register-button">Sign Up</a>
             </form>
         </section>
         <section id="company-image-wrapper">

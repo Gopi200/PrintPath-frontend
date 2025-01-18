@@ -1,14 +1,14 @@
-/* TODO: Add more responsive design for phones. */
-
 h1 {
     font-size: 36px;
     margin-bottom: 16px;
+    width: 350px;
 }
 
 p {
     font-size: 18px;
     margin-top: 0px;
-    margin-bottom: 136px;
+    margin-bottom: 60px;
+    width: var(--input-total-width);
 }
 
 main {
@@ -33,7 +33,6 @@ main {
     padding-bottom: var(--registration-padding-bottom);
     padding-left: var(--registration-padding-left);
 
-    /* Should take up the remaining height on the page. The nav and header take 10% of the viewheight each so 80vh. */
     height: calc(100vh - var(--nav-height) - var(--footer-height) - var(--registration-padding-top) - var(--registration-padding-bottom));
 }
 
@@ -86,7 +85,7 @@ input[type="checkbox"] {
     display: inline-block;
     width: var(--checkbox-width-height);
     height: var(--checkbox-width-height);
-    margin-top: 70px;
+    margin-top: var(--input-gap-top);
     /* Removes the default margin for input checkbox elements. */
     margin-right: 0px;
     margin-left: var(--input-offset-left);
@@ -142,7 +141,7 @@ label[for="checkbox"] {
     font-size: 16px;
 }
 
-#submitButton {
+#submit-button {
     display: block;
     width: var(--input-total-width);
     height: 45px;

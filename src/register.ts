@@ -18,7 +18,7 @@ function init(): void {
 
     // TODO Can be another function.
     // TODO Fix the form submitting on register but not login.
-    const button: HTMLInputElement = document.getElementById("submitButton") as HTMLInputElement;
+    const button: HTMLInputElement = document.getElementById("submit-button") as HTMLInputElement;
 
     button.addEventListener('click', () => {
         (async (): Promise<void> => {
@@ -257,13 +257,13 @@ function getFormInput(): RegisterData {
     const username: string = (document.getElementById("username") as HTMLInputElement).value;
     const password: string = (document.getElementById("password") as HTMLInputElement).value;
     const email: string = (document.getElementById("email") as HTMLInputElement).value;
-    const firstName: string = (document.getElementById("first_name") as HTMLInputElement).value;
-    const lastName: string = (document.getElementById("last_name") as HTMLInputElement).value;
+    const firstName: string = (document.getElementById("first-name") as HTMLInputElement).value;
+    const lastName: string = (document.getElementById("last-name") as HTMLInputElement).value;
     const country: string = (document.getElementById("country") as HTMLInputElement).value;
     const street: string = (document.getElementById("street") as HTMLInputElement).value;
-    const houseNumber: string = (document.getElementById("house_number") as HTMLInputElement).value;
+    const houseNumber: string = (document.getElementById("house-number") as HTMLInputElement).value;
     const city: string = (document.getElementById("city") as HTMLInputElement).value;
-    const postalCode: string = (document.getElementById("postal_code") as HTMLInputElement).value;
+    const postalCode: string = (document.getElementById("postal-code") as HTMLInputElement).value;
 
     return new RegisterData(username, password, email, firstName, lastName, houseNumber, postalCode, country, street, city);
 }

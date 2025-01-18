@@ -2,12 +2,12 @@
  * Initialize function for the index.html page
  */
 function init(): void {
-    const btn: HTMLInputElement = document.getElementById("submitButton") as HTMLInputElement;
+    const btn: HTMLInputElement = document.getElementById("submit-button") as HTMLInputElement;
 
     btn.addEventListener('click', () => {
         (async (): Promise<void> => {
             await handleSubmitButton();
-        })().catch(handleError);
+        })().catch(() => { });
     });
 }
 
@@ -15,26 +15,21 @@ function init(): void {
  * Call back function of the submit button
  */
 async function handleSubmitButton(): Promise<void> {
-    try {
-        hideErrorMessages();
-        checkInput();
-        await login();
-    } catch (error) {
-        console.log(error);
-        handleError(error as Error);
-    }
+    hideErrorMessages();
+    checkInput();
+    await login();
 }
 
 /**
  * Function for hiding old error messages when the sumbit button is pressed
  */
 function hideErrorMessages(): void {
-    hideHTMLElement("userError");
-    hideHTMLElement("passwordError");
+    hideHTMLElement("user-error");
+    hideHTMLElement("password-error");
 }
 
 /**
- * Helper function for hinding an HTML-element
+ * Helper function for hiding an HTML-element
  * 
  * @param id The id of the HTML-element
  */
@@ -50,16 +45,15 @@ function hideHTMLElement(id: string): void {
  * 
  * @param error The error which was thrown
  */
-function handleError(error: Error): void {
+function handleError(error: Error, elementId: string): void {
     console.log("Error: ");
     console.log(error);
-    if ("user" === error.message) {
-        showErrorElement("userError", "userSection", "Please enter a username or email.");
+    if (elementId === "user") {
+        showErrorElement("user-error", "user-section", error.message);
     }
-    if ("password" === error.message) {
-        showErrorElement("passwordError", "passwordSection", "Please enter your password.");
+    if (elementId === "password") {
+        showErrorElement("password-error", "password-section", error.message);
     }
-    // TODO: Add error handling for non-existent username/email and wrong password.
 }
 
 /**
@@ -79,17 +73,6 @@ function showErrorElement(id: string, idParent: string, message: string): void {
 }
 
 /**
- * Helper function for setting the parent child relation between two HTML-elements
- * 
- * @param element The child HTML-element
- * @param idParent The id of the parent HTML-element
- */
-function addElementToParent(element: HTMLElement, idParent: string): void {
-    const parent: HTMLElement = document.getElementById(idParent) as HTMLElement;
-    parent.appendChild(element);
-}
-
-/**
  * Helper function for creating an error HTML-element
  * @param id The id of the error HTML-element
  * @param errorMessage The error message which will be displayed
@@ -102,15 +85,49 @@ function createErrorElement(id: string, errorMessage: string): HTMLElement {
     return userError;
 }
 
+
+/**
+ * Helper function for setting the parent child relation between two HTML-elements
+ * 
+ * @param element The child HTML-element
+ * @param idParent The id of the parent HTML-element
+ */
+function addElementToParent(element: HTMLElement, idParent: string): void {
+    const parent: HTMLElement = document.getElementById(idParent) as HTMLElement;
+    parent.appendChild(element);
+}
+
 /**
  * Helper function for checking the input of an user of client side
  */
 function checkInput(): void {
-    checkInputuser();
-    checkInputPassword();
+    try {
+        checkInputUser();
+    } catch (error) {
+        handleError(error as Error, "user");
+    }
+    try {
+        checkInputPassword();
+    } catch (error) {
+        handleError(error as Error, "password");
+    }
 }
 
 // TODO: Don't allow special characters.
+
+/**
+ * Function for checking the input of the user name by the user
+ */
+function checkInputUser(): void {
+    const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
+    if (user.value === "") {
+        throw new Error("Please enter your username or email.");
+    } else if (user.value.length > 30 && !user.value.includes("@")) {
+        throw new Error("Username cannot be longer than 30 characters.");
+    } else if (user.value.length > 254 && user.value.includes("@")) {
+        throw new Error("Email cannot be longer than 254 characters.");
+    }
+}
 
 /**
  * Function for checking the input of the password by the user
@@ -118,19 +135,12 @@ function checkInput(): void {
 function checkInputPassword(): void {
     const password: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
     if (password.value === "") {
-        throw new Error("password");
+        throw new Error("Please enter your password.");
+    } else if (password.value.length > 200) {
+        throw new Error("Password cannot be longer than 200 characters");
     }
 }
 
-/**
- * Function for checking the input of the user name by the user
- */
-function checkInputuser(): void {
-    const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
-    if (user.value === "") {
-        throw new Error("user");
-    }
-}
 
 /**
  * The function for login in the user. This is an async function!
