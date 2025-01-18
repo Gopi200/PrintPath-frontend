@@ -34,7 +34,7 @@ async function showNavigationBar(): Promise<void> {
  * Check if the current user is authenticated
  */
 function userIsAuthenticated(): boolean {
-    if (localStorage.getItem('user') != undefined) {
+    if (localStorage.getItem('email') != undefined) {
         return true
     } else {
         return false;
@@ -109,7 +109,11 @@ function createLink(parent: HTMLElement, name: string, href: string):void {
 }
 
 async function getNotificationAmount(): Promise<string> {
-    const response = await fetch('http://localhost:4001/notificationCount');
+    const response = await fetch('http://localhost:4001/notificationCount', {
+        method: "GET",
+        headers: { "Authorization" : localStorage.getItem("authToken")! },
+        
+      });
     const result:number = await response.json() as number;
     // geeft het resulterende nummer terug tussen haakjes
     if( result > 9 ){
