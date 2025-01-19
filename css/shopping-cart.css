@@ -85,6 +85,12 @@
     border-color: black;
 }
 
+.error-message {
+    margin: 0;
+    font-size: 16px;
+    color: red;
+}
+
 .amount-input-field:focus {
     outline: none;
     border-color: #007bff;
@@ -117,7 +123,9 @@
   #continue-browsing {
     font-size: 36px;
     float: left;
-    margin-bottom: auto;
+    margin: 0 0 0 50px;
+    width: 0;
+    align-items: center;
   }
   
   .cancel-button::before {
