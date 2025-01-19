@@ -100,7 +100,6 @@ async function createDropdown() : Promise<HTMLElement>{
 
 function createLink(parent: HTMLElement, name: string, href: string):void {
     const li: HTMLElement = document.createElement('li');
-    // const link:HTMLAnchorElement = '<a href='${href}'>${name}</a>';
     const link:HTMLAnchorElement = document.createElement('a');
     link.href = href;
     link.innerText = name;
@@ -110,7 +109,7 @@ function createLink(parent: HTMLElement, name: string, href: string):void {
 }
 
 async function getNotificationAmount(): Promise<string> {
-    const response = await fetch('http://localhost:4001/notificationCount', {
+    const response = await fetch('http://localhost:4001/notification-count', {
         method: "GET",
         headers: { "Authorization" : localStorage.getItem("authToken")! },
         
