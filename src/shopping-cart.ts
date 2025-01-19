@@ -3,11 +3,9 @@
  *  @author Denny Ye
  */
 function init(): void {
-    console.log(localStorage.getItem("email"))
+    localStorage.setItem('email', 'denny.ye@hva.nl')
     void populateShoppingCart()
 }
-
-
 /**
  * Interface for product received from the database.
  * @author Denny Ye
@@ -23,21 +21,18 @@ export interface Product {
     price: number
     imagePath: string
 }
-
 /**
  *  Adds your selected products to the shopping cart.
  *  @author Denny Ye
  */
 async function populateShoppingCart(): Promise<void> {
-    const User_email: string = 'denny.ye@hva.nl'
-    const allShoppingCartProducts = await getProducts(User_email)
-    console.log(allShoppingCartProducts.length)
+    const User_email: string = localStorage.getItem('email') as string
+    const allShoppingCartProducts: Product[] = await getProducts(User_email)
     const amountOfProducts: number = allShoppingCartProducts.length
     if (amountOfProducts > 0) {
         for (let index = 0; index < amountOfProducts; index++) {
             createProducts(allShoppingCartProducts[index])
         }
-
     }
     else {
         console.log('no products found!')
@@ -45,37 +40,36 @@ async function populateShoppingCart(): Promise<void> {
     }
     calculateTotalProductPrice(allShoppingCartProducts)
 }
-
 /**
  * Initialise elements which represents a specific product inside your shopping cart.
  * @author Denny Ye
  * @param products all the product data in a product
  */
 function createProducts(products: Product): void {
-    const product = document.createElement('section')
+    const product: HTMLElement = document.createElement('section')
     product.classList.add('product')
     product.setAttribute('project-tier-created-at', products.ProjectTier_createdAt)
     product.setAttribute('project-tier-name', products.name)
     product.setAttribute('project-tier-project-created-at', products.ProjectTier_Project_createdAt)
 
-    const image = document.createElement('img')
+    const image: HTMLImageElement = document.createElement('img')
     image.src = products.imagePath
     image.alt = 'Product image'
     image.className = 'product-image'
 
-    const title = document.createElement('h2')
+    const title: HTMLHeadElement = document.createElement('h2')
     title.className = `product-title`
     title.textContent = products.name
 
 
-    const amountInputField = document.createElement('input')
+    const amountInputField: HTMLInputElement = document.createElement('input')
     amountInputField.className = 'amount-input-field'
     amountInputField.type = 'number'
     amountInputField.min = '1'
     amountInputField.max = '999'
     amountInputField.value = products.amount.toString()
 
-    const errorMessage = document.createElement('p')
+    const errorMessage: HTMLParagraphElement = document.createElement('p')
     errorMessage.className = 'error-message'
     errorMessage.textContent = 'error message: '
     errorMessage.hidden = true
@@ -84,19 +78,20 @@ function createProducts(products: Product): void {
         valueValidation(amountInputField, errorMessage, event)
     })
 
-    const productPrice = products.price
-    const price = document.createElement('p')
+    const productPrice: number = products.price
+    const price: HTMLParagraphElement = document.createElement('p')
     price.className = 'product-price'
     price.textContent = `Price: €${productPrice}`
 
-    const cancelButton = document.createElement('section')
+    const cancelButton: HTMLElement = document.createElement('section')
     cancelButton.className = 'cancel-button'
 
-    cancelButton.addEventListener('click', (event) => { getProductAttributes(event) })
+    cancelButton.addEventListener('click', (event) => {
+        getProductAttributes(event)
+    })
 
     structureProduct(product, image, title, price, cancelButton, amountInputField, products, errorMessage)
 }
-
 /**
  * Does a check if the value in the amountInputField is valid.
  * @author Denny Ye
@@ -123,7 +118,6 @@ function valueValidation(amountInputField: HTMLInputElement, errorMessage: HTMLP
         void getProductAttributes(event)
     }
 }
-
 /**
  * Retrieve the product from the backend.
  * @author Denny Ye
@@ -145,7 +139,7 @@ async function getProducts(User_email: string): Promise<Product[]> {
  * @param amountInputFIeld The inputfield where you can adjust your amount for a specific product.
  * @param products all the product data in a product
  */
-function structureProduct(product: HTMLElement, image: HTMLImageElement, title: HTMLParagraphElement, price: HTMLParagraphElement, cancelButton: HTMLElement, amountInputFIeld: HTMLInputElement, products: Product, errorMessage: HTMLParagraphElement): void {
+function structureProduct(product: HTMLElement, image: HTMLImageElement, title: HTMLHeadElement, price: HTMLParagraphElement, cancelButton: HTMLElement, amountInputFIeld: HTMLInputElement, products: Product, errorMessage: HTMLParagraphElement): void {
     product.appendChild(image)
     product.appendChild(title)
     product.appendChild(cancelButton)
@@ -169,17 +163,16 @@ function showProduct(product: HTMLElement): void {
  */
 function calculateTotalProductPrice(products: Product[]): void {
     let totalProductValue = 0
+    let shippingValue: number = 5
     for (let i = 0; i < products.length; i++) {
         totalProductValue = totalProductValue + products[i].price * products[i].amount
     }
 
-    let shippingValue:number = 5
-
     if (products.length === 0) {
         shippingValue = 0
     }
-    const totalValue = totalProductValue + shippingValue
 
+    const totalValue: number = totalProductValue + shippingValue
     const productTotal: HTMLParagraphElement = document.getElementById("product-total") as HTMLParagraphElement
     const shipping: HTMLParagraphElement = document.getElementById("shipping") as HTMLParagraphElement
     const total: HTMLParagraphElement = document.getElementById("total") as HTMLParagraphElement
@@ -193,15 +186,14 @@ function calculateTotalProductPrice(products: Product[]): void {
  * @author Denny Ye
  * @param event The event triggered by a user interaction.
  */
-
 function getProductAttributes(event: Event): void {
-    const eventTarget = event.target as HTMLElement
-    const product = eventTarget.closest('.product')
+    const eventTarget: HTMLElement = event.target as HTMLElement
+    const product: Element = eventTarget.closest('.product') as Element
     if (product !== null) {
-        const User_email = 'denny.ye@hva.nl'
-        const ProjectTierName: string | null = product.getAttribute('project-tier-name')
-        const ProjectTier_createdAt: string | null = product.getAttribute('project-tier-created-at')
-        const ProjectTier_Project_createdAt: string | null = product.getAttribute('project-tier-project-created-at')
+        const User_email: string = localStorage.getItem('email') as string
+        const ProjectTierName: string = product.getAttribute('project-tier-name') as string
+        const ProjectTier_createdAt: string = product.getAttribute('project-tier-created-at') as string
+        const ProjectTier_Project_createdAt: string = product.getAttribute('project-tier-project-created-at') as string
 
         if (typeof ProjectTierName === 'string' && typeof ProjectTier_createdAt === 'string' && typeof ProjectTier_Project_createdAt === 'string') {
 
@@ -215,7 +207,7 @@ function getProductAttributes(event: Event): void {
                 void removeProduct(product, ProjectTierName, User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
             }
             else if (eventTarget.className === 'amount-input-field') {
-                const amount = +(event.target as HTMLInputElement).value
+                const amount: number = +(event.target as HTMLInputElement).value
                 if (amount >= 0) {
                     void updateProductAmount(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
                 }
@@ -241,11 +233,12 @@ function getProductAttributes(event: Event): void {
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  */
 async function removeProduct(product: Element, ProjectTierName: string, User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
-    const confirmation = confirm(`You're about to delete the next product: "${ProjectTierName}". Are you sure you want to proceed?`)
+    const confirmation: boolean = confirm(`You're about to delete the next product: "${ProjectTierName}". Are you sure you want to proceed?`)
     if (confirmation) {
         await deleteProducts(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
         product.remove()
         console.log(`${ProjectTierName} has been deleted`)
+        void checkProducts()
     } else {
         console.log('product not deleted.')
     }
@@ -270,16 +263,32 @@ async function deleteProducts(User_email: string, unixTImestamp_projectTier: num
  * @param amount The new product amount.
  */
 async function updateProductAmount(User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number, amount: number): Promise<void> {
-    const response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: amount, project_tier_created_at: unixTImestamp_projectTier, ProjectTier_Project_createdAt: unixTImestamp_projectTierProject }) })
+    const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: amount, project_tier_created_at: unixTImestamp_projectTier, ProjectTier_Project_createdAt: unixTImestamp_projectTierProject }) })
     if (!response.ok) {
         throw new Error(response.statusText)
     }
+    void checkProducts()
 }
-
+/**
+ * Disables checkout button when there are no products in the shoppingcart.
+ * @author Denny Ye
+ */
 function disableCheckoutButton(): void {
     const checkOutButton: HTMLButtonElement = document.getElementById('checkout-button') as HTMLButtonElement
     checkOutButton.disabled = true
     checkOutButton.style.backgroundColor = 'rgb(102, 102, 102)'
     checkOutButton.style.pointerEvents = 'none'
+}
+/**
+ * Does a check each time when a product has been modified, so when there are no products left in the shoppingcart, the checkout button will be disabled.
+ * @author Denny Ye
+ */
+async function checkProducts(): Promise<void> {
+    const User_email: string = localStorage.getItem('email') as string
+    const allShoppingCartProducts: Product[] = await getProducts(User_email)
+    if (allShoppingCartProducts.length === 0) {
+        disableCheckoutButton()
+    }
+    calculateTotalProductPrice(allShoppingCartProducts)
 }
 init()
