@@ -34,7 +34,7 @@ async function showNavigationBar(): Promise<void> {
  * Check if the current user is authenticated
  */
 function userIsAuthenticated(): boolean {
-    if (localStorage.getItem('email') != undefined) {
+    if (localStorage.getItem('authToken') != undefined) {
         return true
     } else {
         return false;
@@ -78,12 +78,13 @@ async function createDropdown() : Promise<HTMLElement>{
     logout.id = "logout";
 
 
-    // in het derde argument komt de link te zitten, maar bij sommige is die nog leeg. Deze links heb ik namelijk nog niet
-    createLink(dropdownMenu, "settings", "user/settings");
-    createLink(dropdownMenu, "profile", "user/profile");
-    createLink(dropdownMenu, "projects", "");
-    createLink(dropdownMenu, "orders", "user/order");
-    createLink(dropdownMenu, `notifications ${notifications}`, "");
+    // in dropdownLinks[] komt de link te zitten, maar bij sommige is die nog leeg. Deze links heb ik namelijk nog niet
+    const dropdownItems : Array<string> = ["settings", "profile", "orders", `notifications ${notifications}`];
+    const dropdownLinks : Array <string> = ["user/settings", "user/profile", "", "user/order", ""]
+
+    for (let i = 0; i < dropdownItems.length; i++) {
+        createLink(dropdownMenu, dropdownItems[i], dropdownLinks[i]);
+    }
     dropdownMenu.appendChild(logout);
 
     // als je op logout drukt, leegt de local storage (de browser weet niet meer wie je bent) en je wordt teruggenavigeerd naar de landingspagina, anders blijf je misschien op een gebruikerspecifieke pagina
@@ -159,6 +160,7 @@ async function buildNavigationBar(): Promise<HTMLElement> {
     navElement.appendChild(imageAnchorElement);
 
     if (userIsAuthenticated()) {
+        // 'navElement =' weggehaald. nu werkt het. Anders niet. Ik denk dat dit komt omdat hiervoor alleen de variabele werd gedefinieerd maar niet aangeroepen. Nu wordt de functie wel aangeroepen (?)
         await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
