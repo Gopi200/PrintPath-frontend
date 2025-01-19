@@ -2,6 +2,8 @@ import { RedirectError } from "../error.js";
 
 /**
  * Interface for parsing the response from the backend
+ *
+ * @author Jordy Mol
  */
 interface NotificationData {
     name: string;
@@ -13,6 +15,9 @@ interface NotificationData {
 
 /**
  * Initialize function for the notifications page
+ *
+ * @author Jordy Mol
+ * @returns { Promise<void> }
  */
 async function init(): Promise<void> {
     await new Notifications().loadNotifications();
@@ -20,10 +25,15 @@ async function init(): Promise<void> {
 
 /**
  * Class to handle notification specific functions
+ *
+ * @author Jordy Mol
  */
 class Notifications {
     /**
      * Async function to load the notifications
+     *
+     * @author Jordy Mol
+     * @returns { Promise<void> }
      */
     public async loadNotifications(): Promise<void> {
         const notifications: {notificationAmount: number, notificationData: NotificationData[]} | boolean = await this.getNotifications();
@@ -39,6 +49,9 @@ class Notifications {
 
     /**
      * Async function to get the notifications for the user
+     *
+     * @author Jordy Mol
+     * @returns { Promise<{notificationAmount: number, notificationData: NotificationData[]} | boolean> }
      */
     private async getNotifications(): Promise<{
         notificationAmount: number,
@@ -59,7 +72,10 @@ class Notifications {
 
     /**
      * Function to create and display a notification
+     *
+     * @author Jordy Mol
      * @param notificationData Data for the notification
+     * @returns { void }
      */
     private createNotification(notificationData: NotificationData): void {
         const notification: HTMLElement = Object.assign(document.createElement("section"), {
@@ -130,6 +146,9 @@ class Notifications {
 
     /**
      * Let the user know that there were no notifications found
+     *
+     * @author Jordy Mol
+     * @returns { void }
      */
     private informNoNotificationsFound(): void {
         document.getElementById("notification-section")?.appendChild(
@@ -140,6 +159,13 @@ class Notifications {
         );
     }
 
+    /**
+     * Function to format date
+     *
+     * @author Jordy Mol
+     * @param date The date to format
+     * @returns { string }
+     */
     private formatDate(date: Date): string {
         const day = date.getDate();
         const month = date.getMonth() + 1;
@@ -152,7 +178,10 @@ class Notifications {
 }
 
 /**
- *  Anonymous async function call
+ * Anonymous async function call
+ *
+ * @author Jordy Mol
+ * @returns { Promise<void> }
  */
 (async (): Promise<void> => {
     await init();
