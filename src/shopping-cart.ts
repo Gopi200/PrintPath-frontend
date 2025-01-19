@@ -100,7 +100,7 @@ function createProducts(products: Product): void {
  * @param event The event triggered by a user interaction.
  */
 function valueValidation(amountInputField: HTMLInputElement, errorMessage: HTMLParagraphElement, event: Event): void {
-    if (amountInputField.value === "") {
+    if (amountInputField.value === "") { //if you try to include a different character other than the number, it will always be empty.
         errorMessage.textContent = `invalid value`
         errorMessage.hidden = false
     } else if (+amountInputField.value < 1) {
