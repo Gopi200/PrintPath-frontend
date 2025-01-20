@@ -1,16 +1,10 @@
-h1 {
-    font-size: 36px;
-    margin-bottom: 60px;
-    width: 350px;
-}
-
+/* Login */
 main {
     display: grid;
     /* Defines the size of the width of #login and #company-image-wrapper. */
     grid-template-columns: 460px auto;
 }
 
-/* Login */
 #login {
     /* Makes it so you can scroll on the login part of the page. */
     overflow-y: auto;
@@ -52,6 +46,15 @@ form {
     --checkbox-width-height: 24px;
 }
 
+h1 {
+    font-size: 36px;
+    margin-bottom: 60px;
+    width: 350px;
+}
+
+#user-error,
+#password-error,
+#request-error,
 input[type="text"],
 input[type="email"],
 input[type="password"] {
@@ -92,6 +95,18 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
+#user-error,
+#password-error,
+#request-error {
+    height: auto;
+
+    background-color: rgba(255, 120, 100, 0.6);
+    opacity: 0.85;
+    border-radius: 6px;
+    border: 2px solid red;
+    line-height: 33px;
+}
+
 #submit-button {
     margin-top: calc(var(--input-gap-top) * 2);
     display: inline-block;
@@ -111,18 +126,15 @@ input[type="checkbox"] {
 
 #register-button {
     display: inline-block;
-    width: calc(var(--input-total-width) * 0.5 - 7px);
+    width: calc(var(--input-total-width) * 0.5 - 1px);
     height: 43px;
     line-height: 43px;
     text-decoration: none;
     text-align: center;
 
     margin-top: calc(var(--input-gap-top) * 2);
-    display: inline-block;
-    width: calc(var(--input-total-width) * 0.5);
     background-color: white;
     color: black;
-    /* border: 0; makes sure there is no actual border, as they have a different color from the background. */
     border: 2px solid black;
     border-radius: 6px;
     /* margin-left: var(--input-offset-left); */
