@@ -180,6 +180,18 @@ function calculateTotalProductPrice(products: Product[]): void {
     productTotal.textContent = `Product total: €${totalProductValue.toFixed(2)}`
     shipping.textContent = `Shipping: €${shippingValue.toFixed(2)}`
     total.textContent = `Total: €${totalValue.toFixed(2)}`
+    storePaymentValues(totalProductValue, shippingValue, totalValue)
+}
+/**
+ * Storing the values to retrieve them again on the payment page
+ * @param totalProductValue The total value. shipping costs excluded.
+ * @param shippingValue The shipping costs.
+ * @param totalValue The total value.
+ */
+function storePaymentValues(totalProductValue:number, shippingValue:number, totalValue:number):void {
+    sessionStorage.setItem('totalProductValue', totalProductValue.toString())
+    sessionStorage.setItem('shippingValue', shippingValue.toString())
+    sessionStorage.setItem('totalValue', totalValue.toString())
 }
 /**
  * Retrieves the product attributes based on the selected product.
