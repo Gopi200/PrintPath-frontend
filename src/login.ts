@@ -1,67 +1,131 @@
 /**
- * Initialize function for the index.html page
+ * Adds event listeners to all form elements to make the form easier to use and use our code instead of standard browser form send.
+ * @author Dewin van Zaanen
  */
 function init(): void {
-    const btn: HTMLInputElement = document.getElementById("submit-button") as HTMLInputElement;
+    const userInput: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
+    const passwordInput: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
+    const submitButton: HTMLInputElement = document.getElementById("submit-button") as HTMLInputElement;
 
-    btn.addEventListener('click', () => {
+    userInput.addEventListener("keypress", (key) => {
         (async (): Promise<void> => {
-            await handleSubmitButton();
+            await handleInput(key);
+        })().catch(() => { });
+    });
+    passwordInput.addEventListener("keypress", (key) => {
+        (async (): Promise<void> => {
+            await handleInput(key);
+        })().catch(() => { });
+    });
+
+    submitButton.addEventListener("click", () => {
+        (async (): Promise<void> => {
+            await handleSubmit();
         })().catch(() => { });
     });
 }
 
 /**
- * Call back function of the submit button
+ * Checks if an the enter key has been pressed and calls login() if it has been pressed.
+ * @param key The key that was pressed defined from an event.
+ * @author Dewin van Zaanen
  */
-async function handleSubmitButton(): Promise<void> {
-    hideErrorMessages();
-    checkInput();
-    await login();
+async function handleInput(key: KeyboardEvent): Promise<void> {
+    if (key.key == "Enter") {
+        await handleSubmit();
+    }
 }
 
 /**
- * Function for hiding old error messages when the sumbit button is pressed
+ * Removes all error messages displayed and checks for new errors in the form, if there are no errors then it attempts a login.
+ * @author Dewin van Zaanen
  */
-function hideErrorMessages(): void {
-    hideHTMLElement("user-error");
-    hideHTMLElement("password-error");
+async function handleSubmit(): Promise<void> {
+    removeErrorMessages();
+    const noErrors: boolean = checkInput();
+    if (noErrors) {
+        await login();
+    }
 }
 
 /**
- * Helper function for hiding an HTML-element
- * 
- * @param id The id of the HTML-element
+ * Removes all possible error messages from the DOM.
+ * @author Dewin van Zaanen
  */
-function hideHTMLElement(id: string): void {
+function removeErrorMessages(): void {
+    removeHtmlElement("user-error");
+    removeHtmlElement("password-error");
+    removeHtmlElement("request-error");
+}
+
+/**
+ * Removes the HTML element of the given id.
+ * @param id The id of the HTML-element.
+ * @author Dewin van Zaanen
+ */
+function removeHtmlElement(id: string): void {
     const errorElement: HTMLElement | null = document.getElementById(id);
     if (errorElement !== null) {
-        errorElement.setAttribute("class", "hidden");
+        errorElement.remove();
     }
 }
 
 /**
- * Function handling of an error if one was thrown
- * 
- * @param error The error which was thrown
+ * Checks the input in the form for unwanted input.
+ * @returns Returns true if there are no errors, otherwise returns false.
+ * @author Dewin van Zaanen
  */
-function handleError(error: Error, elementId: string): void {
-    console.log("Error: ");
-    console.log(error);
-    if (elementId === "user") {
-        showErrorElement("user-error", "user-section", error.message);
+function checkInput(): boolean {
+    let noErrors: boolean = true;
+
+    try {
+        checkInputUser();
+    } catch (error) {
+        noErrors = false;
+        handleError(error as Error, "user-error");
     }
-    if (elementId === "password") {
-        showErrorElement("password-error", "password-section", error.message);
+    try {
+        checkInputPassword();
+    } catch (error) {
+        noErrors = false;
+        handleError(error as Error, "password-error");
+    }
+
+    return noErrors;
+}
+
+/**
+ * Displays the given error.
+ * @param error The error which was thrown.
+ * @param errorElementId The id of the error element.
+ * @author Dewin van Zaanen
+ */
+function handleError(error: Error, errorElementId: string): void {
+    if (errorElementId === "user-error") {
+        showErrorElement(errorElementId, "user-section", error.message);
+    }
+    if (errorElementId === "password-error") {
+        showErrorElement(errorElementId, "password-section", error.message);
+    }
+    if (errorElementId === "request-error" && error.message == "401") {
+        if (isUserEmail()) {
+            showErrorElement(errorElementId, "request-section", "Incorrect email or password.");
+        } else {
+            showErrorElement(errorElementId, "request-section", "Incorrect username or password.");
+        }
+    }
+    if (errorElementId === "request-error" && error.message != "401") {
+        showErrorElement(errorElementId, "request-section", "There was an unexpected error, please try again later.");
     }
 }
 
 /**
  * Function for displaying an error message via the error css class
  * 
- * @param id The id of the HTML-element for displaying an error
- * @param idParent The id of the parent HTML-element of the HTML-element for displaying an error
- * @param message The error message which must be displayed
+ * @param id The id of the HTML-element for displaying an error.
+ * @param idParent The id of the parent HTML-element of the HTML-element for displaying an error.
+ * @param message The error message which must be displayed.
+ * @author Martijn Thorig
  */
 function showErrorElement(id: string, idParent: string, message: string): void {
     let errorElement: HTMLElement | null = document.getElementById(id);
@@ -69,14 +133,14 @@ function showErrorElement(id: string, idParent: string, message: string): void {
         errorElement = createErrorElement(id, message);
         addElementToParent(errorElement, idParent);
     }
-    errorElement.setAttribute("class", "error");
 }
 
 /**
- * Helper function for creating an error HTML-element
- * @param id The id of the error HTML-element
- * @param errorMessage The error message which will be displayed
- * @returns An HTML-element (<p></p>) for displaying the given error message
+ * Helper function for creating an error HTML-element.
+ * @param id The id of the error HTML-element.
+ * @param errorMessage The error message which will be displayed.
+ * @returns An HTML-element (<p></p>) for displaying the given error message.
+ * @author Martijn Thorig
  */
 function createErrorElement(id: string, errorMessage: string): HTMLElement {
     const userError: HTMLElement = document.createElement("p");
@@ -85,12 +149,12 @@ function createErrorElement(id: string, errorMessage: string): HTMLElement {
     return userError;
 }
 
-
 /**
- * Helper function for setting the parent child relation between two HTML-elements
+ * Helper function for setting the parent child relation between two HTML-elements.
  * 
- * @param element The child HTML-element
- * @param idParent The id of the parent HTML-element
+ * @param element The child HTML-element.
+ * @param idParent The id of the parent HTML-element.
+ * @author Martijn Thorig
  */
 function addElementToParent(element: HTMLElement, idParent: string): void {
     const parent: HTMLElement = document.getElementById(idParent) as HTMLElement;
@@ -98,39 +162,38 @@ function addElementToParent(element: HTMLElement, idParent: string): void {
 }
 
 /**
- * Helper function for checking the input of an user of client side
+ * Checks if the user field contains an email.
+ * @returns True if the user field contains an email, false if the user field doesn't contain an email.
+ * @author Dewin van Zaanen
  */
-function checkInput(): void {
-    try {
-        checkInputUser();
-    } catch (error) {
-        handleError(error as Error, "user");
+function isUserEmail(): boolean {
+    const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
+    if (user != null && user.value != null) {
+        return (user.value.includes("@") && user.value.includes("."));
     }
-    try {
-        checkInputPassword();
-    } catch (error) {
-        handleError(error as Error, "password");
-    }
+    return false;
 }
 
-// TODO: Don't allow special characters.
-
 /**
- * Function for checking the input of the user name by the user
+ * Checks if the input of the user input element would cause errors on the backend.
+ * @author Dewin van Zaanen
  */
 function checkInputUser(): void {
     const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
     if (user.value === "") {
         throw new Error("Please enter your username or email.");
-    } else if (user.value.length > 30 && !user.value.includes("@")) {
+    } else if (user.value.match(/\W/g) && !isUserEmail()) {
+        throw new Error("Username should not contain special characters.");
+    } else if (user.value.length > 30 && !isUserEmail()) {
         throw new Error("Username cannot be longer than 30 characters.");
-    } else if (user.value.length > 254 && user.value.includes("@")) {
+    } else if (user.value.length > 254 && isUserEmail()) {
         throw new Error("Email cannot be longer than 254 characters.");
     }
 }
 
 /**
- * Function for checking the input of the password by the user
+ * Checks if the input of the user input element would cause errors on the backend.
+ * @author Dewin van Zaanen
  */
 function checkInputPassword(): void {
     const password: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
@@ -141,57 +204,74 @@ function checkInputPassword(): void {
     }
 }
 
-
 /**
- * The function for login in the user. This is an async function!
+ * Prepares the login request to be sent to the backend and handles response if it's succesful.
+ * @author Dewin van Zaanen
  */
 async function login(): Promise<void> {
     const user: HTMLInputElement = document.getElementById("user") as HTMLInputElement;
     const password: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
     // TODO: Split into functions.
     let loginData: LoginData;
-    if (user.value.includes("@") && user.value.includes(".")) {
+    if (isUserEmail()) {
         loginData = new LoginData(undefined, user.value, password.value);
     } else {
         loginData = new LoginData(user.value, undefined, password.value);
     }
-    const result: ResponseLoginData = await createPost(loginData);
 
-    console.log(result.authToken);
-    localStorage.setItem("authToken", result.authToken);
-    if (result.username == undefined) {
-        localStorage.setItem("username", user.value);
-    } else {
-        localStorage.setItem("username", result.username);
-    }
+    try {
+        const responseLoginData: ResponseLoginData = await createPost(loginData);
 
-    if (result.email == undefined) {
-        localStorage.setItem("email", user.value);
-    } else {
-        localStorage.setItem("email", result.email);
-    }
+        setLocalStorage(loginData, responseLoginData);
 
-    // TODO: Make redirect function.
-    // TODO: Base off of result.
-    if (localStorage.getItem("username") != undefined) {
+        // If the request doesn't return an error code and thus error then the login is succesful, so we can redirect.
         window.location.replace("/html/");
+    } catch (error) {
+        handleError(error as Error, "request-error");
     }
 }
 
 /**
- * Data class for the login data and making the login call to the back end
+ * Sets the username, email and authToken in localStorage.
+ * @param loginData The data that was sent to the backend.
+ * @param responseLoginData The data that was gotten from the backend.
+ * @author Dewin van Zaanen
+ */
+function setLocalStorage(loginData: LoginData, responseLoginData: ResponseLoginData): void {
+    localStorage.setItem("authToken", responseLoginData.authToken);
+
+    if (responseLoginData.username == undefined) {
+        localStorage.setItem("username", loginData.getUsername()!);
+    } else {
+        localStorage.setItem("username", responseLoginData.username);
+    }
+
+    if (responseLoginData.email == undefined) {
+        localStorage.setItem("email", loginData.getEmail()!);
+    } else {
+        localStorage.setItem("email", responseLoginData.email);
+    }
+}
+
+/**
+ * Data class that will be sent to the backend.
+ * @author Dewin van Zaanen
  */
 class LoginData {
-
-    /**
-     * Constructor for making an object of the LoginData class
-     */
     public constructor(private username?: string, private email?: string, private password?: string) { }
+
+    public getUsername(): string | undefined {
+        return this.username;
+    }
+
+    public getEmail(): string | undefined {
+        return this.email;
+    }
 }
 
-// TODO: Add docs. email and username are supplementary for the localStorage.
 /**
- * Interface for parsing the response from the back end
+ * Interface for parsing the response from the back end.
+ * @author Dewin van Zaanen
  */
 interface ResponseLoginData {
     authToken: string;
@@ -200,10 +280,12 @@ interface ResponseLoginData {
 }
 
 /**
- * The function for posting the user data to the back end. This is an async function!
+ * Sends a request to the backend to log in with the data inputted in the form.
+ * @param data The data to send to the backend.
+ * @returns Returns the data gotten from the backend if succesful.
+ * @author Martijn Thorig
  */
 async function createPost(data: LoginData): Promise<ResponseLoginData> {
-    console.log(JSON.stringify(data)); // TODO Remove line.
     const response = await fetch('http://localhost:4001/user/login', {
         method: 'POST',
         headers: {
@@ -213,13 +295,11 @@ async function createPost(data: LoginData): Promise<ResponseLoginData> {
     });
 
     if (!response.ok) {
-        throw new Error(`Error creating post: ${response.statusText}`);
+        throw new Error(response.status.toString());
     }
 
     const responseData: ResponseLoginData = await response.json() as ResponseLoginData;
-    console.log(JSON.stringify(responseData));
     return responseData;
 }
 
-//Function call
 init();
