@@ -3,7 +3,6 @@
  *  @author Denny Ye
  */
 function init(): void {
-    localStorage.setItem('email', 'denny.ye@hva.nl')
     void populateShoppingCart()
 }
 /**
@@ -122,7 +121,7 @@ function valueValidation(amountInputField: HTMLInputElement, errorMessage: HTMLP
  * Retrieve the product from the backend.
  * @author Denny Ye
  * @param User_email The email of the logged in user.
- * @returns 
+ * @returns the product objects.
  */
 async function getProducts(User_email: string): Promise<Product[]> {
     const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'GET' })
@@ -151,7 +150,7 @@ function structureProduct(product: HTMLElement, image: HTMLImageElement, title: 
 /**
  * Visualise the product inside the shoppingcart
  * @author Denny Ye
- * @param product The product.
+ * @param product The product element.
  */
 function showProduct(product: HTMLElement): void {
     const productlist: HTMLElement = document.getElementById('productlist') as HTMLElement
@@ -240,7 +239,7 @@ function getProductAttributes(event: Event): void {
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  */
 async function removeProduct(product: Element, ProjectTierName: string, User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
-    const confirmation: boolean = confirm(`You're about to delete the next product: "${ProjectTierName}". Are you sure you want to proceed?`)
+    const confirmation: boolean = confirm(`you are about to remove "${ProjectTierName}" from your shopping cart. Are you sure you want to proceed?`)
     if (confirmation) {
         await deleteProducts(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
         product.remove()
