@@ -25,8 +25,7 @@ export interface Product {
  *  @author Denny Ye
  */
 async function populateShoppingCart(): Promise<void> {
-    const User_email: string = localStorage.getItem('email') as string
-    const allShoppingCartProducts: Product[] = await getProducts(User_email)
+    const allShoppingCartProducts: Product[] = await getProducts()
     const amountOfProducts: number = allShoppingCartProducts.length
     if (amountOfProducts > 0) {
         for (let index = 0; index < amountOfProducts; index++) {
@@ -123,8 +122,8 @@ function valueValidation(amountInputField: HTMLInputElement, errorMessage: HTMLP
  * @param User_email The email of the logged in user.
  * @returns the product objects.
  */
-async function getProducts(User_email: string): Promise<Product[]> {
-    const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'GET' })
+async function getProducts(): Promise<Product[]> {
+    const response: Response = await fetch(`http://localhost:4001/shoppingcart`, { method: 'GET', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! } })
     return await response.json() as Product[]
 }
 /**
@@ -187,7 +186,7 @@ function calculateTotalProductPrice(products: Product[]): void {
  * @param shippingValue The shipping costs.
  * @param totalValue The total value.
  */
-function storePaymentValues(totalProductValue:number, shippingValue:number, totalValue:number):void {
+function storePaymentValues(totalProductValue: number, shippingValue: number, totalValue: number): void {
     sessionStorage.setItem('totalProductValue', totalProductValue.toString())
     sessionStorage.setItem('shippingValue', shippingValue.toString())
     sessionStorage.setItem('totalValue', totalValue.toString())
@@ -219,7 +218,7 @@ function getProductAttributes(event: Event): void {
             }
             else if (eventTarget.className === 'amount-input-field') {
                 const amount: number = +(event.target as HTMLInputElement).value
-                    void updateProductAmount(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
+                void updateProductAmount(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
             }
             else {
                 console.error(`failed to detect event target: ${eventTarget.className}`)
@@ -254,7 +253,7 @@ async function removeProduct(product: Element, ProjectTierName: string, User_ema
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  */
 async function deleteProducts(User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
-    await fetch(`http://localhost:4001/shoppingcart/${User_email}/${unixTImestamp_projectTier}/${unixTImestamp_projectTierProject}`, { method: 'DELETE' })
+    await fetch(`http://localhost:4001/shoppingcart/${unixTImestamp_projectTier}/${unixTImestamp_projectTierProject}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! } })
 
 }
 /**
@@ -266,7 +265,7 @@ async function deleteProducts(User_email: string, unixTImestamp_projectTier: num
  * @param amount The new product amount.
  */
 async function updateProductAmount(User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number, amount: number): Promise<void> {
-    const response: Response = await fetch(`http://localhost:4001/shoppingcart/${User_email}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: amount, project_tier_created_at: unixTImestamp_projectTier, ProjectTier_Project_createdAt: unixTImestamp_projectTierProject }) })
+    const response: Response = await fetch(`http://localhost:4001/shoppingcart/`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! }, body: JSON.stringify({ amount: amount, project_tier_created_at: unixTImestamp_projectTier, ProjectTier_Project_createdAt: unixTImestamp_projectTierProject }) })
     if (!response.ok) {
         throw new Error(response.statusText)
     }
@@ -287,8 +286,7 @@ function disableCheckoutButton(): void {
  * @author Denny Ye
  */
 async function checkProducts(): Promise<void> {
-    const User_email: string = localStorage.getItem('email') as string
-    const allShoppingCartProducts: Product[] = await getProducts(User_email)
+    const allShoppingCartProducts: Product[] = await getProducts()
     if (allShoppingCartProducts.length === 0) {
         disableCheckoutButton()
     }
