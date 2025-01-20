@@ -220,12 +220,7 @@ function getProductAttributes(event: Event): void {
             }
             else if (eventTarget.className === 'amount-input-field') {
                 const amount: number = +(event.target as HTMLInputElement).value
-                if (amount >= 0) {
                     void updateProductAmount(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
-                }
-                else {
-                    console.error(`value can't be lower than 0`)
-                }
             }
             else {
                 console.error(`failed to detect event target: ${eventTarget.className}`)
@@ -249,10 +244,7 @@ async function removeProduct(product: Element, ProjectTierName: string, User_ema
     if (confirmation) {
         await deleteProducts(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
         product.remove()
-        console.log(`${ProjectTierName} has been deleted`)
         void checkProducts()
-    } else {
-        console.log('product not deleted.')
     }
 }
 /**
