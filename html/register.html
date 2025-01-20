@@ -8,6 +8,9 @@
     <link rel="icon" href="../assets/ico.ico">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/register.css">
+
+    <script type="module" src="/build/navigation.js" defer></script>
+    <script type="module" src="/build/register.js" defer></script>
 </head>
 
 <body>
@@ -17,26 +20,46 @@
             <p>Already have an acccount? <a href="login">Log in</a></p>
 
             <form>
-                <!-- TODO All tags currently have ids, not certain if that's the approach we want to do. Might be because getElementById() is the fastest. -->
-                <!-- All the tags have a type to be able to be targeted easier with CSS. -->
-                <input required autofocus type="text" id="username" placeholder="Username">
-                <input required type="email" id="email" placeholder="Email">
-                <input required type="password" id="password" placeholder="Password">
-                <input required type="password" placeholder="Confirm Password">
-                <input required type="text" id="first-name" placeholder="First Name">
-                <input required type="text" id="last-name" placeholder="Last Name">
-                <input required type="text" id="country" list="countries" placeholder="Country">
-                <datalist id="countries"></datalist>
-                <input required type="text" id="city" placeholder="City">
-                <input required type="text" id="street" placeholder="Street">
-                <input required type="text" id="house_number" placeholder="House Number">
-                <input required type="text" id="postal_code" placeholder="Postal Code">
-                <input required type="checkbox" id="checkbox">
-                <!-- TODO There seems to live whitespace here. Get rid of it. -->
-                <!-- Displays a checkmark in the checkbox when displayed. -->
-                <span class="checkmark-symbol"></span>
-                <label for="checkbox">By signing up, you agree to PrintPath's <a href="terms-and-conditions">Terms
-                        & Conditions</a></label>
+                <section id="username-section">
+                    <input required autofocus type="text" id="username" placeholder="Username">
+                </section>
+                <section id="email-section">
+                    <input required type="email" id="email" placeholder="Email">
+                </section>
+                <section id="password-section">
+                    <input required type="password" id="password" placeholder="Password">
+                </section>
+                <section id="password-confirmation-section">
+                    <input required type="password" id="password-confirmation" placeholder="Confirm Password">
+                </section>
+                <section id="first-name-section">
+                    <input required type="text" id="first-name" placeholder="First Name">
+                </section>
+                <section id="last-name-section">
+                    <input required type="text" id="last-name" placeholder="Last Name">
+                </section>
+                <section id="country-section">
+                    <select required id="country"></select>
+                </section>
+                <section id="city-section">
+                    <input required type="text" id="city" placeholder="City">
+                </section>
+                <section id="street-section">
+                    <input required type="text" id="street" placeholder="Street">
+                </section>
+                <section id="house-number-section">
+                    <input required type="text" id="house-number" placeholder="House Number">
+                </section>
+                <section id="postal-code-section">
+                    <input required type="text" id="postal-code" placeholder="Postal Code">
+                </section>
+                <section id="checkbox-section">
+                    <input required type="checkbox" id="checkbox">
+                    <span class="checkmark-symbol"></span>
+                    <label for="checkbox">By signing up, you agree to PrintPath's <a href="terms-and-conditions">Terms &
+                            Conditions</a></label>
+                </section>
+                <section id="request-section"></section>
                 <input required type="button" value="Sign Up" id="submit-button">
             </form>
         </section>
@@ -46,8 +69,5 @@
         </section>
     </main>
 </body>
-
-<script type="module" src="/build/navigation.js"></script>
-<script type="module" src="/build/register.js"></script>
 
 </html>
