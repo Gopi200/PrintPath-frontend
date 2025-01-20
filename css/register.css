@@ -59,9 +59,24 @@ form {
     --checkbox-width-height: 24px;
 }
 
+/* Could be a lot cleaner with a class. */
+#username-error,
+#email-error,
+#password-error,
+#password-confirmation-error,
+#first-name-error,
+#last-name-error,
+#country-error,
+#city-error,
+#street-error,
+#house-number-error,
+#postal-code-error,
+#checkbox-error,
+#request-error,
 input[type="text"],
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+select {
     display: block;
     /* Calculate the element width and element height to make the total width and total height the first defined size.  */
     width: calc(var(--input-total-width) - var(--input-padding-right) - var(--input-padding-left) - var(--input-border-size) * 2);
@@ -79,6 +94,12 @@ input[type="password"] {
     border: var(--input-border-size) var(--input-border-decoration);
     border-radius: 6px;
     font-size: 18px;
+}
+
+select {
+    background-color: white;
+    width: var(--input-total-width);
+    height: 50px;
 }
 
 input[type="checkbox"] {
@@ -126,17 +147,39 @@ input[type="checkbox"]:checked {
     pointer-events: none;
 }
 
-label[for="checkbox"] {
-    --checkmark-width: calc(--checkbox-width-height);
+#username-error,
+#email-error,
+#password-error,
+#password-confirmation-error,
+#first-name-error,
+#last-name-error,
+#country-error,
+#city-error,
+#street-error,
+#house-number-error,
+#postal-code-error,
+#checkbox-error,
+#request-error {
+    height: auto;
 
+    background-color: rgba(255, 120, 100, 0.6);
+    opacity: 0.85;
+    border-radius: 6px;
+    border: 2px solid red;
+    line-height: 33px;
+}
+
+label[for="checkbox"] {
     display: inline-block;
+
     /*
     The checkmark size is dependent on the --checkbox-width-height variable.
     If you were to draw a line under the checkmark you could make two triangles with 45° 45° 90°, which gives the ratio 1 : 1 : sqrt(2).
     This means that the width is checkmark height / sqrt(2)..
+    We do - 20px to accomodate for whitespace in the HTML.
     */
-    width: calc(var(--input-total-width) - var(--input-offset-left) - var(--checkbox-width-height) * 0.5 / sqrt(2) - var(--checkbox-width-height) * 0.15 / sqrt(2));
-    margin-bottom: 46px;
+    width: calc(var(--input-total-width) - var(--input-offset-left) - var(--checkbox-width-height) * 0.5 / sqrt(2) - var(--checkbox-width-height) * 0.15 / sqrt(2) - 20px);
+
     /* Small oddity in styling consistency, but it makes for a cleaner design. */
     font-size: 16px;
 }
@@ -147,9 +190,11 @@ label[for="checkbox"] {
     height: 45px;
     background-color: black;
     color: white;
+
     /* border: 0; makes sure there is no actual border, as they have a different color from the background. */
     border: 0;
     border-radius: 6px;
+    margin-top: 46px;
     margin-left: var(--input-offset-left);
     font-size: 18px;
 
