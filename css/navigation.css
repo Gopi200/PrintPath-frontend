@@ -111,7 +111,7 @@ footer p {
 .pfp {
     width: 60px;
     height: 60px;
-    background-color: hotpink;
+    background-color: #0091E9;
     border-radius: 100%;
     cursor: pointer;
     margin-right: 100px;
@@ -161,4 +161,8 @@ footer p {
 
 .hidden {
     display: none;
+}
+
+#shopping-cart {
+    margin-left: auto;
 }
