@@ -2,13 +2,8 @@ import { createTag, setAutocomplete } from "./tags.js";
 import { postImage } from "./utils.js";
 
 function init(): void {
-  (document.getElementById("create-form") as HTMLFormElement).addEventListener(
-    "submit",
-    function (event) {
-      event.preventDefault();
-      void submitForm(this);
-    }
-  );
+  const createForm = document.getElementById("create-form") as HTMLFormElement
+  (document.getElementById("submit-button") as HTMLButtonElement).addEventListener("click", () => {void submitForm(createForm)})
   void setAutocomplete();
   (document.getElementById("tags-search-input") as HTMLInputElement).addEventListener("keypress", function (event) {
     tagSubmitListener(event, this)

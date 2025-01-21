@@ -17,14 +17,9 @@ export interface ProjectManageData {
 }
 
 function init(): void {
+  const editForm = document.getElementById("edit-form") as HTMLFormElement
   const project = new Project();
-  (document.getElementById("edit-form") as HTMLFormElement).addEventListener(
-    "submit",
-    function (event) {
-      event.preventDefault();
-      void project.submitForm(this);
-    }
-  );
+  (document.getElementById("submit-button") as HTMLButtonElement).addEventListener("click", () => {void project.submitForm(editForm);})
   void setAutocomplete();
   (document.getElementById("tags-search-input") as HTMLInputElement).addEventListener("keypress", function (event) {
     tagSubmitListener(event, this)
