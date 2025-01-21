@@ -1,5 +1,5 @@
-import { RedirectError } from "./error.js";
 import { timeDifference } from "./utils.js";
+import { setAutocomplete, createTag } from "./tags.js";
 
 interface ProjectData {
   createdAt: number;
@@ -31,13 +31,6 @@ function addDropdownToggle(): void {
     });
 }
 
-async function setAutocomplete(): Promise<void> {
-  const tags: Array<{ name: string }> | undefined = await getTags();
-  if (tags) {
-    autocomplete(tags);
-  }
-}
-
 function addSearchListeners(): void {
   const searchArea = document.getElementById("search-area") as HTMLFormElement;
   document
@@ -51,36 +44,6 @@ function addSearchListeners(): void {
   document.getElementById("search-button")?.addEventListener("click", () => {
     searchArea.submit();
   });
-}
-
-function createTag(content: string): HTMLInputElement {
-  const tag = Object.assign(document.createElement("input"), {
-    type: "text",
-    name: "tags",
-    className: "tag",
-    readOnly: true,
-    value: content,
-  });
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  autocompleteSection.removeChild(
-    document.getElementById(`autocomplete-tag-${content}`) as HTMLElement
-  );
-
-  tag.addEventListener("click", () => {
-    tag.parentElement?.removeChild(tag);
-    autocompleteSection.appendChild(
-      createAutocompleteItem(
-        content,
-        autocompleteSection,
-        document.getElementById("tags-search-input") as HTMLInputElement
-      )
-    );
-  });
-
-  tag.style.width = (content.length + 1).toString() + "ch";
-  return tag;
 }
 
 class Projects {
@@ -104,12 +67,7 @@ class Projects {
     (document.getElementById("finished-checkbox") as HTMLInputElement).checked =
       this.finished;
     this.tags.forEach((tag) => {
-      document
-        .getElementById("tags-search")
-        ?.insertBefore(
-          createTag(tag),
-          document.getElementById("tags-search-input")
-        );
+      createTag(tag)
     });
   }
 
@@ -305,72 +263,6 @@ function createProjectStatistics(projectData: ProjectData): HTMLElement {
     })
   );
   return projectStatistics;
-}
-
-function autocomplete(tags: Array<{ name: string }>): void {
-  console.log(tags);
-  const tagsSearchInput = document.getElementById(
-    "tags-search-input"
-  ) as HTMLInputElement;
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  tags.forEach((tag) => {
-    autocompleteSection.appendChild(
-      createAutocompleteItem(tag.name, autocompleteSection, tagsSearchInput)
-    );
-  });
-  tagsSearchInput.addEventListener("input", () => {
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-}
-
-function createAutocompleteItem(
-  tag: string,
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): HTMLElement {
-  const autocompleteItem = Object.assign(document.createElement("section"), {
-    innerHTML: tag,
-    id: `autocomplete-tag-${tag}`,
-  });
-  autocompleteItem.addEventListener("click", () => {
-    tagsSearchInput.parentElement?.insertBefore(
-      createTag(autocompleteItem.innerText),
-      tagsSearchInput
-    );
-    tagsSearchInput.value = "";
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-  return autocompleteItem;
-}
-
-function setAutocompleteOptions(
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): void {
-  Array.from(autocompleteSection.children).forEach((element) => {
-    if (
-      element.innerHTML.startsWith(tagsSearchInput.value) &&
-      tagsSearchInput.value
-    ) {
-      element.classList.add("active");
-    } else {
-      element.classList.remove("active");
-    }
-  });
-}
-
-async function getTags(): Promise<Array<{ name: string }> | undefined> {
-  const response = await fetch("http://127.0.0.1:4001/projects/tags", {
-    method: "GET",
-  });
-  if (response.status === 200) {
-    return (await response.json()) as Array<{ name: string }>;
-  } else {
-    RedirectError(response.status.toString(), response.statusText);
-    return undefined;
-  }
 }
 
 void init();

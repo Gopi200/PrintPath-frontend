@@ -1,0 +1,22 @@
+#autocomplete-section {
+
+    section {
+        cursor: pointer;
+    }
+
+    section:not(.active) {
+        display: none;
+    }
+}
+
+#tags-search {
+    background-color: white;
+    display: inline-block;
+    border: 1px solid gray;
+    overflow: visible;
+    min-width: 10px;
+
+    input:not(#tags-search-input) {
+        cursor: pointer;
+    }
+}

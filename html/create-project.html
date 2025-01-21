@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PrintPath | Create Project</title>
     <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="../css/create-project.css">
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../build/navigation.js" type="module"></script>
     <script src="../build/create-project.js" type="module"></script>
@@ -18,6 +19,12 @@
             <input type="number" step="0.01" name="goal" id="goal-input">
             <input type="date" name="deadline" id="deadline-input">
             <input type="file" name="frontImage" id="front-image-input" accept="image/png, image/jpeg">
+            <section>
+                <label for="tags-search">Tags: </label>
+                <!-- <input type="search" id="tagsSearch" name="tags"> -->
+                <span id="tags-search"><input id="tags-search-input"></span>
+                <section id="autocomplete-section"></section>
+            </section>
             <button type="submit">Create</button>
         </form>
     </main>

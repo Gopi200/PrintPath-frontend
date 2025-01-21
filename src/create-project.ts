@@ -1,3 +1,6 @@
+import { createTag, setAutocomplete } from "./tags.js";
+import { postImage } from "./utils.js";
+
 function init(): void {
   (document.getElementById("create-form") as HTMLFormElement).addEventListener(
     "submit",
@@ -6,6 +9,18 @@ function init(): void {
       void submitForm(this);
     }
   );
+  void setAutocomplete();
+  (document.getElementById("tags-search-input") as HTMLInputElement).addEventListener("keypress", function (event) {
+    tagSubmitListener(event, this)
+  })
+}
+
+function tagSubmitListener(event: KeyboardEvent, tagsSearchInput: HTMLInputElement): void {
+  if (event.key === "Enter") {
+    event.preventDefault()
+    createTag(tagsSearchInput.value)
+    tagsSearchInput.value = ""
+  }
 }
 
 async function submitForm(form: HTMLFormElement): Promise<void> {
@@ -16,12 +31,14 @@ async function submitForm(form: HTMLFormElement): Promise<void> {
   const deadline = Math.floor(
     new Date(formData.get("deadline") as string).getTime() / 1000
   );
+  const tags = formData.getAll("tags") as string[]
   const frontImage = formData.get("frontImage") as File;
   const createdAt = await createProject(
     name,
     description,
     goal,
     deadline,
+    tags,
     frontImage
   );
   console.log(createdAt);
@@ -33,11 +50,12 @@ async function createProject(
   description: string,
   goal: number,
   deadline: number,
+  tags: string[],
   frontImage: File
 ): Promise<number> {
   const frontImagePath = await postImage(frontImage);
 
-  const response = await fetch(`http://127.0.0.1:4001/projects`, {
+  const response = await fetch(`http://localhost:4001/projects`, {
     method: "POST",
     headers: { "content-type": "application/json;charset=UTF-8" },
     body: JSON.stringify({
@@ -46,6 +64,7 @@ async function createProject(
       description: description,
       goal: goal,
       deadline: deadline,
+      tags: tags,
       frontImagePath: frontImagePath,
     }),
   });
@@ -53,15 +72,6 @@ async function createProject(
   const createdAt: number = (await response.json()) as number;
 
   return createdAt;
-}
-
-async function postImage(image: File): Promise<string> {
-  const response = await fetch("http://127.0.0.1:4001/images", {
-    method: "POST",
-    body: image,
-  });
-
-  return (await response.json()) as string;
 }
 
 init();

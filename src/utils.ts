@@ -46,3 +46,18 @@ export function getTemplateAsChildNode(id: string): Node {
     true
   );
 }
+
+export async function postImage(image: File): Promise<string> {
+  const response = await fetch("http://localhost:4001/images", {
+    method: "POST",
+    body: image,
+  });
+
+  return (await response.json()) as string;
+}
+
+export function formEquals(form1:FormData, form2:FormData): boolean {
+  let returnValue = true
+  form1.forEach((value, key) => {if (returnValue) {returnValue = JSON.stringify(form2.get(key)?.valueOf()) === JSON.stringify(value.valueOf())}})
+  return returnValue
+}
