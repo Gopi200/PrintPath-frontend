@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrintPath | Login</title>
+    <link rel="icon" href="../assets/ico.ico" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/login.css" />
+
+    <script type="module" src="/build/navigation.js" defer></script>
+    <script type="module" src="/build/login.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <section id="login">
+            <h1>Welcome Back, Please login to your account</h1>
+
+            <form>
+                <section id="user-section">
+                    <input required autofocus type="text" id="user" placeholder="Username or Email" />
+                </section>
+                <section id="password-section">
+                    <input required type="password" id="password" placeholder="Password" />
+                </section>
+                <section id="request-section"></section>
+                <input required type="button" value="Log In" id="submit-button" />
+                <a href="/html/register" id="register-button">Sign Up</a>
+            </form>
+        </section>
+        <section id="company-image-wrapper">
+            <img class="company-image" src="/assets/banner.jpg"
+                alt="Placeholder" />
+        </section>
+    </main>
+</body>
+
+</html>
