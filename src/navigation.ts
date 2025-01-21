@@ -78,9 +78,9 @@ async function createDropdown() : Promise<HTMLElement>{
     logout.id = "logout";
 
 
-    // in dropdownLinks[] komt de link te zitten, maar bij sommige is die nog leeg. Deze links heb ik namelijk nog niet
+    // hier staan absolute paden om te voorkomen dat hij de input simpelweg toeveogd aan de bestaande url (hij bijv. naar html/user/notifications ipv html/notifications als je in html/user/settings zit)
     const dropdownItems : Array<string> = ["settings", "profile", "orders", `notifications ${notifications}`];
-    const dropdownLinks : Array <string> = ["user/settings", "user/profile", "", "user/order", ""]
+    const dropdownLinks : Array <string> = ["http://localhost:8080/html/user/settings", "http://localhost:8080/html/user/profile", "http://localhost:8080/html/user/order", "http://localhost:8080/html/notifications"]
 
     for (let i = 0; i < dropdownItems.length; i++) {
         createLink(dropdownMenu, dropdownItems[i], dropdownLinks[i]);
