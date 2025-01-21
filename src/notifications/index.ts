@@ -57,8 +57,14 @@ class Notifications {
         notificationAmount: number,
         notificationData : NotificationData[]
     } | boolean> {
-        // TODO: Add Auth header
-        const response: Response = await fetch('http://localhost:4001/notifications', {method: "GET"});
+        if (!localStorage.getItem("authToken")) {
+            return false;
+        }
+
+        const response: Response = await fetch('http://localhost:4001/notifications', {
+            method: "GET",
+            headers: { "Authorization" : localStorage.getItem("authToken")! }
+        });
 
         if (response.status === 200) {
             return await response.json() as {notificationAmount: number, notificationData: NotificationData[]};
@@ -82,6 +88,10 @@ class Notifications {
             className: "notification",
             id: `notification-${notificationData.name}-${notificationData.sentAt}`
         });
+
+        if (notificationData.read) {
+            notification.classList.add("read");
+        }
 
         const topRow: HTMLElement = Object.assign(document.createElement("section"), {
             className: "top-row"
@@ -111,6 +121,17 @@ class Notifications {
             buttonSection.appendChild(projectButton);
         }
 
+        const archiveButton: HTMLButtonElement = Object.assign(document.createElement("button"), {
+            className: "button",
+            innerText: "Archive"
+        });
+
+        archiveButton.addEventListener("click", () => {
+            void this.updateStatus("archived", notificationData, notification);
+        })
+
+        buttonSection.appendChild(archiveButton);
+
         const bottomRow: HTMLElement = Object.assign(document.createElement("section"), {
             className: "bottom-row hidden expand",
         });
@@ -131,17 +152,69 @@ class Notifications {
         notification.appendChild(bottomRow);
 
         notification.addEventListener("click", () => {
-            Array.from(document.getElementsByClassName("expand")).forEach((element) => {
-                if (!element.classList.contains("hidden")) {
-                    element.classList.add("hidden");
-                };
-            })
-
-            buttonSection.classList.toggle("hidden");
-            bottomRow.classList.toggle("hidden");
+            this.toggleHidden(buttonSection, bottomRow);
+            void this.updateStatus("read", notificationData, notification);
         });
 
         document.getElementById("notification-section")?.appendChild(notification);
+    }
+
+    /**
+     * Function to hide extra notifications information for other notifications and show clicked notification
+     *
+     * @author Jordy Mol
+     * @param buttonSection Section for the buttons
+     * @param bottomRow Bottom row of the notification
+     * @returns { void }
+     */
+    private toggleHidden(buttonSection: HTMLElement, bottomRow: HTMLElement): void {
+        Array.from(document.getElementsByClassName("expand")).forEach((element) => {
+            if (!element.classList.contains("hidden")) {
+                element.classList.add("hidden");
+            };
+        })
+
+        buttonSection.classList.toggle("hidden");
+        bottomRow.classList.toggle("hidden");
+    }
+
+    /**
+     * Function to update notification status
+     *
+     * @author Jordy Mol
+     * @param type Read or archived status
+     * @param notificationData Data for the notification
+     * @param notification The notification element
+     * @returns { Promise<void> }
+     */
+    private async updateStatus(type: string, notificationData: NotificationData, notification: HTMLElement): Promise<void> {
+        if (type == "read" && notificationData.read) {
+            return;
+        }
+
+        if (type == "archived") {
+            if (!confirm("Are you sure you want to archive this notification?")) {
+                return;
+            }
+        }
+
+        const response = await fetch(`http://localhost:4001/notification/${type}`, {
+            method: "PATCH",
+            //TODO: Add Auth header
+            headers: { "content-type": "application/json;charset=UTF-8", "Authorization" : localStorage.getItem("authToken")! },
+            body: JSON.stringify({
+                name: notificationData.name,
+                sentAt: notificationData.sentAt
+            })
+        });
+
+        if (response.status === 200) {
+            if (type == "read") {
+                notification.classList.add("read");
+            } else {
+                notification.remove();
+            }
+        }
     }
 
     /**

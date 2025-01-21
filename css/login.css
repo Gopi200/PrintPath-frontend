@@ -1,0 +1,179 @@
+/* Login */
+main {
+    display: grid;
+    /* Defines the size of the width of #login and #company-image-wrapper. */
+    grid-template-columns: 460px auto;
+}
+
+#login {
+    /* Makes it so you can scroll on the login part of the page. */
+    overflow-y: auto;
+
+    /* These variables are used to determine the padding and used to calculate the total size of the element to be right. */
+    --login-padding-top: 90px;
+    --login-padding-right: 40px;
+    --login-padding-bottom: 105px;
+    --login-padding-left: var(--login-padding-right);
+
+    padding-top: var(--login-padding-top);
+    padding-right: var(--login-padding-right);
+    padding-bottom: var(--login-padding-bottom);
+    padding-left: var(--login-padding-left);
+
+    height: calc(100vh - var(--nav-height) - var(--footer-height) - var(--login-padding-top) - var(--login-padding-bottom));
+}
+
+form {
+    /* These variables are used to determine the padding and used to calculate the total size of the element to be right. */
+    --input-padding-top: 7px;
+    --input-padding-right: 0px;
+    /* The top and bottom padding are the same to center the input. */
+    --input-padding-bottom: var(--input-padding-top);
+    --input-padding-left: 14px;
+
+    --input-border-size: 2px;
+    --input-border-decoration: solid black;
+
+    --input-total-width: 350px;
+
+    /* The offset of the input elements relative to the text above the form. */
+    --input-offset-left: 10px;
+
+    /* The minimum gap between input elements. */
+    --input-gap-top: 20px;
+    --input-gap-bottom: var(--input-gap-top);
+
+    --checkbox-width-height: 24px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 60px;
+    width: 350px;
+}
+
+#user-error,
+#password-error,
+#request-error,
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    display: block;
+    /* Calculate the element width and element height to make the total width and total height the first defined size.  */
+    width: calc(var(--input-total-width) - var(--input-padding-right) - var(--input-padding-left) - var(--input-border-size) * 2);
+    height: calc(50px - var(--input-padding-top) - var(--input-padding-bottom) - var(--input-border-size) * 2);
+
+    padding-top: var(--input-padding-top);
+    padding-right: var(--input-padding-right);
+    padding-bottom: var(--input-padding-bottom);
+    padding-left: var(--input-padding-left);
+
+    /* The margins overlap, so it's set on both the top and bottom for a minimum gap. */
+    margin-top: var(--input-gap-top);
+    margin-bottom: var(--input-gap-bottom);
+    margin-left: var(--input-offset-left);
+    border: var(--input-border-size) var(--input-border-decoration);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+input[type="checkbox"] {
+    display: inline-block;
+    width: var(--checkbox-width-height);
+    height: var(--checkbox-width-height);
+    margin-top: 70px;
+    /* Removes the default margin for input checkbox elements. */
+    margin-right: 0px;
+    margin-left: var(--input-offset-left);
+
+    /* Remove the browser's standard appearance of a checkbox and make a border to replace it. As the standard can't be changed. */
+    appearance: none;
+    border: var(--input-border-size) var(--input-border-decoration);
+    border-radius: 6px;
+
+    /* Is needed to show you can click on the checkbox because appearance: none; removes it. */
+    cursor: pointer;
+}
+
+#user-error,
+#password-error,
+#request-error {
+    height: auto;
+
+    background-color: rgba(255, 120, 100, 0.6);
+    opacity: 0.85;
+    border-radius: 6px;
+    border: 2px solid red;
+    line-height: 33px;
+}
+
+#submit-button {
+    margin-top: calc(var(--input-gap-top) * 2);
+    display: inline-block;
+    width: calc(var(--input-total-width) * 0.5 - 7px);
+    height: 45px;
+    background-color: black;
+    color: white;
+    /* border: 0; makes sure there is no actual border, as they have a different color from the background. */
+    border: 0;
+    border-radius: 6px;
+    margin-left: var(--input-offset-left);
+    font-size: 18px;
+
+    /* Shows that you can click on the element, does not have it on default. */
+    cursor: pointer;
+}
+
+#register-button {
+    display: inline-block;
+    width: calc(var(--input-total-width) * 0.5 - 1px);
+    height: 43px;
+    line-height: 43px;
+    text-decoration: none;
+    text-align: center;
+
+    margin-top: calc(var(--input-gap-top) * 2);
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+    border-radius: 6px;
+    /* margin-left: var(--input-offset-left); */
+    font-size: 18px;
+}
+
+/* Company image */
+#company-image-wrapper {
+    display: flex;
+    /* Should take up the remaining height on the page. The nav and header take 10% of the viewheight each so 80vh. */
+    height: calc(100vh - var(--nav-height) - var(--footer-height));
+}
+
+.company-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Resolution dynamic changes */
+/* Hides the company image and only displays the login in the middle of the screen. */
+@media screen and (max-width: 1000px) {
+
+    main {
+        /* display: flex; allows #login to take up as much space as it wants. */
+        display: flex;
+        /* overflow-y: scroll; puts the scrollbar on the main element, making it so you can still scroll on the sides of the page. */
+        overflow-y: scroll;
+    }
+
+    #login {
+        /* Centers the contents of #login. */
+        display: grid;
+        justify-content: center;
+        width: 100%;
+        margin: auto;
+    }
+
+    #company-image-wrapper {
+        display: none;
+    }
+}

@@ -1,0 +1,240 @@
+h1 {
+    font-size: 36px;
+    margin-bottom: 16px;
+    width: 350px;
+}
+
+p {
+    font-size: 18px;
+    margin-top: 0px;
+    margin-bottom: 60px;
+    width: var(--input-total-width);
+}
+
+main {
+    display: grid;
+    /* Defines the size of the width of #registration and #company-image-wrapper. */
+    grid-template-columns: 460px auto;
+}
+
+/* Registration */
+#registration {
+    /* Makes it so you can scroll on the registration part of the page. */
+    overflow-y: auto;
+
+    /* These variables are used to determine the padding and used to calculate the total size of the element to be right. */
+    --registration-padding-top: 90px;
+    --registration-padding-right: 40px;
+    --registration-padding-bottom: 105px;
+    --registration-padding-left: var(--registration-padding-right);
+
+    padding-top: var(--registration-padding-top);
+    padding-right: var(--registration-padding-right);
+    padding-bottom: var(--registration-padding-bottom);
+    padding-left: var(--registration-padding-left);
+
+    height: calc(100vh - var(--nav-height) - var(--footer-height) - var(--registration-padding-top) - var(--registration-padding-bottom));
+}
+
+form {
+    /* These variables are used to determine the padding and used to calculate the total size of the element to be right. */
+    --input-padding-top: 7px;
+    --input-padding-right: 0px;
+    /* The top and bottom padding are the same to center the input. */
+    --input-padding-bottom: var(--input-padding-top);
+    --input-padding-left: 14px;
+
+    --input-border-size: 2px;
+    --input-border-decoration: solid black;
+
+    --input-total-width: 350px;
+
+    /* The offset of the input elements relative to the text above the form. */
+    --input-offset-left: 10px;
+
+    /* The minimum gap between input elements. */
+    --input-gap-top: 20px;
+    --input-gap-bottom: var(--input-gap-top);
+
+    --checkbox-width-height: 24px;
+}
+
+/* Could be a lot cleaner with a class. */
+#username-error,
+#email-error,
+#password-error,
+#password-confirmation-error,
+#first-name-error,
+#last-name-error,
+#country-error,
+#city-error,
+#street-error,
+#house-number-error,
+#postal-code-error,
+#checkbox-error,
+#request-error,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    display: block;
+    /* Calculate the element width and element height to make the total width and total height the first defined size.  */
+    width: calc(var(--input-total-width) - var(--input-padding-right) - var(--input-padding-left) - var(--input-border-size) * 2);
+    height: calc(50px - var(--input-padding-top) - var(--input-padding-bottom) - var(--input-border-size) * 2);
+
+    padding-top: var(--input-padding-top);
+    padding-right: var(--input-padding-right);
+    padding-bottom: var(--input-padding-bottom);
+    padding-left: var(--input-padding-left);
+
+    /* The margins overlap, so it's set on both the top and bottom for a minimum gap. */
+    margin-top: var(--input-gap-top);
+    margin-bottom: var(--input-gap-bottom);
+    margin-left: var(--input-offset-left);
+    border: var(--input-border-size) var(--input-border-decoration);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+select {
+    background-color: white;
+    width: var(--input-total-width);
+    height: 50px;
+}
+
+input[type="checkbox"] {
+    display: inline-block;
+    width: var(--checkbox-width-height);
+    height: var(--checkbox-width-height);
+    margin-top: var(--input-gap-top);
+    /* Removes the default margin for input checkbox elements. */
+    margin-right: 0px;
+    margin-left: var(--input-offset-left);
+
+    /* Remove the browser's standard appearance of a checkbox and make a border to replace it. As the standard can't be changed. */
+    appearance: none;
+    border: var(--input-border-size) var(--input-border-decoration);
+    border-radius: 6px;
+
+    /* Is needed to show you can click on the checkbox because appearance: none; removes it. */
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background-color: black;
+}
+
+.checkmark-symbol {
+    display: inline-block;
+
+    /* Centers the checkmark inside the checkbox. This is an estimate, you should expect artifacts with checkbox resizes. */
+    position: relative;
+    bottom: calc(var(--checkbox-width-height) / 3.5 + 1px);
+    right: calc(5.3px + var(--checkbox-width-height) / 1.7);
+
+    /* Defines the actual length and with of the checkbox. This is an estimate, you should expect artifcats with checkbox resizes. */
+    height: calc(var(--checkbox-width-height) * 0.5);
+    width: calc(var(--checkbox-width-height) * 0.15);
+
+    /* Defines the line thickness of the checkmark. */
+    border-bottom: calc((var(--checkbox-width-height) + 6px) / 10) solid white;
+    border-right: calc((var(--checkbox-width-height) + 6px) / 10) solid white;
+
+    /* Rotates the reverse L we made above with the border and angles it to make a checkmark. */
+    transform: rotate(45deg);
+
+    /* Allows clickthrough to the checkbox, otherwise you can't click it when clicking on the checkmark. */
+    pointer-events: none;
+}
+
+#username-error,
+#email-error,
+#password-error,
+#password-confirmation-error,
+#first-name-error,
+#last-name-error,
+#country-error,
+#city-error,
+#street-error,
+#house-number-error,
+#postal-code-error,
+#checkbox-error,
+#request-error {
+    height: auto;
+
+    background-color: rgba(255, 120, 100, 0.6);
+    opacity: 0.85;
+    border-radius: 6px;
+    border: 2px solid red;
+    line-height: 33px;
+}
+
+label[for="checkbox"] {
+    display: inline-block;
+
+    /*
+    The checkmark size is dependent on the --checkbox-width-height variable.
+    If you were to draw a line under the checkmark you could make two triangles with 45° 45° 90°, which gives the ratio 1 : 1 : sqrt(2).
+    This means that the width is checkmark height / sqrt(2)..
+    We do - 20px to accomodate for whitespace in the HTML.
+    */
+    width: calc(var(--input-total-width) - var(--input-offset-left) - var(--checkbox-width-height) * 0.5 / sqrt(2) - var(--checkbox-width-height) * 0.15 / sqrt(2) - 20px);
+
+    /* Small oddity in styling consistency, but it makes for a cleaner design. */
+    font-size: 16px;
+}
+
+#submit-button {
+    display: block;
+    width: var(--input-total-width);
+    height: 45px;
+    background-color: black;
+    color: white;
+
+    /* border: 0; makes sure there is no actual border, as they have a different color from the background. */
+    border: 0;
+    border-radius: 6px;
+    margin-top: 46px;
+    margin-left: var(--input-offset-left);
+    font-size: 18px;
+
+    /* Shows that you can click on the element, does not have it on default. */
+    cursor: pointer;
+}
+
+/* Company image */
+#company-image-wrapper {
+    display: flex;
+    /* Should take up the remaining height on the page. The nav and header take 10% of the viewheight each so 80vh. */
+    height: calc(100vh - var(--nav-height) - var(--footer-height));
+}
+
+.company-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Resolution dynamic changes */
+/* Hides the company image and only displays the registration in the middle of the screen. */
+@media screen and (max-width: 1000px) {
+
+    main {
+        /* display: flex; allows #registration to take up as much space as it wants. */
+        display: flex;
+        /* overflow-y: scroll; puts the scrollbar on the main element, making it so you can still scroll on the sides of the page. */
+        overflow-y: scroll;
+    }
+
+    #registration {
+        /* Centers the contents of #registration. */
+        display: grid;
+        justify-content: center;
+        width: 100%;
+        margin: auto;
+    }
+
+    #company-image-wrapper {
+        display: none;
+    }
+}

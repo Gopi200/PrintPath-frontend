@@ -52,6 +52,10 @@ body {
     padding: 20px;
 }
 
+.read {
+    background-color: #F9F4F4;
+}
+
 .top-row {
     width: 100%;
     display: flex;
@@ -64,6 +68,12 @@ body {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+.button-section {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
 }
 
 .bottom-row {

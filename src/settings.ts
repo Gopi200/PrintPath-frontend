@@ -1,32 +1,22 @@
-
-/**
-     * @author Bart Nieman
-*/
 async function init(): Promise<void> {
     await getDescription();
     addEventListenerDescription()
 }
 
-/**
-     * @author Bart Nieman
-*/
-function getUserData(){
-    if(localStorage.getItem('email')){
-        return localStorage.getItem('email')
+function getEmail(): string | null{
+    if(!localStorage.getItem('email')){
+        return ''
     }
     else{
-        window.location.href = 'login'
-        return ''
+        return localStorage.getItem('email')
     }
 }
 
-/**
-     * @author Bart Nieman
-*/
-async function getDescription() {
-    let email: string | null = getUserData()
+
+async function getDescription():  Promise<void> {
+    const email : string | null = getEmail();
     try {
-        let response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
                 method: "GET",
                 headers: {
@@ -34,7 +24,7 @@ async function getDescription() {
                 }
             }
         );
-        const description: { description: string } = await response.json() as { description: string };
+        const description = await response.json() as { description: string };
         if (description) {
             const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
             if (aboutMe) {
@@ -42,17 +32,17 @@ async function getDescription() {
             }
         }
     } catch (error) {
+        console.error("Fetch error:", error);
     }
 }
 
-/**
-     * @author Bart Nieman
-*/
-async function updateDescription() {
+
+async function updateDescription():  Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
-    let email: string | null = getUserData()
+    console.log(aboutMe.value)
+    const email : string | null = getEmail();
     try {
-        let response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
                 method: "POST",
                 headers: {
@@ -63,8 +53,8 @@ async function updateDescription() {
                 })
             }
         );
-        let failDescription = document.getElementById('failDescription') as HTMLElement
-        let succesDescription = document.getElementById('succesDescription') as HTMLElement
+        const failDescription = document.getElementById('failDescription') as HTMLElement
+        const succesDescription = document.getElementById('succesDescription') as HTMLElement
         if(response.ok){
             if (succesDescription){
                 succesDescription.style.display = "block"
@@ -83,27 +73,28 @@ async function updateDescription() {
                 }, 7500);
             }
         }
-        const description: { description: string } = await response.json() as { description: string };
-        if (description) {
-            console.log(description)
+        const description = await response.json() as { description: string };
+        if (!description) {
+            console.log('something went wrong')
         }
+
     } catch (error) {
+        console.error("Fetch error:", error);
     }
 
 
 }
 
-/**
-     * @author Bart Nieman
-*/
-async function addEventListenerDescription(){
+
+ function addEventListenerDescription(): void{
     const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
-    saveButton.addEventListener('click',  () =>{
+    saveButton.addEventListener('click', () => {
         updateDescription()
+        .catch(error => console.error("Update description error:", error));
     })
 }
 
 
 
 
-init();
+await init();
