@@ -57,8 +57,14 @@ class Notifications {
         notificationAmount: number,
         notificationData : NotificationData[]
     } | boolean> {
-        // TODO: Add Auth header
-        const response: Response = await fetch('http://localhost:4001/notifications', {method: "GET"});
+        if (!localStorage.getItem("authToken")) {
+            return false;
+        }
+
+        const response: Response = await fetch('http://localhost:4001/notifications', {
+            method: "GET",
+            headers: { "Authorization" : localStorage.getItem("authToken")! }
+        });
 
         if (response.status === 200) {
             return await response.json() as {notificationAmount: number, notificationData: NotificationData[]};
@@ -195,7 +201,7 @@ class Notifications {
         const response = await fetch(`http://localhost:4001/notification/${type}`, {
             method: "PATCH",
             //TODO: Add Auth header
-            headers: { "content-type": "application/json;charset=UTF-8" },
+            headers: { "content-type": "application/json;charset=UTF-8", "Authorization" : localStorage.getItem("authToken")! },
             body: JSON.stringify({
                 name: notificationData.name,
                 sentAt: notificationData.sentAt
