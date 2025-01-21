@@ -53,9 +53,13 @@ p {
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
+}
+
+.button:hover:enabled {
+    background-color: #000000;
     cursor: pointer;
 }
 
-.button:hover {
-    background-color: #000000;
+.button:disabled {
+    background-color: #485155;
 }

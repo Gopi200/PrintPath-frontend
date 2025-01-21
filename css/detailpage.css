@@ -1,0 +1,275 @@
+body {
+    background-color: silver;
+}
+
+label {
+    font-size: 24px;
+}
+
+#details {
+    background-color: white;
+    width: 80%;
+    height: fit-content;
+    margin: 10%;
+    border-radius: 10px;
+    padding-bottom: 10px;
+
+    #top-data {
+        display: block;
+        height: 60vh;
+        overflow: hidden;
+
+        #project-name {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        @media screen and (min-width: 1900px) {
+            #project-name {
+                font-size: 80px;
+            }
+
+            p {
+                font-size: 50px;
+            }
+
+            label {
+                font-size: 50px;
+            }
+        }
+
+        #front-image-wrapper {
+            float: left;
+            display: flex;
+            height: 56vh;
+            width: 66%;
+            padding: 2vh;
+
+            #front-image {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+
+        #creator-text {
+            display: inline;
+
+            #creator-link {
+                text-decoration: none;
+                color: black;
+                background-color: lightgray;
+                border-radius: 999px;
+                padding: 10px;
+
+                #creator-profile {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    position: relative;
+                    vertical-align: middle;
+                    margin-right: 10px;
+                }
+
+                @media screen and (max-width: 1900px) {
+                    #creator-profile {
+                        width: 30px;
+                        height: 30px;
+                    }
+                }
+            }
+        }
+
+        #goal-progress-section {
+
+            #goal-progress-label {
+                display: block;
+            }
+
+            margin-top: 20px;
+            display: none;
+
+            #goal-progress {
+                width: 30%;
+                height: 3vh;
+                appearance: none;
+                border-radius: 999px;
+            }
+        }
+    }
+
+    #tab-bar {
+        display: grid;
+
+        height: 10vh;
+
+        margin-bottom: 10px;
+
+        button:not(.visible) {
+            display: none;
+        }
+
+        button {
+            grid-row: 1;
+            height: 100%;
+            font-size: 1.5em;
+        }
+
+        .selected-tab-button {
+            background-color: #485155;
+        }
+    }
+
+    #tab-contents>section:not(.selected-tab) {
+        display: none;
+    }
+
+    #story-contents {
+        padding: 10px;
+    }
+
+    #faq-contents {
+        .faq-question-name {
+            text-align: left;
+            width: 100%;
+            font-size: 24px;
+        }
+
+        .faq-question-name::after {
+            content: "▼";
+            float: right;
+        }
+
+        .faq-question-answer:not(.active) {
+            display: none;
+        }
+    }
+
+    #tiers-contents {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 40% 40%;
+        row-gap: 30px;
+        justify-content: space-evenly;
+
+        section {
+            background-color: lightgray;
+        }
+
+        .tier {
+            img {
+                height: auto;
+                width: 100%;
+            }
+
+            h3 {
+                margin: 10px;
+                float: left;
+            }
+
+            button {
+                width: 100px;
+                height: 30px;
+                margin: 10px 10px 0px 0px;
+                float: right;
+            }
+
+            .tier-price {
+                clear: right;
+                margin-top: 0px;
+                margin-right: 10px;
+                float: right;
+            }
+
+            .tier-description {
+                margin-left: 10px;
+                clear: left;
+                float: left;
+            }
+
+            .tier-rewards {
+                clear: left;
+                float: left;
+            }
+        }
+    }
+
+    #updates-contents {
+        .read-more-button {
+            position: relative;
+            left: 50%;
+            transform: translate(-50%, 0);
+            margin-top: 5px;
+        }
+
+        .update-name {
+            text-align: center;
+        }
+
+        .update-body:not(.active) {
+            max-height: 200px;
+            overflow: hidden;
+            mask-image: linear-gradient(white 80%, transparent);
+        }
+    }
+
+    #comments-contents {
+        #comment-bar {
+            display: none;
+        }
+
+        #comments {
+            .comment {
+                margin-top: 10px;
+
+                .commentor-profile {
+                    max-width: 40px;
+                    max-height: 40px;
+                    border-radius: 50%;
+                    float: left;
+                }
+
+                .commentor-name {
+                    display: inline;
+                }
+
+                .comment-time-since {
+                    display: inline;
+                }
+
+                .comment-time-since::before {
+                    content: " • ";
+                }
+
+                .comment-time-since::after {
+                    content: " • ";
+                }
+
+                .commentor-status {
+                    display: inline;
+                }
+
+                .comment-content {
+                    margin-left: 40px;
+                }
+
+                .more-replies-button {
+                    position: relative;
+                    left: 50%;
+                }
+
+                .commentor-status-background {
+                    background-color: lightgray;
+                    border-radius: 999px;
+                    padding: 10px
+                }
+
+                .reply {
+                    margin-top: 10px;
+                    position: relative;
+                    left: 40px;
+                }
+            }
+        }
+    }
+}
