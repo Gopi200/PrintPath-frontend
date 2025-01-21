@@ -19,9 +19,10 @@ async function init(): Promise<void> {
     hideErrorText();
 
     const contactClass = new Contact();
-    // Check if user is logged in before calling next function
-    await contactClass.loadPrefillData();
 
+    if (localStorage.getItem("authToken")) {
+        await contactClass.loadPrefillData();
+    }
     const formElement: HTMLFormElement = document.getElementById("form") as HTMLFormElement;
     formElement.addEventListener("submit",  (event) => {
         event.preventDefault();
@@ -77,8 +78,10 @@ class Contact {
      * @returns { Promise<ContactPrefillData | null> }
      */
     private async getPrefillData(): Promise<ContactPrefillData | null> {
-        //TODO: Add Auth header
-        const response: Response = await fetch("http://localhost:4001/contact/prefill", { method: "GET" });
+        const response: Response = await fetch("http://localhost:4001/contact/prefill", {
+            method: "GET",
+            headers: { "Authorization" : localStorage.getItem("authToken")! },
+        });
 
         if (response.status === 200) {
             return await response.json() as ContactPrefillData;
