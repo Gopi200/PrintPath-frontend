@@ -1,10 +1,10 @@
 /**
  * Initialize function for navigation bar and footer
  */
-function init(): void {
+async function init(): Promise<void> {
     loadCssFile();
 
-    showNavigationBar();
+    await showNavigationBar();
     showFooter();
 }
 
@@ -25,8 +25,8 @@ function loadCssFile(): void {
 /**
  * Show the navigation bar
  */
-function showNavigationBar(): void {
-    const navigationBar: HTMLElement = buildNavigationBar();
+async function showNavigationBar(): Promise<void> {
+    const navigationBar: string | Node =await buildNavigationBar();
     document.body.prepend(navigationBar);
 }
 
@@ -34,8 +34,11 @@ function showNavigationBar(): void {
  * Check if the current user is authenticated
  */
 function userIsAuthenticated(): boolean {
-    //TODO: Add authentication check
-    return false;
+    if (localStorage.getItem('authToken') != undefined) {
+        return true
+    } else {
+        return false;
+    }
 }
 
 /**
@@ -65,17 +68,81 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
 }
 
 /**
+ *  creates a dropdown for the profile picture
+ */
+async function createDropdown() : Promise<HTMLElement>{
+    const dropdownMenu: HTMLElement = document.createElement("ul");
+    const notifications = await getNotificationAmount();
+    const logout: HTMLElement = document.createElement("li");
+    logout.innerText = "log out";
+    logout.id = "logout";
+
+
+    // hier staan absolute paden om te voorkomen dat hij de input simpelweg toeveogd aan de bestaande url (hij bijv. naar html/user/notifications ipv html/notifications als je in html/user/settings zit)
+    const dropdownItems : Array<string> = ["settings", "profile", "orders", `notifications ${notifications}`];
+    const dropdownLinks : Array <string> = ["http://localhost:8080/html/user/settings", "http://localhost:8080/html/user/profile", "http://localhost:8080/html/user/order", "http://localhost:8080/html/notifications"]
+
+    for (let i = 0; i < dropdownItems.length; i++) {
+        createLink(dropdownMenu, dropdownItems[i], dropdownLinks[i]);
+    }
+    dropdownMenu.appendChild(logout);
+
+    // als je op logout drukt, leegt de local storage (de browser weet niet meer wie je bent) en je wordt teruggenavigeerd naar de landingspagina, anders blijf je misschien op een gebruikerspecifieke pagina
+    logout.addEventListener("click", function () {
+        localStorage.clear()
+        window.location.href = "/html";
+    })
+
+    dropdownMenu.classList.add("hidden");
+    dropdownMenu.id = "dropdown";
+    return dropdownMenu;
+}
+
+function createLink(parent: HTMLElement, name: string, href: string):void {
+    const li: HTMLElement = document.createElement('li');
+    const link:HTMLAnchorElement = document.createElement('a');
+    link.href = href;
+    link.innerText = name;
+
+    li.appendChild(link)
+    parent.appendChild(li);
+}
+
+async function getNotificationAmount(): Promise<string> {
+    const response = await fetch('http://localhost:4001/notification-count', {
+        method: "GET",
+        headers: { "Authorization" : localStorage.getItem("authToken")! },
+        
+      });
+    const result:number = await response.json() as number;
+    // geeft het resulterende nummer terug tussen haakjes
+    if( result > 9 ){
+        return "(9+)";
+    }else{
+        return "(" + result + ")";
+    }
+}
+
+/**
  * Adds CTA, chechkout and profile picture to the navigation bar
  */
-function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): HTMLElement {
+async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): Promise<HTMLElement> {
     //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
+    const pfp: HTMLElement = document.createElement("section");
+    //TODO: hier moet nog de profielfoto opgehaald worden
+    pfp.className = 'pfp';
+    pfp.appendChild(await createDropdown());
+    pfp.addEventListener('click', function () {
+        document.getElementById("dropdown")!.classList.toggle("hidden");
+    })
+    navElement.appendChild(pfp);
     return navElement;
 }
 
 /**
  * Build the navigation bar element
  */
-function buildNavigationBar(): HTMLElement {
+async function buildNavigationBar(): Promise<HTMLElement> {
     const headerElement: HTMLElement = document.createElement("header");
     let navElement: HTMLElement = document.createElement("nav");
 
@@ -92,7 +159,8 @@ function buildNavigationBar(): HTMLElement {
     navElement.appendChild(imageAnchorElement);
 
     if (userIsAuthenticated()) {
-        navElement = addAuthenticatedSectionsToNavigationBar(navElement);
+        // 'navElement =' weggehaald. nu werkt het. Anders niet. Ik denk dat dit komt omdat hiervoor alleen de variabele werd gedefinieerd maar niet aangeroepen. Nu wordt de functie wel aangeroepen (?)
+        await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
@@ -130,10 +198,10 @@ function buildFooter(): HTMLElement {
     const linkSection: HTMLElement = document.createElement("section");
     linkSection.id = "link-section";
 
-    const footerLinkElements: {label: string, href: string}[] = [
-        {"label": "Contact", "href": "/html/contact-page"},
-        {"label": "FAQ", "href": "/html/faq"},
-        {"label": "Terms & Conditions", "href": "/html/terms-and-conditions"},
+    const footerLinkElements: { label: string, href: string }[] = [
+        { "label": "Contact", "href": "/html/contact-page" },
+        { "label": "FAQ", "href": "/html/faq" },
+        { "label": "Terms & Conditions", "href": "/html/terms-and-conditions" },
     ];
 
     footerLinkElements.forEach((element): void => {
@@ -150,4 +218,7 @@ function buildFooter(): HTMLElement {
     return footerElement;
 }
 
-init();
+(async (): Promise<void> =>{
+    await init();
+})()
+.catch(() => {})
