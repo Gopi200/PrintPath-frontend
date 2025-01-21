@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPath | Register</title>
+    <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/register.css">
+
+    <script type="module" src="/build/navigation.js" defer></script>
+    <script type="module" src="/build/register.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <section id="registration">
+            <h1>Create an account</h1>
+            <p>Already have an acccount? <a href="login">Log in</a></p>
+
+            <form>
+                <section id="username-section">
+                    <input required autofocus type="text" id="username" placeholder="Username">
+                </section>
+                <section id="email-section">
+                    <input required type="email" id="email" placeholder="Email">
+                </section>
+                <section id="password-section">
+                    <input required type="password" id="password" placeholder="Password">
+                </section>
+                <section id="password-confirmation-section">
+                    <input required type="password" id="password-confirmation" placeholder="Confirm Password">
+                </section>
+                <section id="first-name-section">
+                    <input required type="text" id="first-name" placeholder="First Name">
+                </section>
+                <section id="last-name-section">
+                    <input required type="text" id="last-name" placeholder="Last Name">
+                </section>
+                <section id="country-section">
+                    <select required id="country"></select>
+                </section>
+                <section id="city-section">
+                    <input required type="text" id="city" placeholder="City">
+                </section>
+                <section id="street-section">
+                    <input required type="text" id="street" placeholder="Street">
+                </section>
+                <section id="house-number-section">
+                    <input required type="text" id="house-number" placeholder="House Number">
+                </section>
+                <section id="postal-code-section">
+                    <input required type="text" id="postal-code" placeholder="Postal Code">
+                </section>
+                <section id="checkbox-section">
+                    <input required type="checkbox" id="checkbox">
+                    <span class="checkmark-symbol"></span>
+                    <label for="checkbox">By signing up, you agree to PrintPath's <a href="terms-and-conditions">Terms &
+                            Conditions</a></label>
+                </section>
+                <section id="request-section"></section>
+                <input required type="button" value="Sign Up" id="submit-button">
+            </form>
+        </section>
+        <section id="company-image-wrapper">
+            <img class="company-image" src="/assets/banner.jpg"
+                alt="Placeholder">
+        </section>
+    </main>
+</body>
+
+</html>
