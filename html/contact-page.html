@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="/css/contact-page.css">
+    <link rel="icon" href="../assets/ico.ico">
+    <title>Printpath | Contact</title>
+</head>
+
+<body>
+    <section id="container">
+        <section id="intro">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Fill out the form below and we'll get back to you shortly!</p>
+        </section>
+        <form id="form">
+            <label for="name">What's your name?</label>
+            <input type="text" id="name" name="name" placeholder="John Doe">
+            <p class="error-text" id="name-error"></p>
+
+            <label for="email">What's your email address?</label>
+            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com">
+            <p class="error-text" id="email-error"></p>
+
+            <label for="question">What's your question?</label>
+            <textarea id="question" name="question"></textarea>
+            <p class="error-text" id="question-error"></p>
+
+            <button type="submit" class="button" id="submit-button">Submit</button>
+            <p class="confirmation" id="confirm">Your question has succesfully been sent</p>
+        </form>
+    </section>
+</body>
+<script type="module" src="/build/navigation.js"></script>
+<script type="module" src="/build/contact-page.js"></script>
+</html>
