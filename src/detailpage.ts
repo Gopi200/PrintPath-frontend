@@ -23,6 +23,7 @@ interface Tier {
   description: string;
   rewards: Array<string>;
   imagePath: string | null;
+  createdAt: number
 }
 
 /**
@@ -419,7 +420,11 @@ function createTier(tierData: Tier): HTMLElement {
     tierData.rewards,
     tier.getElementsByClassName("tier-rewards")[0] as HTMLElement
   );
-  //TODONTS Make buy button add tier to shopping cart
+
+  const tierBuyButton:HTMLElement = tier.getElementsByClassName("tier-buy-button")[0] as HTMLElement
+  tierBuyButton.addEventListener('click', () => {
+    void retrieveProjectTierData(tierData)
+})
   return tier;
 }
 
@@ -465,4 +470,40 @@ function createUpdate(updateData: ProjectUpdate): HTMLElement {
   updateName.appendChild(document.createTextNode(updateData.name));
   update.append(updateName, updateBody, readMoreButton);
   return update;
+}
+
+/**
+ * retrieves all the needed project tier data in order to send the selected product to the user's shoppingcart
+ * @author Denny Ye
+ * @param tierData The project tier data
+ */
+async function retrieveProjectTierData(tierData:Tier):Promise<void> {
+  const ProjectTier_Project_createdAt:string = new URLSearchParams(window.location.search).get('createdAt') as string
+
+  const username:string = new URLSearchParams(window.location.search).get('username') as string
+  const parsedProjectTier_Project_createdAt = Number(ProjectTier_Project_createdAt);
+  const createdAt:number = tierData.createdAt
+
+  if (!ProjectTier_Project_createdAt) {
+    throw new Error(`failed to retrieve rojectTier_Project_createdAt properly: ${ProjectTier_Project_createdAt}`)
+  }
+
+  if (isNaN(createdAt)) {
+    throw new Error(`Error: 'createdAt' value in tierData is not valid: ${createdAt}`);
+  }
+   
+  await addToCart(username, parsedProjectTier_Project_createdAt, createdAt)
+}
+/**
+ * sends a POST request to the backend, to append the selected product to the shoppingcart
+ * @author Denny Ye
+ * @param username the username of the project creator
+ * @param unixTImestamp_projectTierProject the time when the project tier project got created at, but in unix timestamp
+ * @param unixTImestamp_projectTier the time when the project tier got created at, but in unix timestamp
+ */
+async function addToCart(username:string, unixTImestamp_projectTierProject:number, unixTImestamp_projectTier:number):Promise<void> {
+  const response:Response = await fetch(`http://localhost:4001/shoppingcart`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! }, body: JSON.stringify({ username: username, unixTImestamp_projectTierProject: unixTImestamp_projectTierProject, unixTImestamp_projectTier: unixTImestamp_projectTier }) })
+  if(!response.ok) {
+    throw new Error(`Failed to add product to cart. Something went wrong`);
+  }
 }
