@@ -52,9 +52,8 @@ async function createProject(
 
   const response = await fetch(`http://localhost:4001/projects`, {
     method: "POST",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", "Authorization": localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       name: name,
       description: description,
       goal: goal,
