@@ -10,7 +10,6 @@ function init(): void {
  * @author Denny Ye
  */
 export interface Product {
-    User_email: string
     amount: number
     ProjectTier_Project_User_email: string
     ProjectTier_Project_createdAt: string
@@ -88,7 +87,7 @@ function createProducts(products: Product): void {
         getProductAttributes(event)
     })
 
-    structureProduct(product, image, title, price, cancelButton, amountInputField, products, errorMessage)
+    structureProduct(product, image, title, price, cancelButton, amountInputField, errorMessage)
 }
 /**
  * Does a check if the value in the amountInputField is valid.
@@ -119,7 +118,6 @@ function valueValidation(amountInputField: HTMLInputElement, errorMessage: HTMLP
 /**
  * Retrieve the product from the backend.
  * @author Denny Ye
- * @param User_email The email of the logged in user.
  * @returns the product objects.
  */
 async function getProducts(): Promise<Product[]> {
@@ -137,7 +135,7 @@ async function getProducts(): Promise<Product[]> {
  * @param amountInputFIeld The inputfield where you can adjust your amount for a specific product.
  * @param products all the product data in a product
  */
-function structureProduct(product: HTMLElement, image: HTMLImageElement, title: HTMLHeadElement, price: HTMLParagraphElement, cancelButton: HTMLElement, amountInputFIeld: HTMLInputElement, products: Product, errorMessage: HTMLParagraphElement): void {
+function structureProduct(product: HTMLElement, image: HTMLImageElement, title: HTMLHeadElement, price: HTMLParagraphElement, cancelButton: HTMLElement, amountInputFIeld: HTMLInputElement, errorMessage: HTMLParagraphElement): void {
     product.appendChild(image)
     product.appendChild(title)
     product.appendChild(cancelButton)
@@ -200,12 +198,11 @@ function getProductAttributes(event: Event): void {
     const eventTarget: HTMLElement = event.target as HTMLElement
     const product: Element = eventTarget.closest('.product') as Element
     if (product !== null) {
-        const User_email: string = localStorage.getItem('email') as string
         const ProjectTierName: string = product.getAttribute('project-tier-name') as string
         const ProjectTier_createdAt: string = product.getAttribute('project-tier-created-at') as string
         const ProjectTier_Project_createdAt: string = product.getAttribute('project-tier-project-created-at') as string
 
-        if (typeof ProjectTierName === 'string' && typeof ProjectTier_createdAt === 'string' && typeof ProjectTier_Project_createdAt === 'string') {
+        if (ProjectTierName != undefined && ProjectTier_createdAt != undefined && ProjectTier_Project_createdAt != undefined) {
 
             const projectTierDate: Date = new Date(ProjectTier_createdAt)
             const unixTImestamp_projectTier: number = Math.floor(projectTierDate.getTime() / 1000)
@@ -214,11 +211,11 @@ function getProductAttributes(event: Event): void {
             const unixTImestamp_projectTierProject: number = Math.floor(projectTierProjectDate.getTime() / 1000)
 
             if (eventTarget.className === 'cancel-button') {
-                void removeProduct(product, ProjectTierName, User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
+                void removeProduct(product, ProjectTierName, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
             }
             else if (eventTarget.className === 'amount-input-field') {
                 const amount: number = +(event.target as HTMLInputElement).value
-                void updateProductAmount(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
+                void updateProductAmount(unixTImestamp_projectTier, unixTImestamp_projectTierProject, amount)
             }
             else {
                 console.error(`failed to detect event target: ${eventTarget.className}`)
@@ -233,14 +230,13 @@ function getProductAttributes(event: Event): void {
  * @author Denny Ye
  * @param product The product.
  * @param ProjectTierName The name of the project tier.
- * @param User_email The email of the logged in user.
  * @param unixTImestamp_projectTier The time when the ProjectTier has been created, but in unix timestamp.
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  */
-async function removeProduct(product: Element, ProjectTierName: string, User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
+async function removeProduct(product: Element, ProjectTierName: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
     const confirmation: boolean = confirm(`you are about to remove "${ProjectTierName}" from your shopping cart. Are you sure you want to proceed?`)
     if (confirmation) {
-        await deleteProducts(User_email, unixTImestamp_projectTier, unixTImestamp_projectTierProject)
+        await deleteProducts(unixTImestamp_projectTier, unixTImestamp_projectTierProject)
         product.remove()
         void checkProducts()
     }
@@ -248,23 +244,21 @@ async function removeProduct(product: Element, ProjectTierName: string, User_ema
 /**
  * Deletes the product from the database.
  * @author Denny Ye
- * @param User_email The email of the logged in user.
  * @param unixTImestamp_projectTier The time when the ProjectTier has been created, but in unix timestamp.
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  */
-async function deleteProducts(User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
+async function deleteProducts(unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number): Promise<void> {
     await fetch(`http://localhost:4001/shoppingcart/${unixTImestamp_projectTier}/${unixTImestamp_projectTierProject}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! } })
 
 }
 /**
  * Updates specifically the product amount of the selected product.
  * @author Denny Ye
- * @param User_email The email of the user which the shoppingcart belongs to.
  * @param unixTImestamp_projectTier The time when the ProjectTier has been created, but in unix timestamp.
  * @param unixTImestamp_projectTierProject The time when the Project of the ProjectTIer has been created, but in unix timestamp.
  * @param amount The new product amount.
  */
-async function updateProductAmount(User_email: string, unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number, amount: number): Promise<void> {
+async function updateProductAmount(unixTImestamp_projectTier: number, unixTImestamp_projectTierProject: number, amount: number): Promise<void> {
     const response: Response = await fetch(`http://localhost:4001/shoppingcart/`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! }, body: JSON.stringify({ amount: amount, project_tier_created_at: unixTImestamp_projectTier, ProjectTier_Project_createdAt: unixTImestamp_projectTierProject }) })
     if (!response.ok) {
         throw new Error(response.statusText)
