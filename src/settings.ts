@@ -6,7 +6,7 @@ async function init(): Promise<void> {
 }
 
 function getProfilePicture(username: string): void {
-    const imgElement = document.getElementById('profilePic') as HTMLImageElement
+    const imgElement = document.getElementById('profilePic') as HTMLImageElement;
     imgElement.src = `http://localhost:4001/images/${username}`;
 }
 
