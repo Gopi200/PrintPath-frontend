@@ -99,7 +99,6 @@ class Projects {
     (document.getElementById("finished-checkbox") as HTMLInputElement).checked =
       this.finished;
     this.tags.forEach((tag) => {
-
       createTag(tag)
     });
   }
@@ -348,95 +347,6 @@ function createProjectStatistics(projectData: ProjectData): HTMLElement {
     })
   );
   return projectStatistics;
-}
-
-/**
- * Loads all tags as autocomplete options and adds an event listener to show relevant ones
- * @author Robin Walthuis
- * @param tags An array of all possible tags to filter for
- */
-function autocomplete(tags: Array<{ name: string }>): void {
-  const tagsSearchInput = document.getElementById(
-    "tags-search-input"
-  ) as HTMLInputElement;
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  tags.forEach((tag) => {
-    autocompleteSection.appendChild(
-      createAutocompleteItem(tag.name, autocompleteSection, tagsSearchInput)
-    );
-  });
-  tagsSearchInput.addEventListener("input", () => {
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-}
-
-/**
- * Creates an autocomplete option from a tag
- * @author Robin Walthuis
- * @param tagName The name of the tag
- * @param autocompleteSection The section this option will be appended to
- * @param tagsSearchInput The tags search input box
- * @returns A html section element representing the autocomplete option
- */
-function createAutocompleteItem(
-  tagName: string,
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): HTMLElement {
-  const autocompleteItem = Object.assign(document.createElement("section"), {
-    innerHTML: tagName,
-    id: `autocomplete-tag-${tagName}`,
-  });
-  autocompleteItem.addEventListener("click", () => {
-    tagsSearchInput.parentElement?.insertBefore(
-      createTag(autocompleteItem.innerText),
-      tagsSearchInput
-    );
-    tagsSearchInput.value = "";
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-  return autocompleteItem;
-}
-
-/**
- * Disables all autocomplete options that don't match the inputted text, and enables all those that do
- * @author Robin Walthuis
- * @param autocompleteSection The section containing the autocomplete options
- * @param tagsSearchInput The input box for tag filters
- */
-function setAutocompleteOptions(
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): void {
-  Array.from(autocompleteSection.children).forEach((element) => {
-    if (
-      element.innerHTML.startsWith(tagsSearchInput.value) &&
-      tagsSearchInput.value
-    ) {
-      element.classList.add("active");
-    } else {
-      element.classList.remove("active");
-    }
-  });
-}
-
-/**
- * Gets tags from the backend
- * @author Robin Walthuis
- * @returns Either an array of tags or redirects to the error page
- */
-async function getTags(): Promise<Array<{ name: string }> | undefined> {
-  const response = await fetch("http://localhost:4001/projects/tags", {
-    method: "GET",
-  });
-  if (response.status === 200) {
-    return (await response.json()) as Array<{ name: string }>;
-  } else {
-    RedirectError(response.status.toString(), response.statusText);
-    return undefined;
-  }
 }
 
 void init();
