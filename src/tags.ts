@@ -1,5 +1,9 @@
 import { RedirectError } from "./error.js";
 
+/**
+ * Gets tags from backend and sets autocomplete options
+ * @author Robin Walthuis
+ */
 export async function setAutocomplete(): Promise<void> {
   const tags: Array<{ name: string }> | undefined = await getTags();
   if (tags) {
@@ -7,6 +11,11 @@ export async function setAutocomplete(): Promise<void> {
   }
 }
 
+/**
+ * Gets tags from the backend
+ * @returns Either an array of tags or redirects to the error page
+ * @author Robin Walthuis
+ */
 async function getTags(): Promise<Array<{ name: string }> | undefined> {
   const response = await fetch("http://127.0.0.1:4001/projects/tags", {
     method: "GET",
@@ -19,6 +28,11 @@ async function getTags(): Promise<Array<{ name: string }> | undefined> {
   }
 }
 
+/**
+ * Loads all tags as autocomplete options and adds an event listener to show relevant ones
+ * @author Robin Walthuis
+ * @param tags An array of all possible tags to filter for
+ */
 function autocomplete(tags: Array<{ name: string }>): void {
   console.log(tags);
   const tagsSearchInput = document.getElementById(
@@ -37,6 +51,14 @@ function autocomplete(tags: Array<{ name: string }>): void {
   });
 }
 
+/**
+ * Creates an autocomplete option from a tag
+ * @author Robin Walthuis
+ * @param tagName The name of the tag
+ * @param autocompleteSection The section this option will be appended to
+ * @param tagsSearchInput The tags search input box
+ * @returns A html section element representing the autocomplete option
+ */
 function createAutocompleteItem(
   tag: string,
   autocompleteSection: HTMLElement,
@@ -47,13 +69,19 @@ function createAutocompleteItem(
     id: `autocomplete-tag-${tag}`,
   });
   autocompleteItem.addEventListener("click", () => {
-    createTag(autocompleteItem.innerText)
+    createTag(autocompleteItem.innerText);
     tagsSearchInput.value = "";
     setAutocompleteOptions(autocompleteSection, tagsSearchInput);
   });
   return autocompleteItem;
 }
 
+/**
+ * Disables all autocomplete options that don't match the inputted text, and enables all those that do
+ * @author Robin Walthuis
+ * @param autocompleteSection The section containing the autocomplete options
+ * @param tagsSearchInput The input box for tag filters
+ */
 function setAutocompleteOptions(
   autocompleteSection: HTMLElement,
   tagsSearchInput: HTMLInputElement
@@ -70,6 +98,11 @@ function setAutocompleteOptions(
   });
 }
 
+/**
+ * Creates an input used to filter for tags
+ * @author Robin Walthuis
+ * @param content The name of the tag
+ */
 export function createTag(content: string): void {
   const tag = Object.assign(document.createElement("input"), {
     type: "text",
@@ -102,9 +135,6 @@ export function createTag(content: string): void {
 
   tag.style.width = (content.length + 1).toString() + "ch";
   document
-        .getElementById("tags-search")
-        ?.insertBefore(
-          tag,
-          document.getElementById("tags-search-input")
-        );
+    .getElementById("tags-search")
+    ?.insertBefore(tag, document.getElementById("tags-search-input"));
 }

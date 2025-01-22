@@ -50,6 +50,12 @@ export function getTemplateAsChildNode(id: string): Node {
   );
 }
 
+/**
+ * Posts an image to the backend.
+ * @param image The image file being posted.
+ * @returns The path to the image.
+ * @author Robin Walthuis
+ */
 export async function postImage(image: File): Promise<string> {
   const response = await fetch("http://localhost:4001/images", {
     method: "POST",
@@ -59,8 +65,21 @@ export async function postImage(image: File): Promise<string> {
   return (await response.json()) as string;
 }
 
-export function formEquals(form1:FormData, form2:FormData): boolean {
-  let returnValue = true
-  form1.forEach((value, key) => {if (returnValue) {returnValue = JSON.stringify(form2.get(key)?.valueOf()) === JSON.stringify(value.valueOf())}})
-  return returnValue
+/**
+ * Checks whether 2 forms are equal
+ * @param form1 The first form
+ * @param form2 The second form
+ * @returns A boolean equals
+ * @author Robin Walthuis
+ */
+export function formEquals(form1: FormData, form2: FormData): boolean {
+  let returnValue = true;
+  form1.forEach((value, key) => {
+    if (returnValue) {
+      returnValue =
+        JSON.stringify(form2.get(key)?.valueOf()) ===
+        JSON.stringify(value.valueOf());
+    }
+  });
+  return returnValue;
 }
