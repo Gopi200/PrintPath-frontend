@@ -19,7 +19,7 @@ interface ProjectData {
 }
 
 /**
- * Adds event listeners to search options, sets tag autocomplete options, 
+ * Adds event listeners to search options, sets tag autocomplete options,
  * loads projects that comply with the filters and adds a toggle to the filter dropdown
  * @author Robin Walthuis
  */
@@ -162,7 +162,9 @@ class Projects {
    */
   public async loadProjects(): Promise<void> {
     const projects = await this.getProjects();
-    const projectSection = document.getElementById("project-section") as HTMLElement;
+    const projectSection = document.getElementById(
+      "project-section"
+    ) as HTMLElement;
     if (projects) {
       projects.projectData.forEach((project) => {
         projectSection.appendChild(this.createProjectCard(project));
@@ -198,7 +200,7 @@ class Projects {
       })
     );
 
-    return projectCard
+    return projectCard;
   }
 
   /**
@@ -476,6 +478,7 @@ function setAutocompleteOptions(
 
 /**
  * Gets tags from the backend
+ * @author Robin Walthuis
  * @returns Either an array of tags or redirects to the error page
  */
 async function getTags(): Promise<Array<{ name: string }> | undefined> {
