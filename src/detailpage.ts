@@ -433,10 +433,12 @@ function createTier(tierData: Tier): HTMLElement {
   tier
     .getElementsByClassName("tier-description")[0]
     .appendChild(document.createTextNode(tierData.description));
-  addTierRewards(
-    tierData.rewards,
-    tier.getElementsByClassName("tier-rewards")[0] as HTMLElement
-  );
+  if (tierData.rewards !== null) {
+    addTierRewards(
+      tierData.rewards,
+      tier.getElementsByClassName("tier-rewards")[0] as HTMLElement
+    );
+  }
 
   const tierBuyButton:HTMLElement = tier.getElementsByClassName("tier-buy-button")[0] as HTMLElement
   tierBuyButton.addEventListener('click', () => {
