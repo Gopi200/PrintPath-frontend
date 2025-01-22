@@ -494,6 +494,14 @@ async function retrieveProjectTierData(tierData:Tier):Promise<void> {
    
   await addToCart(username, parsedProjectTier_Project_createdAt, createdAt)
 }
+
+/**
+ * ResponseData interface to retrieve the response data message
+ * @author Denny Ye
+ */
+interface ResponseData {
+  message: string;
+}
 /**
  * sends a POST request to the backend, to append the selected product to the shoppingcart
  * @author Denny Ye
@@ -503,7 +511,13 @@ async function retrieveProjectTierData(tierData:Tier):Promise<void> {
  */
 async function addToCart(username:string, unixTImestamp_projectTierProject:number, unixTImestamp_projectTier:number):Promise<void> {
   const response:Response = await fetch(`http://localhost:4001/shoppingcart`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! }, body: JSON.stringify({ username: username, unixTImestamp_projectTierProject: unixTImestamp_projectTierProject, unixTImestamp_projectTier: unixTImestamp_projectTier }) })
-  if(!response.ok) {
-    throw new Error(`Failed to add product to cart. Something went wrong`);
+  if (response.status === 200) {
+    const data:ResponseData = await response.json() as ResponseData;
+    console.log(data.message)
+  }
+  else if(!response.ok) {
+    console.log(response.json())
+  } else {
+    console.log('Product added to shopping cart!')
   }
 }
