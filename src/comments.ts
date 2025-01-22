@@ -72,9 +72,8 @@ async function placeComment(content: string): Promise<void> {
   const projectKey = new URLSearchParams(window.location.search);
   const result = await fetch(`http://localhost:4001/projects/comment`, {
     method: "POST",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       Project_username: projectKey.get("username"),
       Project_createdAt: projectKey.get("createdAt"),
@@ -108,9 +107,8 @@ async function placeReply(
   //TODO add new reply to page
   const result = await fetch(`http://localhost:4001/projects/reply`, {
     method: "POST",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       Comment_User_email: Comment_User_email,
       Comment_sentAt: Comment_sentAt,
@@ -141,9 +139,8 @@ async function editComment(
   //TODO add new reply to page
   const result = await fetch(`http://localhost:4001/projects/comment`, {
     method: "PATCH",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       sentAt: sentAt,
     }),
@@ -165,9 +162,8 @@ async function removeComment(
 ): Promise<void> {
   const result = await fetch(`http://localhost:4001/projects/comment`, {
     method: "DELETE",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       sentAt: sentAt,
     }),
   });
@@ -191,9 +187,8 @@ async function editReply(
   //TODO add new reply to page
   const result = await fetch(`http://localhost:4001/projects/reply`, {
     method: "PATCH",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       sentAt: sentAt,
     }),
@@ -212,9 +207,8 @@ async function editReply(
 async function removeReply(sentAt: number, reply: HTMLElement): Promise<void> {
   const result = await fetch(`http://localhost:4001/projects/reply`, {
     method: "DELETE",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       sentAt: sentAt,
     }),
   });
@@ -476,10 +470,7 @@ function createReplies(
       sentAt
     ).repliesElement
   );
-  console.log(1);
-  console.log(replyData);
   if (localStorage.getItem("authToken")) {
-    console.log(2);
     const replyButton = Object.assign(document.createElement("button"), {
       innerHTML: "Reply",
     });
