@@ -156,17 +156,17 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
         const pfpSection: HTMLElement = document.createElement("section");
         pfpSection.className = 'pfp';
 
+        navElement = addShoppingCartToNavigationBar(navElement);
+
         const pfp: HTMLImageElement = document.createElement("img");
         pfp.id = 'pfp-image';
         pfp.src = `http://localhost:4001/images/${getUsername()}`;
         pfpSection.appendChild(pfp);
-        navElement.appendChild(pfpSection);
         pfpSection.appendChild(createDropdown(notifications));
         pfpSection.addEventListener('click', function () {
             document.getElementById("dropdown")!.classList.toggle("hidden");
-        })
-        navElement = addShoppingCartToNavigationBar(navElement);
-        navElement.appendChild(pfp);
+        });
+        navElement.appendChild(pfpSection);
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
