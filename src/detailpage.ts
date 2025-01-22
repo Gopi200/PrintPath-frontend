@@ -23,6 +23,7 @@ interface Tier {
   description: string;
   rewards: Array<string>;
   imagePath: string | null;
+  createdAt: number
 }
 
 /**
@@ -60,7 +61,7 @@ interface ProjectData {
  * sets up the comment bar and loads project data
  * @author Robin Walthuis
  */
-function init(): void{
+function init(): void {
   addTabBarListeners((elementId) => {
     openTab(elementId);
   });
@@ -76,7 +77,6 @@ function init(): void{
 async function loadProjectData(): Promise<void> {
   const projectData = await getProjectData();
   if (projectData) {
-    console.log(projectData);
     processData(projectData);
     resetCommentsOnCommentsOpen(projectData.commentAmount);
   }
@@ -88,9 +88,9 @@ async function loadProjectData(): Promise<void> {
  * @param commentAmount Amount of comments on this project
  */
 function resetCommentsOnCommentsOpen(commentAmount: number): void {
-  document
-    .getElementById("comments-button")
-    ?.addEventListener("click", () => {void resetComments(commentAmount)});
+  document.getElementById("comments-button")?.addEventListener("click", () => {
+    void resetComments(commentAmount);
+  });
 }
 
 /**
@@ -98,7 +98,9 @@ function resetCommentsOnCommentsOpen(commentAmount: number): void {
  * @author Robin Walthuis
  * @param eventHandler Event handler that is attatched to the click event of each tab bar button
  */
-function addTabBarListeners(eventHandler: (elementId: string) => unknown): void {
+function addTabBarListeners(
+  eventHandler: (elementId: string) => unknown
+): void {
   const tabBarButtons = Array.from(
     document.getElementById("tab-bar")?.children as HTMLCollection
   ) as HTMLButtonElement[];
@@ -117,7 +119,9 @@ function openTab(tabButtonName: string): void {
   if (selectedTabs.length > 0) {
     selectedTabs[0].classList.toggle("selected-tab");
   }
-  const selectedTabButtons = document.getElementsByClassName("selected-tab-button");
+  const selectedTabButtons = document.getElementsByClassName(
+    "selected-tab-button"
+  );
   if (selectedTabButtons.length) {
     selectedTabButtons[0].classList.toggle("selected-tab-button");
   }
@@ -139,7 +143,9 @@ async function resetComments(commentAmount: number): Promise<void> {
   comments.innerHTML = "";
   const commentsObject = new Comments(commentAmount);
   await commentsObject.loadComments();
-  const scrollEventHandler = (): void => {commentsObject.commentScroll()};
+  const scrollEventHandler = (): void => {
+    commentsObject.commentScroll();
+  };
   window.addEventListener("scroll", scrollEventHandler);
   addTabBarListeners(() => {
     window.removeEventListener("scroll", scrollEventHandler);
@@ -157,10 +163,10 @@ async function getProjectData(): Promise<ProjectData | undefined> {
     { method: "GET" }
   );
   if (response.status === 200) {
-    return await response.json() as ProjectData;
+    return (await response.json()) as ProjectData;
   } else {
     RedirectError(response.status.toString(), response.statusText);
-    return undefined
+    return undefined;
   }
 }
 
@@ -239,7 +245,9 @@ function loadUpdates(updates: ProjectUpdate[]): void {
   updates.forEach((updateData) => {
     updatesContents.appendChild(createUpdate(updateData));
   });
-  (document.getElementById("updates-button") as HTMLButtonElement).classList.toggle("visible");
+  (
+    document.getElementById("updates-button") as HTMLButtonElement
+  ).classList.toggle("visible");
 }
 
 /**
@@ -248,11 +256,15 @@ function loadUpdates(updates: ProjectUpdate[]): void {
  * @param tiers Project tiers data
  */
 function loadTiers(tiers: Tier[]): void {
-  const tiersContents = document.getElementById("tiers-contents") as HTMLElement;
+  const tiersContents = document.getElementById(
+    "tiers-contents"
+  ) as HTMLElement;
   tiers.forEach((tierData) => {
     tiersContents.appendChild(createTier(tierData));
   });
-  (document.getElementById("tiers-button") as HTMLButtonElement).classList.toggle("visible");
+  (
+    document.getElementById("tiers-button") as HTMLButtonElement
+  ).classList.toggle("visible");
 }
 
 /**
@@ -265,7 +277,9 @@ function loadFaq(faq: FaqQuestion[]): void {
   faq.forEach((question) => {
     faqContents.appendChild(createFaqQuestion(question));
   });
-  (document.getElementById("faq-button") as HTMLButtonElement).classList.toggle("visible");
+  (document.getElementById("faq-button") as HTMLButtonElement).classList.toggle(
+    "visible"
+  );
 }
 
 /**
@@ -274,9 +288,13 @@ function loadFaq(faq: FaqQuestion[]): void {
  * @param story Project story
  */
 function loadStory(story: string): void {
-  const storyContents = document.getElementById("story-contents") as HTMLElement;
+  const storyContents = document.getElementById(
+    "story-contents"
+  ) as HTMLElement;
   storyContents.innerHTML = story;
-  (document.getElementById("story-button") as HTMLButtonElement).classList.toggle("visible");
+  (
+    document.getElementById("story-button") as HTMLButtonElement
+  ).classList.toggle("visible");
 }
 
 /**
@@ -419,7 +437,11 @@ function createTier(tierData: Tier): HTMLElement {
     tierData.rewards,
     tier.getElementsByClassName("tier-rewards")[0] as HTMLElement
   );
-  //TODONTS Make buy button add tier to shopping cart
+
+  const tierBuyButton:HTMLElement = tier.getElementsByClassName("tier-buy-button")[0] as HTMLElement
+  tierBuyButton.addEventListener('click', () => {
+    void retrieveProjectTierData(tierData)
+})
   return tier;
 }
 
@@ -429,7 +451,10 @@ function createTier(tierData: Tier): HTMLElement {
  * @param rewards List of tier rewards
  * @param tierRewardsSection Section the tier rewards will be added to
  */
-function addTierRewards(rewards: string[], tierRewardsSection: HTMLElement): void {
+function addTierRewards(
+  rewards: string[],
+  tierRewardsSection: HTMLElement
+): void {
   const tierRewards: HTMLLIElement[] = [];
   rewards.forEach((reward) => {
     const tierReward = document.createElement("li");
@@ -465,4 +490,54 @@ function createUpdate(updateData: ProjectUpdate): HTMLElement {
   updateName.appendChild(document.createTextNode(updateData.name));
   update.append(updateName, updateBody, readMoreButton);
   return update;
+}
+
+/**
+ * retrieves all the needed project tier data in order to send the selected product to the user's shoppingcart
+ * @author Denny Ye
+ * @param tierData The project tier data
+ */
+async function retrieveProjectTierData(tierData:Tier):Promise<void> {
+  const ProjectTier_Project_createdAt:string = new URLSearchParams(window.location.search).get('createdAt') as string
+
+  const username:string = new URLSearchParams(window.location.search).get('username') as string
+  const parsedProjectTier_Project_createdAt = Number(ProjectTier_Project_createdAt);
+  const createdAt:number = tierData.createdAt
+
+  if (!ProjectTier_Project_createdAt) {
+    throw new Error(`failed to retrieve rojectTier_Project_createdAt properly: ${ProjectTier_Project_createdAt}`)
+  }
+
+  if (isNaN(createdAt)) {
+    throw new Error(`Error: 'createdAt' value in tierData is not valid: ${createdAt}`);
+  }
+   
+  await addToCart(username, parsedProjectTier_Project_createdAt, createdAt)
+}
+
+/**
+ * ResponseData interface to retrieve the response data message
+ * @author Denny Ye
+ */
+interface ResponseData {
+  message: string;
+}
+/**
+ * sends a POST request to the backend, to append the selected product to the shoppingcart
+ * @author Denny Ye
+ * @param username the username of the project creator
+ * @param unixTImestamp_projectTierProject the time when the project tier project got created at, but in unix timestamp
+ * @param unixTImestamp_projectTier the time when the project tier got created at, but in unix timestamp
+ */
+async function addToCart(username:string, unixTImestamp_projectTierProject:number, unixTImestamp_projectTier:number):Promise<void> {
+  const response:Response = await fetch(`http://localhost:4001/shoppingcart`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem("authToken")! }, body: JSON.stringify({ username: username, unixTImestamp_projectTierProject: unixTImestamp_projectTierProject, unixTImestamp_projectTier: unixTImestamp_projectTier }) })
+  if (response.status === 200) {
+    const data:ResponseData = await response.json() as ResponseData;
+    console.log(data.message)
+  }
+  else if(!response.ok) {
+    console.log(response.json())
+  } else {
+    console.log('Product added to shopping cart!')
+  }
 }

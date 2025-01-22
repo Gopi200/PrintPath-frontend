@@ -1,35 +1,48 @@
 async function init(): Promise<void> {
     await getDescription();
+    await getAddress();
     addEventListenerDescription()
 }
 
-function getEmail(): string | null{
-    if(!localStorage.getItem('email')){
-        return ''
+function getUsername(): string | null {
+    if (!localStorage.getItem('username')) {
+        return null;
     }
-    else{
-        return localStorage.getItem('email')
+    else {
+        return localStorage.getItem('username');
     }
 }
 
+function getAuthToken(): string | null {
+    if (!localStorage.getItem('authToken')) {
+        return null;
+    }
+    else {
+        return localStorage.getItem('authToken');
+    }
+}
 
-async function getDescription():  Promise<void> {
-    const email : string | null = getEmail();
+async function getDescription(): Promise<void> {
+    const username: string | null = getUsername();
     try {
-        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
-            {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json"
+        if (username != null) {
+            const response = await fetch(`http://localhost:4001/user/${username}/description`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+            const description = await response.json() as { description: string };
+            if (description) {
+                const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
+                if (aboutMe) {
+                    aboutMe.innerText = description.description
                 }
             }
-        );
-        const description = await response.json() as { description: string };
-        if (description) {
-            const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
-            if (aboutMe) {
-                aboutMe.innerText = description.description
-            }
+        } else {
+            throw new Error("No username found.");
         }
     } catch (error) {
         console.error("Fetch error:", error);
@@ -37,26 +50,29 @@ async function getDescription():  Promise<void> {
 }
 
 
-async function updateDescription():  Promise<void> {
+async function updateDescription(): Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
-    console.log(aboutMe.value)
-    const email : string | null = getEmail();
+    const authToken: string | null = getAuthToken();
     try {
-        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        if (authToken == null) {
+            throw new Error("AuthToken could not be found.");
+        }
+        const response = await fetch(`http://localhost:4001/user/description`,
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": authToken
                 },
-                body : JSON.stringify({
+                body: JSON.stringify({
                     "description": aboutMe.value
                 })
             }
         );
         const failDescription = document.getElementById('failDescription') as HTMLElement
         const succesDescription = document.getElementById('succesDescription') as HTMLElement
-        if(response.ok){
-            if (succesDescription){
+        if (response.ok) {
+            if (succesDescription) {
                 succesDescription.style.display = "block"
                 failDescription.style.display = "none"
                 setTimeout(() => {
@@ -64,8 +80,8 @@ async function updateDescription():  Promise<void> {
                 }, 7500);
             }
         }
-        else{
-            if (failDescription){
+        else {
+            if (failDescription) {
                 failDescription.style.display = "block"
                 succesDescription.style.display = "none"
                 setTimeout(() => {
@@ -85,16 +101,130 @@ async function updateDescription():  Promise<void> {
 
 }
 
-
- function addEventListenerDescription(): void{
-    const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
-    saveButton.addEventListener('click', () => {
+function addEventListenerDescription(): void {
+    const descriptionSaveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
+    descriptionSaveButton.addEventListener('click', () => {
         updateDescription()
-        .catch(error => console.error("Update description error:", error));
-    })
+            .catch(error => console.error("Update description error:", error));
+    });
+
+    const addressSaveButton: HTMLInputElement = document.getElementById("save-address") as HTMLInputElement;
+    addressSaveButton.addEventListener("click", () => {
+        updateAddress().catch((error: Error) => { console.error("Update address error: ", error); });
+    });
 }
 
+interface ResponseAddressData {
+    firstName: string;
+    lastName: string;
+    country: string;
+    city: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string
+}
 
+async function getAddress(): Promise<void> {
+    try {
+        const authToken: string | null = getAuthToken();
+        if (authToken != null) {
+            const response = await fetch(`http://localhost:4001/user/address`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": authToken
+                    }
+                }
+            );
+            const responseAddressData: ResponseAddressData = await response.json() as ResponseAddressData;
+            prefillAddressData(responseAddressData);
+        } else {
+            throw new Error("AuthToken found.");
+        }
+    } catch (error) {
+        console.error("Fetch error:", error);
+    }
+}
 
+function prefillAddressData(responseAddressData: ResponseAddressData): void {
+    const firstName: HTMLInputElement | null = document.getElementById("first-name") as HTMLInputElement;
+    const lastName: HTMLInputElement | null = document.getElementById("last-name") as HTMLInputElement;
+    const country: HTMLInputElement | null = document.getElementById("country") as HTMLInputElement;
+    const city: HTMLInputElement | null = document.getElementById("city") as HTMLInputElement;
+    const street: HTMLInputElement | null = document.getElementById("street") as HTMLInputElement;
+    const houseNumber: HTMLInputElement | null = document.getElementById("house-number") as HTMLInputElement;
+    const postalCode: HTMLInputElement | null = document.getElementById("postal-code") as HTMLInputElement;
+
+    firstName.value = responseAddressData.firstName;
+    lastName.value = responseAddressData.lastName;
+    country.value = responseAddressData.country;
+    city.value = responseAddressData.city;
+    street.value = responseAddressData.street;
+    houseNumber.value = responseAddressData.houseNumber;
+    postalCode.value = responseAddressData.postalCode;
+}
+
+class AddressData {
+    constructor(
+        private firstName: string,
+        private lastName: string,
+        private country: string,
+        private city: string,
+        private street: string,
+        private houseNumber: string,
+        private postalCode: string
+    ) { }
+}
+
+async function updateAddress(): Promise<void> {
+    hideAddressStatusMessages();
+    const addressData: AddressData = getAddressData();
+    const authToken: string | null = getAuthToken();
+    try {
+        if (authToken == null) {
+            throw new Error("AuthToken could not be found.");
+        }
+        const response: Response = await fetch(`http://localhost:4001/user/address`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": authToken
+                },
+                body: JSON.stringify(addressData)
+            }
+        );
+
+        console.log(response.ok);
+
+        if (response.ok) {
+            document.getElementById("success-address")!.style.display = "";
+        } else {
+            document.getElementById("fail-address")!.style.display = "";
+        }
+
+    } catch (error) {
+        console.error("Fetch error:", error);
+    }
+}
+
+function hideAddressStatusMessages(): void {
+    document.getElementById("success-address")!.style.display = "none";
+    document.getElementById("fail-address")!.style.display = "none";
+}
+
+function getAddressData(): AddressData {
+    const firstName: string | null = (document.getElementById("first-name") as HTMLInputElement).value;
+    const lastName: string | null = (document.getElementById("last-name") as HTMLInputElement).value;
+    const country: string | null = (document.getElementById("country") as HTMLInputElement).value;
+    const city: string | null = (document.getElementById("city") as HTMLInputElement).value;
+    const street: string | null = (document.getElementById("street") as HTMLInputElement).value;
+    const houseNumber: string | null = (document.getElementById("house-number") as HTMLInputElement).value;
+    const postalCode: string | null = (document.getElementById("postal-code") as HTMLInputElement).value;
+
+    const addressData: AddressData = new AddressData(firstName, lastName, country, city, street, houseNumber, postalCode);
+    return addressData;
+}
 
 await init();

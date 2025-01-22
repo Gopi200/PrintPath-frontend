@@ -103,6 +103,8 @@ label {
 
         height: 10vh;
 
+        min-height: 47px;
+
         margin-bottom: 10px;
 
         button:not(.visible) {
@@ -251,6 +253,7 @@ label {
 
                 .comment-content {
                     margin-left: 40px;
+                    margin-bottom: 0;
                 }
 
                 .more-replies-button {
@@ -264,10 +267,56 @@ label {
                     padding: 10px
                 }
 
-                .reply {
+                .replies {
                     margin-top: 10px;
                     position: relative;
                     left: 40px;
+                    width: calc(100% - 40px);
+                }
+
+                .commentor-buttons {
+                    display: block;
+                    margin-right: 10px;
+                    margin-left: 40px;
+                    text-align: right;
+
+                    .delete-comment {
+                        background-color: red;
+                        padding: 0;
+                        height: 40px;
+                        width: 40px;
+                    }
+    
+                    .edit-comment {
+                        background: url(../assets/edit_icon.png) no-repeat;
+                        background-size: cover;
+                        padding: 0;
+                        height: 40px;
+                        width: 40px;
+                    }
+
+                    .edit-area:not(.visible) {
+                        display: none;
+                    }
+
+                    .edit-area.visible {
+                        float: left;
+                        height: 40px;
+                        margin: 0;
+                        display: flex;
+                        width: calc(100% - 100px);
+                        
+
+                        input {
+                            height: 100%;
+                            width: 100%;
+                        }
+
+                        button {
+                            height: 100%;
+                            width: 10%;
+                        }
+                    }
                 }
             }
         }
