@@ -7,7 +7,7 @@ async function init(): Promise<void> {
 
 function getProfilePicture(username: string): void {
     const imgElement = document.getElementById('profilePic') as HTMLImageElement;
-    imgElement.src = `http://localhost:4001/images/${username}`;
+    imgElement.src = `http://localhost:4001/images/${username}?` + new Date().getTime();
 }
 
 /**
@@ -116,7 +116,6 @@ async function updateDescription(): Promise<void> {
 async function updateProfilePicture(): Promise<void> {
     const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
     const authToken: string = localStorage.getItem("authToken")!;
-    console.log(authToken)
     if (uploadpfp.files[0]) {
         const response = await fetch('http://localhost:4001/images', {
             method: "POST",
@@ -125,9 +124,6 @@ async function updateProfilePicture(): Promise<void> {
             },
             body: uploadpfp.files[0]
         });
-
-        const something = await response.json();
-
         if (response.ok) {
             getProfilePicture(getUsername()!);
         }

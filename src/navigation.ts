@@ -155,15 +155,16 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
         //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
         const pfpSection: HTMLElement = document.createElement("section");
         pfpSection.className = 'pfp';
-        pfpSection.appendChild(createDropdown(notifications));
-        pfpSection.addEventListener('click', function () {
-            document.getElementById("dropdown")!.classList.toggle("hidden");
-        })
+
         const pfp: HTMLImageElement = document.createElement("img");
         pfp.id = 'pfp-image';
         pfp.src = `http://localhost:4001/images/${getUsername()}`;
         pfpSection.appendChild(pfp);
         navElement.appendChild(pfpSection);
+        pfpSection.appendChild(createDropdown(notifications));
+        pfpSection.addEventListener('click', function () {
+            document.getElementById("dropdown")!.classList.toggle("hidden");
+        })
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
