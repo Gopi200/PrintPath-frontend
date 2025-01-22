@@ -153,10 +153,16 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
     }
     if (notifications != null) {
         //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
-        const pfp: HTMLElement = document.createElement("section");
-        pfp.className = 'pfp';
-        pfp.appendChild(createDropdown(notifications));
-        pfp.addEventListener('click', function () {
+        const pfpSection: HTMLElement = document.createElement("section");
+        pfpSection.className = 'pfp';
+
+        const pfp: HTMLImageElement = document.createElement("img");
+        pfp.id = 'pfp-image';
+        pfp.src = `http://localhost:4001/images/${getUsername()}`;
+        pfpSection.appendChild(pfp);
+        navElement.appendChild(pfpSection);
+        pfpSection.appendChild(createDropdown(notifications));
+        pfpSection.addEventListener('click', function () {
             document.getElementById("dropdown")!.classList.toggle("hidden");
         })
         navElement = addShoppingCartToNavigationBar(navElement);
@@ -165,6 +171,18 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
         navElement = addLoginToNavigationBar(navElement);
     }
     return navElement;
+}
+
+/**
+ * @author Dewin van Zaanen
+ */
+function getUsername(): string | null {
+    if (!localStorage.getItem('username')) {
+        return null;
+    }
+    else {
+        return localStorage.getItem('username');
+    }
 }
 
 /**
