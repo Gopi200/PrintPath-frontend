@@ -1,12 +1,13 @@
-interface imageReturn {
-    message: string,
-    filePath: string,
-}
-
 async function init(): Promise<void> {
+    getProfilePicture(getUsername()!);
     await getDescription();
     await getAddress();
     addEventListeners()
+}
+
+function getProfilePicture(username: string): void {
+    const imgElement = document.getElementById('profilePic') as HTMLImageElement
+    imgElement.src = `http://localhost:4001/images/${username}`;
 }
 
 /**
@@ -114,31 +115,23 @@ async function updateDescription(): Promise<void> {
 
 async function updateProfilePicture(): Promise<void> {
     const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
-    console.log(typeof uploadpfp);
+    const authToken: string = localStorage.getItem("authToken")!;
+    console.log(authToken)
     if (uploadpfp.files[0]) {
-        const response1 = await fetch('http://localhost:4001/images', {
-            method: "POST",
-            body: uploadpfp.files[0]
-        })
-        const response = await response1.json() as imageReturn
-        const imgElement = document.getElementById('profilePic') as HTMLImageElement
-        imgElement.src = 'http://' + response.filePath
-
-        const responsedd = await fetch('http://localhost:4001/images', {
+        const response = await fetch('http://localhost:4001/images', {
             method: "POST",
             headers: {
-                'Content-Type': 'application/json'
+                "Authorization": authToken
             },
-            body: JSON.stringify({
-                "path": imgElement.src
-            })
+            body: uploadpfp.files[0]
         });
-        console.log(responsedd);
-        // const RequestUpdate = await reponse.json()
-        // console.log(RequestUpdate)
 
+        const something = await response.json();
+
+        if (response.ok) {
+            getProfilePicture(getUsername()!);
+        }
     }
-
 }
 
 

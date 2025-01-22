@@ -39,6 +39,7 @@ nav {
     height: var(--nav-height);
 }
 
+
 #nav-logo {
     --nav-logo-padding: 12px;
     width: calc(var(--nav-height) - var(--nav-logo-padding) * 2);
@@ -109,6 +110,9 @@ footer p {
 
 /* css voor de dropdown */
 .pfp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 60px;
     height: 60px;
     background-color: #0091E9;
