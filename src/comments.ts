@@ -39,17 +39,25 @@ interface CommentData {
  */
 function commentBarSubmit(
   form: HTMLFormElement,
-  event: SubmitEvent,
   Comment_User_email?: string,
-  Comment_sentAt?: number
+  Comment_sentAt?: number,
+  replySection?: HTMLElement
 ): void {
-  event.preventDefault();
   const content = new FormData(form).get("content") as string;
   if (content !== "") {
-    if (Comment_User_email === undefined || Comment_sentAt === undefined) {
-      placeComment(content);
+    if (
+      Comment_User_email === undefined ||
+      Comment_sentAt === undefined ||
+      replySection === undefined
+    ) {
+      void placeComment(content);
     } else {
-      placeReply(content, Comment_User_email, Comment_sentAt);
+      void placeReply(
+        content,
+        Comment_User_email,
+        Comment_sentAt,
+        replySection
+      );
     }
   }
 }
@@ -59,19 +67,27 @@ function commentBarSubmit(
  * @author Robin Walthuis
  * @param content Comment content
  */
-function placeComment(content: string): void {
+async function placeComment(content: string): Promise<void> {
   //TODO add new comment to page
   const projectKey = new URLSearchParams(window.location.search);
-  void fetch(`http://localhost:4001/projects/comment`, {
+  const result = await fetch(`http://localhost:4001/projects/comment`, {
     method: "POST",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       Project_username: projectKey.get("username"),
       Project_createdAt: projectKey.get("createdAt"),
     }),
   });
+  if (result.status === 201) {
+    const commentData = (await result.json()) as CommentData;
+    console.log(commentData);
+    document.getElementById("comments")?.prepend(
+      Object.assign(createCommentBase(commentData), {
+        className: "comment",
+      })
+    );
+  }
 }
 
 /**
@@ -80,23 +96,181 @@ function placeComment(content: string): void {
  * @param content The reply content
  * @param Comment_User_email The reply parent comment user email
  * @param Comment_sentAt The reply parent comment sentAt timestamp
+ * @param replySection The section to add the reply to
  */
-function placeReply(
+async function placeReply(
   content: string,
   Comment_User_email: string,
-  Comment_sentAt: number
-): void {
+  Comment_sentAt: number,
+  replySection: HTMLElement
+): Promise<void> {
   //TODO add new reply to page
-  void fetch(`http://localhost:4001/projects/reply`, {
+  const result = await fetch(`http://localhost:4001/projects/reply`, {
     method: "POST",
-    headers: { "content-type": "application/json;charset=UTF-8" },
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
     body: JSON.stringify({
-      authToken: localStorage.getItem("authToken"),
       content: content,
       Comment_User_email: Comment_User_email,
       Comment_sentAt: Comment_sentAt,
     }),
   });
+  if (result.status === 201) {
+    const replyData = (await result.json()) as ReplyData;
+    replySection.prepend(
+      Object.assign(createCommentBase(replyData), {
+        className: "comment",
+      })
+    );
+  }
+}
+
+/**
+ * Sends a request to edit a comment to the back-end
+ * @author Robin Walthuis
+ * @param content The new comment content
+ * @param sentAt The timestamp at which the comment was originally sent
+ * @param comment The comment being edited
+ */
+async function editComment(
+  content: string,
+  sentAt: number,
+  comment: HTMLElement
+): Promise<void> {
+  //TODO add new reply to page
+  const result = await fetch(`http://localhost:4001/projects/comment`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
+    body: JSON.stringify({
+      content: content,
+      sentAt: sentAt,
+    }),
+  });
+  if (result.status === 200) {
+    comment.getElementsByClassName("comment-content")[0].innerHTML = content;
+  }
+}
+
+/**
+ * Sends a request to remove a comment to the back-end
+ * @author Robin Walthuis
+ * @param sentAt The comment sentAt timestamp
+ * @param comment the comment element being deleted
+ */
+async function removeComment(
+  sentAt: number,
+  comment: HTMLElement
+): Promise<void> {
+  const result = await fetch(`http://localhost:4001/projects/comment`, {
+    method: "DELETE",
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
+    body: JSON.stringify({
+      sentAt: sentAt,
+    }),
+  });
+  if (result.status === 200) {
+    comment.parentElement?.removeChild(comment);
+  }
+}
+
+/**
+ * Sends a request to edit a reply to the back-end
+ * @author Robin Walthuis
+ * @param content The new reply content
+ * @param sentAt The timestamp of when the original reply was sent
+ * @param reply The reply object being edited
+ */
+async function editReply(
+  content: string,
+  sentAt: number,
+  reply: HTMLElement
+): Promise<void> {
+  //TODO add new reply to page
+  const result = await fetch(`http://localhost:4001/projects/reply`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
+    body: JSON.stringify({
+      content: content,
+      sentAt: sentAt,
+    }),
+  });
+  if (result.status === 200) {
+    reply.getElementsByClassName("comment-content")[0].innerHTML = content;
+  }
+}
+
+/**
+ * Sends a request to remove a reply to the back-end
+ * @author Robin Walthuis
+ * @param sentAt The reply parent comment sentAt timestamp
+ * @param reply The reply element being deleted
+ */
+async function removeReply(sentAt: number, reply: HTMLElement): Promise<void> {
+  const result = await fetch(`http://localhost:4001/projects/reply`, {
+    method: "DELETE",
+    headers: { "content-type": "application/json;charset=UTF-8", Authorization: localStorage.getItem("authToken") as string },
+    body: JSON.stringify({
+      sentAt: sentAt,
+    }),
+  });
+  if (result.status === 200) {
+    reply.parentElement?.removeChild(reply);
+  }
+}
+
+/**
+ * Creates a form where a user can edit their comment
+ * @author Robin Walthuis
+ * @param sentAt The timestamp at which the comment or reply was sent
+ * @param isComment Whether the comment is an actual comment or a reply
+ * @param comment The comment object that is being edited
+ * @returns A form where a user can edit their comment
+ */
+function createEditArea(
+  sentAt: number,
+  isComment: boolean,
+  comment: HTMLElement
+): HTMLFormElement {
+  const editArea = document.createElement("form");
+  editArea.className = "edit-area";
+  editArea.addEventListener("submit", function (event) {
+    event.preventDefault();
+    submitEdit(this, sentAt, isComment, comment);
+  });
+  const contentInput = document.createElement("input");
+  contentInput.name = "content";
+  const submitEditButton = document.createElement("button");
+  submitEditButton.type = "submit";
+  submitEditButton.innerText = "submit";
+  editArea.append(contentInput, submitEditButton);
+  return editArea;
+}
+
+/**
+ * Submits the edit form, creating the request depending on whether it is a comment or a reply
+ * @author Robin Walthuis
+ * @param form The edit comment form
+ * @param event The submit event of the form
+ * @param sentAt The time at which the comment was sent
+ * @param isComment Whether it is a comment or a reply
+ */
+function submitEdit(
+  form: HTMLFormElement,
+  sentAt: number,
+  isComment: boolean,
+  comment: HTMLElement
+): void {
+  const content: string | undefined = new FormData(form)
+    .get("content")
+    ?.toString();
+  if (content !== "" && content !== undefined) {
+    if (isComment) {
+      void editComment(content, sentAt, comment);
+    } else {
+      void editReply(content, sentAt, comment);
+    }
+  } else {
+    //Handle the empty
+  }
 }
 
 /**
@@ -108,7 +282,8 @@ export function loadCommentBar(): void {
   if (localStorage.getItem("authToken")) {
     commentBar.style.display = "block";
     commentBar.addEventListener("submit", (event) => {
-      commentBarSubmit(commentBar, event);
+      event.preventDefault();
+      commentBarSubmit(commentBar);
     });
   }
 }
@@ -148,6 +323,39 @@ function createCommentBase(commentData: ReplyData): HTMLElement {
   comment
     .getElementsByClassName("comment-content")[0]
     .appendChild(document.createTextNode(commentData.content));
+  if (commentData.username === localStorage.getItem("username")) {
+    //Check if the comment was made by the logged in user
+    const commentorButtons = document.createElement("section");
+    commentorButtons.className = "commentor-buttons";
+    const deleteButton = document.createElement("button");
+    deleteButton.innerText = "X";
+    deleteButton.className = "delete-comment button";
+    const editButton = document.createElement("button");
+    editButton.innerHTML = "&ZeroWidthSpace;";
+    editButton.className = "edit-comment button";
+    editButton.addEventListener("click", () => {
+      comment
+        .getElementsByClassName("edit-area")[0]
+        .classList.toggle("visible");
+    });
+    const isComment: boolean = "replyAmount" in commentData;
+    const editArea = createEditArea(commentData.sentAt, isComment, comment);
+    if (isComment) {
+      deleteButton.addEventListener("click", () => {
+        if (confirm("Are you sure?")) {
+          void removeComment(commentData.sentAt, comment);
+        }
+      });
+    } else {
+      deleteButton.addEventListener("click", () => {
+        if (confirm("Are you sure?")) {
+          void removeReply(commentData.sentAt, comment);
+        }
+      });
+    }
+    commentorButtons.append(editButton, deleteButton, editArea);
+    comment.append(commentorButtons);
+  }
   return comment;
 }
 
@@ -193,10 +401,10 @@ export default class Comments {
     );
     if (response.status === 200) {
       this.loadedCommentAmount += limit;
-      return await response.json() as CommentData[];
+      return (await response.json()) as CommentData[];
     } else {
       RedirectError(response.status.toString(), response.statusText);
-      return undefined
+      return undefined;
     }
   }
 
@@ -208,7 +416,6 @@ export default class Comments {
     const limit = Math.min(20, this.commentAmount - this.loadedCommentAmount);
     if (limit > 0) {
       const allCommentData = await this.getCommentData(limit);
-      console.log(allCommentData);
       if (allCommentData) {
         processComments(allCommentData);
       }
@@ -255,26 +462,33 @@ function createReplies(
   User_email: string,
   sentAt: number
 ): void {
+  comment.appendChild(
+    new Replies(
+      replyData === null ? [] : replyData,
+      replyAmount,
+      User_email,
+      sentAt
+    ).repliesElement
+  );
   if (localStorage.getItem("authToken")) {
     const replyButton = Object.assign(document.createElement("button"), {
       innerHTML: "Reply",
     });
+    const replySection = comment.getElementsByClassName(
+      "replies"
+    )[0] as HTMLElement;
+    console.log(replySection);
     replyButton.addEventListener("click", () => {
       const replyBar = document.getElementById("reply-bar");
       if (replyBar !== null) {
         replyBar.parentElement?.removeChild(replyBar);
       }
       comment.insertBefore(
-        createReplyBar(User_email, sentAt),
-        comment.getElementsByClassName("replies")[0]
+        createReplyBar(User_email, sentAt, replySection),
+        replySection
       );
     });
     comment.appendChild(replyButton);
-  }
-  if (replyData !== null) {
-    comment.appendChild(
-      new Replies(replyData, replyAmount, User_email, sentAt).repliesElement
-    );
   }
 }
 
@@ -294,7 +508,7 @@ function parseSenderStatus(username: string, isBacker: boolean): string {
   } else if (isBacker) {
     return "Backer";
   } else {
-    return "Visitor"
+    return "Visitor";
   }
 }
 
@@ -303,14 +517,20 @@ function parseSenderStatus(username: string, isBacker: boolean): string {
  * @author Robin Walthuis
  * @param User_email User email of the writer of the parent comment
  * @param sentAt sentAt timestamp of the parent comment
+ * @param replySection The section to apply replies to
  * @returns Reply bar form element
  */
-function createReplyBar(User_email: string, sentAt: number): HTMLFormElement {
+function createReplyBar(
+  User_email: string,
+  sentAt: number,
+  replySection: HTMLElement
+): HTMLFormElement {
   const replyBar = Object.assign(document.createElement("form"), {
     id: "reply-bar",
   });
   replyBar.addEventListener("submit", function (event) {
-    commentBarSubmit(this, event, User_email, sentAt);
+    event.preventDefault();
+    commentBarSubmit(this, User_email, sentAt, replySection);
   });
   const input = Object.assign(document.createElement("input"), {
     type: "text",
@@ -395,7 +615,9 @@ class Replies {
       className: "more-replies-button",
       innerHTML: "More replies",
     });
-    moreRepliesButton.addEventListener("click", () => {void this.getMoreReplies(User_email, sentAt)});
+    moreRepliesButton.addEventListener("click", () => {
+      void this.getMoreReplies(User_email, sentAt);
+    });
     return moreRepliesButton;
   }
 
@@ -407,7 +629,6 @@ class Replies {
    */
   async getMoreReplies(User_email: string, sentAt: number): Promise<void> {
     const repliesData = await this.getReplies(User_email, sentAt);
-    console.log(repliesData);
     if (repliesData) {
       this.addMoreReplies(repliesData);
     }
@@ -421,10 +642,10 @@ class Replies {
    */
   addMoreReplies(repliesData: ReplyData[]): void {
     repliesData.forEach((replyData) => {
+      const reply: HTMLElement = createCommentBase(replyData);
+      reply.className = "reply";
       this.repliesElement.insertBefore(
-        Object.assign(createCommentBase(replyData), {
-          className: "reply",
-        }),
+        reply,
         this.repliesElement.getElementsByClassName("more-replies-button")[0]
       );
     });
@@ -460,10 +681,10 @@ class Replies {
     );
     if (response.status === 200) {
       this.loadedReplyAmount += limit;
-      return await response.json() as ReplyData[];
+      return (await response.json()) as ReplyData[];
     } else {
       RedirectError(response.status.toString(), response.statusText);
-      return undefined
+      return undefined;
     }
   }
 }

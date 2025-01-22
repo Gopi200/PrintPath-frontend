@@ -1,5 +1,5 @@
-import { RedirectError } from "./error.js";
 import { timeDifference } from "./utils.js";
+import { createTag, setAutocomplete } from "./tags.js";
 
 /**
  * An interface of the project data as received from the backend
@@ -19,7 +19,7 @@ interface ProjectData {
 }
 
 /**
- * Adds event listeners to search options, sets tag autocomplete options, 
+ * Adds event listeners to search options, sets tag autocomplete options,
  * loads projects that comply with the filters and adds a toggle to the filter dropdown
  * @author Robin Walthuis
  */
@@ -43,18 +43,6 @@ function addDropdownToggle(): void {
         ?.classList.toggle("active");
     });
 }
-
-/**
- * Gets tags from backend and sets autocomplete options
- * @author Robin Walthuis
- */
-async function setAutocomplete(): Promise<void> {
-  const tags: Array<{ name: string }> | undefined = await getTags();
-  if (tags) {
-    autocomplete(tags);
-  }
-}
-
 /**
  * Adds event listeners that submit the search form
  * @author Robin Walthuis
@@ -72,42 +60,6 @@ function addSearchListeners(): void {
   document.getElementById("search-button")?.addEventListener("click", () => {
     searchArea.submit();
   });
-}
-
-/**
- * Creates an input used to filter for tags
- * @author Robin Walthuis
- * @param content The name of the tag
- * @returns The input with the tag content as value
- */
-function createTag(content: string): HTMLInputElement {
-  const tag = Object.assign(document.createElement("input"), {
-    type: "text",
-    name: "tags",
-    className: "tag",
-    readOnly: true,
-    value: content,
-  });
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  autocompleteSection.removeChild(
-    document.getElementById(`autocomplete-tag-${content}`) as HTMLElement
-  );
-
-  tag.addEventListener("click", () => {
-    tag.parentElement?.removeChild(tag);
-    autocompleteSection.appendChild(
-      createAutocompleteItem(
-        content,
-        autocompleteSection,
-        document.getElementById("tags-search-input") as HTMLInputElement
-      )
-    );
-  });
-
-  tag.style.width = (content.length + 1).toString() + "ch";
-  return tag;
 }
 
 /**
@@ -147,12 +99,7 @@ class Projects {
     (document.getElementById("finished-checkbox") as HTMLInputElement).checked =
       this.finished;
     this.tags.forEach((tag) => {
-      document
-        .getElementById("tags-search")
-        ?.insertBefore(
-          createTag(tag),
-          document.getElementById("tags-search-input")
-        );
+      createTag(tag)
     });
   }
 
@@ -162,7 +109,9 @@ class Projects {
    */
   public async loadProjects(): Promise<void> {
     const projects = await this.getProjects();
-    const projectSection = document.getElementById("project-section") as HTMLElement;
+    const projectSection = document.getElementById(
+      "project-section"
+    ) as HTMLElement;
     if (projects) {
       projects.projectData.forEach((project) => {
         projectSection.appendChild(this.createProjectCard(project));
@@ -198,7 +147,7 @@ class Projects {
       })
     );
 
-    return projectCard
+    return projectCard;
   }
 
   /**
@@ -285,16 +234,14 @@ class Projects {
    */
   async getProjects(): Promise<
     | {
-        projectAmount: number;
-        projectData: ProjectData[];
-      }
+      projectAmount: number;
+      projectData: ProjectData[];
+    }
     | undefined
   > {
     const response = await fetch(
-      `http://localhost:4001/projects?offset=${this.page * 60}&name=${
-        this.name
-      }&username=${this.username}&finished=${
-        this.finished
+      `http://localhost:4001/projects?offset=${this.page * 60}&name=${this.name
+      }&username=${this.username}&finished=${this.finished
       }&tags=${JSON.stringify(this.tags)}`,
       { method: "GET" }
     );
@@ -400,94 +347,6 @@ function createProjectStatistics(projectData: ProjectData): HTMLElement {
     })
   );
   return projectStatistics;
-}
-
-/**
- * Loads all tags as autocomplete options and adds an event listener to show relevant ones
- * @author Robin Walthuis
- * @param tags An array of all possible tags to filter for
- */
-function autocomplete(tags: Array<{ name: string }>): void {
-  const tagsSearchInput = document.getElementById(
-    "tags-search-input"
-  ) as HTMLInputElement;
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  tags.forEach((tag) => {
-    autocompleteSection.appendChild(
-      createAutocompleteItem(tag.name, autocompleteSection, tagsSearchInput)
-    );
-  });
-  tagsSearchInput.addEventListener("input", () => {
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-}
-
-/**
- * Creates an autocomplete option from a tag
- * @author Robin Walthuis
- * @param tagName The name of the tag
- * @param autocompleteSection The section this option will be appended to
- * @param tagsSearchInput The tags search input box
- * @returns A html section element representing the autocomplete option
- */
-function createAutocompleteItem(
-  tagName: string,
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): HTMLElement {
-  const autocompleteItem = Object.assign(document.createElement("section"), {
-    innerHTML: tagName,
-    id: `autocomplete-tag-${tagName}`,
-  });
-  autocompleteItem.addEventListener("click", () => {
-    tagsSearchInput.parentElement?.insertBefore(
-      createTag(autocompleteItem.innerText),
-      tagsSearchInput
-    );
-    tagsSearchInput.value = "";
-    setAutocompleteOptions(autocompleteSection, tagsSearchInput);
-  });
-  return autocompleteItem;
-}
-
-/**
- * Disables all autocomplete options that don't match the inputted text, and enables all those that do
- * @author Robin Walthuis
- * @param autocompleteSection The section containing the autocomplete options
- * @param tagsSearchInput The input box for tag filters
- */
-function setAutocompleteOptions(
-  autocompleteSection: HTMLElement,
-  tagsSearchInput: HTMLInputElement
-): void {
-  Array.from(autocompleteSection.children).forEach((element) => {
-    if (
-      element.innerHTML.startsWith(tagsSearchInput.value) &&
-      tagsSearchInput.value
-    ) {
-      element.classList.add("active");
-    } else {
-      element.classList.remove("active");
-    }
-  });
-}
-
-/**
- * Gets tags from the backend
- * @returns Either an array of tags or redirects to the error page
- */
-async function getTags(): Promise<Array<{ name: string }> | undefined> {
-  const response = await fetch("http://localhost:4001/projects/tags", {
-    method: "GET",
-  });
-  if (response.status === 200) {
-    return (await response.json()) as Array<{ name: string }>;
-  } else {
-    RedirectError(response.status.toString(), response.statusText);
-    return undefined;
-  }
 }
 
 void init();

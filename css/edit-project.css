@@ -1,0 +1,113 @@
+body {
+    height: 100vh;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+}
+
+#autocomplete-section {
+
+    section {
+        cursor: pointer;
+    }
+
+    section:not(.active) {
+        display: none;
+    }
+}
+
+#tags-search {
+    background-color: white;
+    display: inline-block;
+    border: 1px solid gray;
+    overflow: visible;
+    min-width: 10px;
+    width: 100%;
+
+    input:not(#tags-search-input) {
+        cursor: pointer;
+    }
+}
+
+#edit-form {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 5%;
+    row-gap: 40px;
+}
+
+#edit-section {
+    position: relative;
+    left: 10%;
+    top: 10%;
+    height: 80%;
+    width: 80%;
+    padding: 20px;
+
+    background: #D9D9D9;
+    border-radius: 20px;
+}
+
+#name-input-section {
+    width: 40%
+}
+
+/* #tags-section {
+    
+} */
+
+#description-input-section {
+    flex-basis: 80%;
+}
+
+textarea {
+    width: 100%;
+    font-size: 24px;
+}
+
+label {
+    display: block;
+    font-size: 24px;
+}
+
+input {
+    font-size: 24px;
+    height: 50px;
+}
+
+#front-image-input::file-selector-button {
+
+    font-size: 24px;
+    height: 56px;
+    padding: 1px 2px;
+    width: 200px;
+
+}
+
+#public-button {
+    font-size: 24px;
+    height: 56px;
+    padding: 1px 2px;
+    width: 200px;
+}
+
+#front-image-input {
+    height: 56px;
+    padding: 1px 2px;
+}
+
+input:not(#tags-search-input) {
+    width: 100%;
+}
+
+#submit-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    height: 60px;
+    font-size: 32px;
+    width: 200px;
+}

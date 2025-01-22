@@ -26,7 +26,7 @@ function loadCssFile(): void {
  * Show the navigation bar
  */
 async function showNavigationBar(): Promise<void> {
-    const navigationBar: string | Node =await buildNavigationBar();
+    const navigationBar: string | Node = await buildNavigationBar();
     document.body.prepend(navigationBar);
 }
 
@@ -88,17 +88,16 @@ function addShoppingCartToNavigationBar(navElement: HTMLElement): HTMLElement {
 /**
  *  creates a dropdown for the profile picture
  */
-async function createDropdown() : Promise<HTMLElement>{
+function createDropdown(notifications: string): HTMLElement {
     const dropdownMenu: HTMLElement = document.createElement("ul");
-    const notifications = await getNotificationAmount();
     const logout: HTMLElement = document.createElement("li");
     logout.innerText = "log out";
     logout.id = "logout";
 
 
     // hier staan absolute paden om te voorkomen dat hij de input simpelweg toeveogd aan de bestaande url (hij bijv. naar html/user/notifications ipv html/notifications als je in html/user/settings zit)
-    const dropdownItems : Array<string> = ["settings", "profile", "orders", `notifications ${notifications}`];
-    const dropdownLinks : Array <string> = ["http://localhost:8080/html/user/settings", "http://localhost:8080/html/user/profile", "http://localhost:8080/html/user/order", "http://localhost:8080/html/notifications"]
+    const dropdownItems: Array<string> = ["settings", "profile", "orders", `notifications ${notifications}`];
+    const dropdownLinks: Array<string> = ["http://localhost:8080/html/user/settings", "http://localhost:8080/html/user/profile", "http://localhost:8080/html/user/order", "http://localhost:8080/html/notifications"]
 
     for (let i = 0; i < dropdownItems.length; i++) {
         createLink(dropdownMenu, dropdownItems[i], dropdownLinks[i]);
@@ -116,9 +115,9 @@ async function createDropdown() : Promise<HTMLElement>{
     return dropdownMenu;
 }
 
-function createLink(parent: HTMLElement, name: string, href: string):void {
+function createLink(parent: HTMLElement, name: string, href: string): void {
     const li: HTMLElement = document.createElement('li');
-    const link:HTMLAnchorElement = document.createElement('a');
+    const link: HTMLAnchorElement = document.createElement('a');
     link.href = href;
     link.innerText = name;
 
@@ -129,14 +128,14 @@ function createLink(parent: HTMLElement, name: string, href: string):void {
 async function getNotificationAmount(): Promise<string> {
     const response = await fetch('http://localhost:4001/notification-count', {
         method: "GET",
-        headers: { "Authorization" : localStorage.getItem("authToken")! },
+        headers: { "Authorization": localStorage.getItem("authToken")! },
 
-      });
-    const result:number = await response.json() as number;
+    });
+    const result: number = await response.json() as number;
     // geeft het resulterende nummer terug tussen haakjes
-    if( result > 9 ){
+    if (result > 9) {
         return "(9+)";
-    }else{
+    } else {
         return "(" + result + ")";
     }
 }
@@ -145,15 +144,25 @@ async function getNotificationAmount(): Promise<string> {
  * Adds CTA, chechkout and profile picture to the navigation bar
  */
 async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement): Promise<HTMLElement> {
-    //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
-    const pfp: HTMLElement = document.createElement("section");
-    //TODO: hier moet nog de profielfoto opgehaald worden
-    pfp.className = 'pfp';
-    pfp.appendChild(await createDropdown());
-    pfp.addEventListener('click', function () {
-        document.getElementById("dropdown")!.classList.toggle("hidden");
-    })
-    navElement.appendChild(pfp);
+    let notifications
+    try {
+        notifications = await getNotificationAmount();
+        //TODO: hier moet nog de profielfoto opgehaald worden
+    } catch {
+        console.log("Failed to get user data");
+    }
+    if (notifications != null) {
+        //TODO: Add CTA, Checkout, Profile picture (extra function for both checkout and profile picture ())
+        const pfp: HTMLElement = document.createElement("section");
+        pfp.className = 'pfp';
+        pfp.appendChild(createDropdown(notifications));
+        pfp.addEventListener('click', function () {
+            document.getElementById("dropdown")!.classList.toggle("hidden");
+        })
+        navElement.appendChild(pfp);
+    } else {
+        navElement = addLoginToNavigationBar(navElement);
+    }
     return navElement;
 }
 
@@ -237,7 +246,7 @@ function buildFooter(): HTMLElement {
     return footerElement;
 }
 
-(async (): Promise<void> =>{
+(async (): Promise<void> => {
     await init();
 })()
-.catch(() => {})
+    .catch(() => { })

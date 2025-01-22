@@ -37,7 +37,21 @@
         </section>
     </section>
 
-
+    <section class="container secondContainer">
+        <h3 class="addressHeader">Address information</h3>
+        <form class="addressSection">
+            <input required type="text" id="first-name" placeholder="Enter your first name">
+            <input required type="text" id="last-name" placeholder="Enter your last name">
+            <input required type="text" id="country" placeholder="Enter your Country">
+            <input required type="text" id="city" placeholder="Enter your City">
+            <input required type="text" id="street" placeholder="Enter your Street">
+            <input required type="text" id="house-number" placeholder="Enter your House number">
+            <input required type="text" id="postal-code" placeholder="Enter your Postal Code"><br/>
+            <input type="button" class="saveAddress" id="save-address" value="Save address information" />
+            <p style="display: none;" id="success-address" class="succesMessage">Successfully saved your new address.</p>
+            <p style="display: none;" id="fail-address" class="failMessage">Saving your address has failed, try again later!</p>
+        </form>
+    </section>
 </main>
 
 </body>
