@@ -165,6 +165,8 @@ async function addAuthenticatedSectionsToNavigationBar(navElement: HTMLElement):
         pfpSection.addEventListener('click', function () {
             document.getElementById("dropdown")!.classList.toggle("hidden");
         })
+        navElement = addShoppingCartToNavigationBar(navElement);
+        navElement.appendChild(pfp);
     } else {
         navElement = addLoginToNavigationBar(navElement);
     }
@@ -204,7 +206,6 @@ async function buildNavigationBar(): Promise<HTMLElement> {
 
     if (userIsAuthenticated()) {
         // 'navElement =' weggehaald. nu werkt het. Anders niet. Ik denk dat dit komt omdat hiervoor alleen de variabele werd gedefinieerd maar niet aangeroepen. Nu wordt de functie wel aangeroepen (?)
-        navElement = addShoppingCartToNavigationBar(navElement);
         await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
