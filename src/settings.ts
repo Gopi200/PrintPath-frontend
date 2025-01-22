@@ -34,6 +34,9 @@ function getAuthToken(): string | null {
     }
 }
 
+/**
+     * @author Bart Nieman
+     */
 async function getDescription(): Promise<void> {
     const username: string | null = getUsername();
     try {
@@ -61,7 +64,9 @@ async function getDescription(): Promise<void> {
     }
 }
 
-
+/**
+     * @author Bart Nieman
+     */
 async function updateDescription(): Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
     const authToken: string | null = getAuthToken();
@@ -112,7 +117,9 @@ async function updateDescription(): Promise<void> {
 
 
 }
-
+/**
+     * @author Bart Nieman EN Dewin van Zaanen
+     */
 async function updateProfilePicture(): Promise<void> {
     const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
     const authToken: string = localStorage.getItem("authToken")!;
@@ -130,7 +137,9 @@ async function updateProfilePicture(): Promise<void> {
     }
 }
 
-
+/**
+     * @author Bart Nieman
+     */
 function addEventListeners(): void {
     const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
     uploadpfp.addEventListener('change', () => {

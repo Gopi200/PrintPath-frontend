@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ADMIN - PrintPath | login</title>
+        <link rel="icon" href="../../assets/ico.ico">
+        <link rel="stylesheet" href="../../css/admin/login.css">
+        <link rel="stylesheet" href="../../css/styles.css">
+    </head>
+    </head>
+    <body>
+        <section class="login-container">
+            <h1 class="header">Admin Login</h1>
+            <form id="login-form" >
+
+                <section>
+                <label for="username">Username</label><br/>
+                <input type="text" id="username" name="username" required><br/>
+                </section>
+                <section>
+                    <label for="password">Password</label><br/>
+                    <section class="password-container">
+                        <input type="password" id="password" name="password" required>
+                        <img id="toggle-password" class="eye-icon" src="../../assets/eye-password-hide-svgrepo-com.svg" alt="Toggle Password Visibility">
+                    </section>
+                </section>
+                <button type="submit">Login</button>
+            <p id="error-message" class="error-message"></p>
+            </form>
+
+    </body>
+<script type="module" src="../../build/admin/login.js"></script>
+<script type="module" src="../../build/error.js"></script>
+</html>
