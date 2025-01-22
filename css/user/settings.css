@@ -3,11 +3,12 @@ body {
     background-color: #0091E9;
 }
 
-main{
+main {
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    margin: 50px;
 }
 
 .container {
@@ -33,13 +34,16 @@ main{
 }
 
 .profilePic {
+    padding: 10px;
     background-color: white;
+    border-radius: 10px;
+    border: 2px solid black;
+    margin: 5px;
     width: 125px;
     height: 125px;
     border-radius: 50%;
     display: block;
     margin-top: 20px;
-    border: 1px solid black;
 }
 
 .editUser,
@@ -106,6 +110,7 @@ main{
 
 .secondContainer {
     margin-top: 20px;
+    margin-bottom: 20px;
     max-width: 50%;
     display: flex;
     flex-wrap: wrap;

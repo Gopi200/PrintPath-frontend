@@ -1,7 +1,13 @@
 async function init(): Promise<void> {
+    getProfilePicture(getUsername()!);
     await getDescription();
     await getAddress();
     addEventListeners()
+}
+
+function getProfilePicture(username: string): void {
+    const imgElement = document.getElementById('profilePic') as HTMLImageElement;
+    imgElement.src = `http://localhost:4001/images/${username}?` + new Date().getTime();
 }
 
 /**
@@ -107,7 +113,31 @@ async function updateDescription(): Promise<void> {
 
 }
 
+async function updateProfilePicture(): Promise<void> {
+    const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
+    const authToken: string = localStorage.getItem("authToken")!;
+    if (uploadpfp.files[0]) {
+        const response = await fetch('http://localhost:4001/images', {
+            method: "POST",
+            headers: {
+                "Authorization": authToken
+            },
+            body: uploadpfp.files[0]
+        });
+        if (response.ok) {
+            getProfilePicture(getUsername()!);
+        }
+    }
+}
+
+
 function addEventListeners(): void {
+    const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
+    uploadpfp.addEventListener('change', () => {
+        updateProfilePicture()
+            .catch(error => console.error("Upload profile picture error:", error));
+    });
+
     const descriptionSaveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
     descriptionSaveButton.addEventListener('click', () => {
         updateDescription()
