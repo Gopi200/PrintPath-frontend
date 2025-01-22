@@ -1,7 +1,7 @@
 async function init(): Promise<void> {
     await getDescription();
     await getAddress();
-    addEventListenerDescription()
+    addEventListeners()
 }
 
 /**
@@ -107,7 +107,7 @@ async function updateDescription(): Promise<void> {
 
 }
 
-function addEventListenerDescription(): void {
+function addEventListeners(): void {
     const descriptionSaveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
     descriptionSaveButton.addEventListener('click', () => {
         updateDescription()
@@ -200,33 +200,38 @@ class AddressData {
  */
 async function updateAddress(): Promise<void> {
     hideAddressStatusMessages();
-    const addressData: AddressData = getAddressData();
-    const authToken: string | null = getAuthToken();
-    try {
-        if (authToken == null) {
-            throw new Error("AuthToken could not be found.");
-        }
-        const response: Response = await fetch(`http://localhost:4001/user/address`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": authToken
-                },
-                body: JSON.stringify(addressData)
+    const isInputValid: boolean = checkAddressInput();
+    if (isInputValid) {
+        const addressData: AddressData = getAddressData();
+        const authToken: string | null = getAuthToken();
+        try {
+            if (authToken == null) {
+                throw new Error("AuthToken could not be found.");
             }
-        );
+            const response: Response = await fetch(`http://localhost:4001/user/address`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": authToken
+                    },
+                    body: JSON.stringify(addressData)
+                }
+            );
 
-        console.log(response.ok);
+            console.log(response.ok);
 
-        if (response.ok) {
-            document.getElementById("success-address")!.style.display = "";
-        } else {
-            document.getElementById("fail-address")!.style.display = "";
+            if (response.ok) {
+                document.getElementById("success-address")!.style.display = "";
+            } else {
+                document.getElementById("fail-address")!.style.display = "";
+            }
+
+        } catch (error) {
+            console.error("Fetch error:", error);
         }
-
-    } catch (error) {
-        console.error("Fetch error:", error);
+    } else {
+        document.getElementById("fail-address")!.style.display = "";
     }
 }
 
@@ -236,6 +241,44 @@ async function updateAddress(): Promise<void> {
 function hideAddressStatusMessages(): void {
     document.getElementById("success-address")!.style.display = "none";
     document.getElementById("fail-address")!.style.display = "none";
+}
+
+/**
+ * @author Dewin van Zaanen
+ */
+function checkAddressInput(): boolean {
+    let valid: boolean = true;
+    const firstName: string | null = (document.getElementById("first-name") as HTMLInputElement).value;
+    const lastName: string | null = (document.getElementById("last-name") as HTMLInputElement).value;
+    const country: string | null = (document.getElementById("country") as HTMLInputElement).value;
+    const city: string | null = (document.getElementById("city") as HTMLInputElement).value;
+    const street: string | null = (document.getElementById("street") as HTMLInputElement).value;
+    const houseNumber: string | null = (document.getElementById("house-number") as HTMLInputElement).value;
+    const postalCode: string | null = (document.getElementById("postal-code") as HTMLInputElement).value;
+
+    if (firstName.length <= 0) {
+        valid = false;
+    }
+    if (lastName.length <= 0) {
+        valid = false;
+    }
+    if (country.length <= 0) {
+        valid = false;
+    }
+    if (city.length <= 0) {
+        valid = false;
+    }
+    if (street.length <= 0) {
+        valid = false;
+    }
+    if (houseNumber.length <= 0) {
+        valid = false;
+    }
+    if (postalCode.length <= 0) {
+        valid = false;
+    }
+
+    return valid;
 }
 
 /**
