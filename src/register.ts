@@ -2,7 +2,6 @@
  * Initialize function for the index.html page
  */
 function init(): void {
-    // TODO: Add errorElementId.
     (async (): Promise<void> => { await addListOfCountries(); })().catch((error) => { handleError(error as Error, ""); });
     setEventListeners();
 }
