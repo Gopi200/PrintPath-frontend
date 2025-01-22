@@ -1,5 +1,5 @@
-import { RedirectError } from "./error.js";
 import { timeDifference } from "./utils.js";
+import { createTag, setAutocomplete } from "./tags.js";
 
 /**
  * An interface of the project data as received from the backend
@@ -43,18 +43,6 @@ function addDropdownToggle(): void {
         ?.classList.toggle("active");
     });
 }
-
-/**
- * Gets tags from backend and sets autocomplete options
- * @author Robin Walthuis
- */
-async function setAutocomplete(): Promise<void> {
-  const tags: Array<{ name: string }> | undefined = await getTags();
-  if (tags) {
-    autocomplete(tags);
-  }
-}
-
 /**
  * Adds event listeners that submit the search form
  * @author Robin Walthuis
@@ -72,42 +60,6 @@ function addSearchListeners(): void {
   document.getElementById("search-button")?.addEventListener("click", () => {
     searchArea.submit();
   });
-}
-
-/**
- * Creates an input used to filter for tags
- * @author Robin Walthuis
- * @param content The name of the tag
- * @returns The input with the tag content as value
- */
-function createTag(content: string): HTMLInputElement {
-  const tag = Object.assign(document.createElement("input"), {
-    type: "text",
-    name: "tags",
-    className: "tag",
-    readOnly: true,
-    value: content,
-  });
-  const autocompleteSection = document.getElementById(
-    "autocomplete-section"
-  ) as HTMLElement;
-  autocompleteSection.removeChild(
-    document.getElementById(`autocomplete-tag-${content}`) as HTMLElement
-  );
-
-  tag.addEventListener("click", () => {
-    tag.parentElement?.removeChild(tag);
-    autocompleteSection.appendChild(
-      createAutocompleteItem(
-        content,
-        autocompleteSection,
-        document.getElementById("tags-search-input") as HTMLInputElement
-      )
-    );
-  });
-
-  tag.style.width = (content.length + 1).toString() + "ch";
-  return tag;
 }
 
 /**
@@ -147,12 +99,8 @@ class Projects {
     (document.getElementById("finished-checkbox") as HTMLInputElement).checked =
       this.finished;
     this.tags.forEach((tag) => {
-      document
-        .getElementById("tags-search")
-        ?.insertBefore(
-          createTag(tag),
-          document.getElementById("tags-search-input")
-        );
+
+      createTag(tag)
     });
   }
 
@@ -287,16 +235,14 @@ class Projects {
    */
   async getProjects(): Promise<
     | {
-        projectAmount: number;
-        projectData: ProjectData[];
-      }
+      projectAmount: number;
+      projectData: ProjectData[];
+    }
     | undefined
   > {
     const response = await fetch(
-      `http://localhost:4001/projects?offset=${this.page * 60}&name=${
-        this.name
-      }&username=${this.username}&finished=${
-        this.finished
+      `http://localhost:4001/projects?offset=${this.page * 60}&name=${this.name
+      }&username=${this.username}&finished=${this.finished
       }&tags=${JSON.stringify(this.tags)}`,
       { method: "GET" }
     );

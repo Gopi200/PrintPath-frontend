@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPath | Create Project</title>
+    <link rel="icon" href="../assets/ico.ico">
+    <link rel="stylesheet" href="../css/create-project.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../build/navigation.js" type="module"></script>
+    <script src="../build/create-project.js" type="module"></script>
+</head>
+
+<body>
+    <main>
+        <section id="create-section">
+            <h1 id="form-title">Create your project</h1>
+            <form id="create-form">
+                <section id="name-input-section">
+                    <label for="name-input">Name</label>
+                    <input type="text" name="name" id="name-input">
+                </section>
+                <section id="tags-section">
+                    <label for="tags-search">Tags</label>
+                    <span id="tags-search"><input id="tags-search-input"></span>
+                    <section id="autocomplete-section"></section>
+                </section>
+                <section id="description-input-section">
+                    <label for="description-input">Description</label>
+                    <textarea name="description" id="description-input" rows="6"></textarea>
+                </section>
+                <section id="goal-input-section">
+                    <label for="goal-input">Goal</label>
+                    <input type="number" step="0.01" name="goal" id="goal-input">
+                </section>
+                <section id="deadline-input-section">
+                    <label for="deadline-input">Deadline</label>
+                    <input type="date" name="deadline" id="deadline-input">
+                </section>
+                <section id="front-image-input-section">
+                    <label for="front-image-input">Front image</label>
+                    <input type="file" name="frontImage" id="front-image-input" accept="image/png, image/jpeg">
+                </section>
+            </form>
+            <button id="submit-button">Create</button>
+        </section>
+    </main>
+</body>
+
+</html>
