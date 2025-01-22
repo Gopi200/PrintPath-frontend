@@ -67,6 +67,24 @@ function addLoginToNavigationBar(navElement: HTMLElement): HTMLElement {
     return navElement;
 }
 
+function addShoppingCartToNavigationBar(navElement: HTMLElement): HTMLElement {
+    const shoppingCart: HTMLAnchorElement = document.createElement("a");
+    shoppingCart.href = "/html/shopping-cart";
+    shoppingCart.target = "_self";
+    shoppingCart.innerText = "";
+    shoppingCart.id = "shopping-cart";
+
+    const shoppingCartImage: HTMLImageElement = document.createElement("img");
+    shoppingCartImage.src = "https://www.goodfreephotos.com/albums/vector-images/shopping-cart-vector-clipart.png";
+    shoppingCartImage.width = 80;
+    shoppingCartImage.height = 80;
+
+    shoppingCart.appendChild(shoppingCartImage);
+    navElement.appendChild(shoppingCart);
+
+    return navElement
+}
+
 /**
  *  creates a dropdown for the profile picture
  */
@@ -169,6 +187,7 @@ async function buildNavigationBar(): Promise<HTMLElement> {
 
     if (userIsAuthenticated()) {
         // 'navElement =' weggehaald. nu werkt het. Anders niet. Ik denk dat dit komt omdat hiervoor alleen de variabele werd gedefinieerd maar niet aangeroepen. Nu wordt de functie wel aangeroepen (?)
+        navElement = addShoppingCartToNavigationBar(navElement);
         await addAuthenticatedSectionsToNavigationBar(navElement);
     } else {
         navElement = addLoginToNavigationBar(navElement);
