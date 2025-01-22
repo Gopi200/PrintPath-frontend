@@ -3,33 +3,45 @@ async function init(): Promise<void> {
     addEventListenerDescription()
 }
 
-function getEmail(): string | null{
-    if(!localStorage.getItem('email')){
-        return ''
+function getUsername(): string | null {
+    if (!localStorage.getItem('username')) {
+        return null;
     }
-    else{
-        return localStorage.getItem('email')
+    else {
+        return localStorage.getItem('username');
     }
 }
 
+function getEmail(): string | null {
+    if (!localStorage.getItem('email')) {
+        return null;
+    }
+    else {
+        return localStorage.getItem('email');
+    }
+}
 
-async function getDescription():  Promise<void> {
-    const email : string | null = getEmail();
+async function getDescription(): Promise<void> {
+    const username: string | null = getUsername();
     try {
-        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
-            {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json"
+        if (username != null) {
+            const response = await fetch(`http://localhost:4001/user/${username}/description`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+            const description = await response.json() as { description: string };
+            if (description) {
+                const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
+                if (aboutMe) {
+                    aboutMe.innerText = description.description
                 }
             }
-        );
-        const description = await response.json() as { description: string };
-        if (description) {
-            const aboutMe = document.getElementById("aboutMe") as HTMLTextAreaElement
-            if (aboutMe) {
-                aboutMe.innerText = description.description
-            }
+        } else {
+            throw new Error("No username found.");
         }
     } catch (error) {
         console.error("Fetch error:", error);
@@ -37,10 +49,10 @@ async function getDescription():  Promise<void> {
 }
 
 
-async function updateDescription():  Promise<void> {
+async function updateDescription(): Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
     console.log(aboutMe.value)
-    const email : string | null = getEmail();
+    const email: string | null = getEmail();
     try {
         const response = await fetch(`http://localhost:4001/settings/${email}/description`,
             {
@@ -48,15 +60,15 @@ async function updateDescription():  Promise<void> {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body : JSON.stringify({
+                body: JSON.stringify({
                     "description": aboutMe.value
                 })
             }
         );
         const failDescription = document.getElementById('failDescription') as HTMLElement
         const succesDescription = document.getElementById('succesDescription') as HTMLElement
-        if(response.ok){
-            if (succesDescription){
+        if (response.ok) {
+            if (succesDescription) {
                 succesDescription.style.display = "block"
                 failDescription.style.display = "none"
                 setTimeout(() => {
@@ -64,8 +76,8 @@ async function updateDescription():  Promise<void> {
                 }, 7500);
             }
         }
-        else{
-            if (failDescription){
+        else {
+            if (failDescription) {
                 failDescription.style.display = "block"
                 succesDescription.style.display = "none"
                 setTimeout(() => {
@@ -86,11 +98,11 @@ async function updateDescription():  Promise<void> {
 }
 
 
- function addEventListenerDescription(): void{
+function addEventListenerDescription(): void {
     const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
     saveButton.addEventListener('click', () => {
         updateDescription()
-        .catch(error => console.error("Update description error:", error));
+            .catch(error => console.error("Update description error:", error));
     })
 }
 
