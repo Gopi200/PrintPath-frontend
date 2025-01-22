@@ -57,7 +57,7 @@ export function getTemplateAsChildNode(id: string): Node {
  * @author Robin Walthuis
  */
 export async function postImage(image: File): Promise<string> {
-  const response = await fetch("http://localhost:4001/images", {
+  const response = await fetch("http://localhost:4001/images/project", {
     method: "POST",
     body: image,
   });
