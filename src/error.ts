@@ -1,10 +1,7 @@
-//npx http-server
-//http://localhost:8080
 /**
- * Initialize function for the index.html page
- */
-
-document.addEventListener("DOMContentLoaded", () => {
+     * @author Bart Nieman
+*/
+function init(): void {
     // get error page elements to set variables
     const errorCodeElement = document.getElementById("error-code");
     const errorMessageElement = document.getElementById("error-message");
@@ -20,8 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (errorMessageElement) {
         errorMessageElement.textContent = errorMessage;
     }
-});
+};
 
+/**
+     * @author Bart Nieman
+*/
 function RedirectError(code: string, message: string): void {
     if (code && message) {
         window.location.href = `error.html?&code=${code}&message=${message}`;
@@ -31,4 +31,5 @@ function RedirectError(code: string, message: string): void {
     }
 }
 
+init();
 export { RedirectError };
