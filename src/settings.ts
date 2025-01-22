@@ -4,6 +4,9 @@ async function init(): Promise<void> {
     addEventListenerDescription()
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 function getUsername(): string | null {
     if (!localStorage.getItem('username')) {
         return null;
@@ -13,6 +16,9 @@ function getUsername(): string | null {
     }
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 function getAuthToken(): string | null {
     if (!localStorage.getItem('authToken')) {
         return null;
@@ -114,6 +120,9 @@ function addEventListenerDescription(): void {
     });
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 interface ResponseAddressData {
     firstName: string;
     lastName: string;
@@ -124,6 +133,9 @@ interface ResponseAddressData {
     postalCode: string
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 async function getAddress(): Promise<void> {
     try {
         const authToken: string | null = getAuthToken();
@@ -147,6 +159,9 @@ async function getAddress(): Promise<void> {
     }
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 function prefillAddressData(responseAddressData: ResponseAddressData): void {
     const firstName: HTMLInputElement | null = document.getElementById("first-name") as HTMLInputElement;
     const lastName: HTMLInputElement | null = document.getElementById("last-name") as HTMLInputElement;
@@ -165,6 +180,9 @@ function prefillAddressData(responseAddressData: ResponseAddressData): void {
     postalCode.value = responseAddressData.postalCode;
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 class AddressData {
     constructor(
         private firstName: string,
@@ -177,6 +195,9 @@ class AddressData {
     ) { }
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 async function updateAddress(): Promise<void> {
     hideAddressStatusMessages();
     const addressData: AddressData = getAddressData();
@@ -209,11 +230,17 @@ async function updateAddress(): Promise<void> {
     }
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 function hideAddressStatusMessages(): void {
     document.getElementById("success-address")!.style.display = "none";
     document.getElementById("fail-address")!.style.display = "none";
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 function getAddressData(): AddressData {
     const firstName: string | null = (document.getElementById("first-name") as HTMLInputElement).value;
     const lastName: string | null = (document.getElementById("last-name") as HTMLInputElement).value;
