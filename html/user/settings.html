@@ -9,10 +9,24 @@
     <title>Printpath | Settings</title>
 </head>
 <body>
-    <main>
+<main>
     <h1 class="settings">Settings</h1>
 
     <section class="container">
+        <h3 class="editProfileHeader">Edit profile</h3>
+        <section class="user-section">
+            <section class="imageSection">
+                <img src="http://localhost:4001/images/image.png" alt="profile" class="profilePic" id="profilePic">
+                <input type="file" class="editProfile" id="pfpupload" hidden accept="image/*" />
+                <label class="editProfile" for="pfpupload">Change your profile picture</label>
+            </section>
+            <section class="userPassSection">
+                <section class="userPassButtonSection">
+                    <button class="editUser">Edit your username</button>
+                    <a href="/user/forgot-password"><button class="editPass" >Change your password</button></a>
+                </section>
+            </section>
+        </section>
         <h3 class="aboutMe">About me</h3>
         <section class="aboutMeSection">
             <textarea name="aboutMe" id="aboutMe"  class="aboutMeTextarea"></textarea>
@@ -22,9 +36,6 @@
             <button class="saveAboutMe" id="saveAboutMe">Save about me</button>
         </section>
     </section>
-
-
-
 
 
 </main>

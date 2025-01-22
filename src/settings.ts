@@ -1,6 +1,11 @@
+interface imageReturn {
+    message: string,
+    filePath: string,
+}
+
 async function init(): Promise<void> {
     await getDescription();
-    addEventListenerDescription()
+    addEventListenerDescriptions()
 }
 
 function getEmail(): string | null{
@@ -85,12 +90,46 @@ async function updateDescription():  Promise<void> {
 
 }
 
+async function updateProfilePicture(): Promise<void> {
+    const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
+    if(uploadpfp.files[0]){
+        const response1 = await fetch('http://localhost:4001/images', {
+            method : "POST",
+            body: uploadpfp.files[0]
+        })
+        const response = await response1.json() as imageReturn
+        const imgElement = document.getElementById('profilePic') as HTMLImageElement
+        imgElement.src = 'http://' + response.filePath
 
- function addEventListenerDescription(): void{
+        const RequestUpdate1 = await fetch('http://localhost:4001/images', {
+            method : "POST",
+            headers : {
+            'Content-Type': 'application/json'
+        },
+            body: JSON.stringify({
+                "path" : imgElement.src,
+                "email" : getEmail()
+            })
+        })
+        const RequestUpdate = await RequestUpdate1.json()
+        console.log(RequestUpdate)
+
+    }
+
+}
+
+
+ function addEventListenerDescriptions(): void{
     const saveButton = document.getElementById('saveAboutMe') as HTMLButtonElement
     saveButton.addEventListener('click', () => {
         updateDescription()
         .catch(error => console.error("Update description error:", error));
+    })
+
+    const uploadpfp = document.getElementById('pfpupload') as HTMLFormElement
+    uploadpfp.addEventListener('change', () => {
+        updateProfilePicture()
+        .catch(error => console.error("Upload profile picture error:", error));
     })
 }
 
