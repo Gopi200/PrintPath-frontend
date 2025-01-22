@@ -12,12 +12,12 @@ function getUsername(): string | null {
     }
 }
 
-function getEmail(): string | null {
-    if (!localStorage.getItem('email')) {
+function getAuthToken(): string | null {
+    if (!localStorage.getItem('authToken')) {
         return null;
     }
     else {
-        return localStorage.getItem('email');
+        return localStorage.getItem('authToken');
     }
 }
 
@@ -51,14 +51,17 @@ async function getDescription(): Promise<void> {
 
 async function updateDescription(): Promise<void> {
     const aboutMe = document.getElementById('aboutMe') as HTMLTextAreaElement
-    console.log(aboutMe.value)
-    const email: string | null = getEmail();
+    const authToken: string | null = getAuthToken();
     try {
-        const response = await fetch(`http://localhost:4001/settings/${email}/description`,
+        if (authToken == null) {
+            throw new Error("AuthToken could not be found.");
+        }
+        const response = await fetch(`http://localhost:4001/user/description`,
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": authToken
                 },
                 body: JSON.stringify({
                     "description": aboutMe.value
